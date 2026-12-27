@@ -1,0 +1,708 @@
+//! Loads the files, waits for the game and then keeps the stage up to date.
+
+use std::collections::HashSet;
+use std::path::{Path, PathBuf};
+use std::time::{Duration, Instant};
+
+use windows_sys::Win32::Foundation::{ERROR_ALREADY_EXISTS, GetLastError, HMODULE};
+use windows_sys::Win32::System::LibraryLoader::{GetModuleFileNameW, GetModuleHandleW};
+use windows_sys::Win32::System::Threading::CreateMutexW;
+use windows_sys::core::w;
+
+use crate::clips::{Clip, Kind, Library};
+use crate::director::{AT_ONCE, Director, Radio, SETTLED_MS, THEIRS, Track, View, Why};
+use crate::ears::{Ears, Heard};
+use crate::game::{Game, Options};
+use crate::log::{self, log};
+use crate::menu::{self, Menu, Search};
+use crate::screens::Playing;
+use crate::settings::{self, Draw, Settings};
+use crate::stage::Want;
+use crate::street::{Screen, Street, bare};
+use crate::talk::{Book, Talk};
+use crate::vicehook::{self, Hook, stage};
+use crate::{hook, paint, window};
+
+const TICK: Duration = Duration::from_millis(15);
+/// VISE loads along with Vodka; if it isn't here by now it isn't coming.
+const WAIT_FOR_VISE: Duration = Duration::from_secs(20);
+/// Lines may go unseen for this long before our window takes over: with our
+/// script running, and without. VISE starts its scripts along with the story.
+const PATIENCE: [Duration; 2] = [Duration::from_secs(8), Duration::from_secs(60)];
+/// How often to look for VISE's menu until it's there, and after how many times
+/// to say that it isn't.
+const LOOK: Duration = Duration::from_secs(1);
+const LOOKS: u32 = 60;
+/// What is chosen there goes into the file once nothing has changed for this
+/// long.
+const SAVE: Duration = Duration::from_millis(500);
+/// The game has loaded what it plays videos with by then, or never will.
+const WAIT_FOR_VIDEOS: Duration = Duration::from_secs(60);
+/// We know a clip within a fifth of a second. If the game has been playing it
+/// for this long and we still don't, something is wrong.
+const DEAF: Duration = Duration::from_secs(4);
+/// Somebody in the street has said something by then.
+const SILENT: Duration = Duration::from_secs(300);
+/// Tells the lines of the street from the clips of the library.
+const STREET: u32 = 1 << 31;
+/// So many of the game's own lines go into the log.
+const MOST: u32 = 600;
+/// How often the log says how late lines came, if there were any.
+const SUM_UP: Duration = Duration::from_secs(180);
+
+fn path_of(module: HMODULE) -> PathBuf {
+    let mut name = [0u16; 1024];
+    // SAFETY: our own module, and a buffer of the length given.
+    let n = unsafe { GetModuleFileNameW(module, name.as_mut_ptr(), name.len() as u32) } as usize;
+    PathBuf::from(String::from_utf16_lossy(&name[..n]))
+}
+
+/// Whether no other copy runs in this game. Two of them, say one in mods and
+/// one in plugins, would show every line twice. The name is the one that this
+/// mod had before its first release, so that an old copy counts too.
+fn first_copy() -> bool {
+    let name: Vec<u16> = format!("Overheard in {}\0", std::process::id()).encode_utf16().collect();
+    // SAFETY: a zero-terminated name. The mutex stays for as long as the game
+    // runs; it only has to exist.
+    unsafe { CreateMutexW(std::ptr::null(), 0, name.as_ptr()).is_null() || GetLastError() != ERROR_ALREADY_EXISTS }
+}
+
+pub fn run(module: HMODULE) {
+    let dir = path_of(module).with_file_name("SubtitlesPlus");
+    // Without the folder, the log at least says so next to the .asi.
+    let _ = log::open(&dir.join("SubtitlesPlus.log")) || log::open(&dir.with_extension("log"));
+    log!("Subtitles Plus {}", env!("CARGO_PKG_VERSION"));
+    // This goes first: a copy that has lost its folder mustn't keep a complete
+    // one out.
+    if !dir.is_dir() {
+        return log!(
+            "The SubtitlesPlus folder isn't next to SubtitlesPlus.asi, so there's nothing to show. The mod stops here"
+        );
+    }
+    if !first_copy() {
+        return log!(
+            "Another copy of Subtitles Plus (or Overheard, its old name) already runs in this game, so this one stops. \
+             Look in mods and in plugins"
+        );
+    }
+    if std::panic::catch_unwind(|| work(module as usize, &dir)).is_err() {
+        log!("Something went wrong inside the mod. It stops here; the game isn't affected");
+        stage().set(Vec::new());
+    }
+}
+
+fn load(dir: &Path) -> Result<(Library, Talk), String> {
+    let bytes = |name: &str| std::fs::read(dir.join(name)).map_err(|e| format!("SubtitlesPlus\\{name}: {e}"));
+    let text = |name: &str| String::from_utf8(bytes(name)?).map_err(|_| format!("{name} isn't saved as UTF-8"));
+    let mut library = Library::read(&bytes("fingerprints.bin")?, &text("subtitles.txt")?).map_err(|e| e.to_string())?;
+    let videos = text("tv.txt").and_then(|t| library.add_videos(&t).map_err(|e| e.to_string()));
+    if let Err(e) = videos {
+        log!("{e}. So there are no subtitles for TV and phone videos");
+    }
+    let book = |name: &str, what: &str| {
+        let read = || {
+            let bin = bytes(&format!("{name}.bin"))?;
+            Book::read(name, &bin, text(&format!("{name}.txt"))?).map_err(|e| e.to_string())
+        };
+        read().unwrap_or_else(|e| {
+            log!("{e}. So there are no subtitles for {what}");
+            Book::default()
+        })
+    };
+    // Both of them even if they're switched off, since the menu can change that.
+    let (street, police) = (book("street", "people in the street"), book("police", "the police radio"));
+    Ok((library, Talk { street, police }))
+}
+
+fn work(module: usize, dir: &Path) {
+    let file = dir.join("SubtitlesPlus.ini");
+    let (settings, wrong) = match std::fs::read_to_string(&file) {
+        Ok(text) => Settings::read(&text),
+        // The package has no settings file, so that updates never touch it.
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+            let wrong = std::fs::write(&file, settings::FILE.replace('\n', "\r\n")).err();
+            (Settings::default(), wrong.map(|e| format!("can't write it: {e}")).into_iter().collect())
+        }
+        Err(e) => (Settings::default(), vec![format!("{e}; using the defaults")]),
+    };
+    wrong.iter().for_each(|w| log!("SubtitlesPlus.ini, {w}"));
+    let own: Vec<_> = menu::keys().filter(|key| settings.get(key) != Settings::default().get(key)).collect();
+    if !own.is_empty() {
+        log!("Your own settings: {}", settings.list(&own));
+    }
+    let (library, talk) = match load(dir) {
+        Ok(files) => files,
+        Err(e) => return log!("{e}. Without it there's nothing to show, so the mod stops here"),
+    };
+    log!(
+        "{} clips, {} videos, {} lines, {} fingerprints",
+        library.clips.len() - library.videos.len(),
+        library.videos.len(),
+        library.clips.iter().map(|c| c.lines.len()).sum::<usize>(),
+        library.fingerprints()
+    );
+    log!("{} clips of people in the street, {} of the police radio", talk.street.clips(), talk.police.clips());
+    // They live as long as the game does.
+    let ears: &'static Ears = Box::leak(Box::new(Ears::new(library, talk)));
+    let Some(game) = hook::install(ears) else {
+        return;
+    };
+    // SAFETY: looks up a loaded module by name.
+    if !unsafe { GetModuleHandleW(w!("radio-subs.asi")) }.is_null() {
+        log!("radio-subs.asi is running too. Take it out of the mods folder, or podcasts get two sets of subtitles");
+    }
+    let worker = Worker {
+        module,
+        settings,
+        file,
+        menu: None,
+        look: Some(Instant::now()),
+        looks: 0,
+        unsaved: Vec::new(),
+        save: None,
+        ears,
+        game,
+        director: Director::default(),
+        street: Street::default(),
+        started: Instant::now(),
+        videos: false,
+        hook: Hook::Absent,
+        script_runs: false,
+        unseen: Duration::ZERO,
+        window: None,
+        speaker_names: true,
+        diary: Diary::default(),
+    };
+    worker.run();
+}
+
+struct Worker {
+    module: usize,
+    settings: Settings,
+    /// Where they come from.
+    file: PathBuf,
+    /// Our page in VISE's menu, once it's there.
+    menu: Option<Menu>,
+    /// When to look for that menu, if we still have to, and how often we have.
+    look: Option<Instant>,
+    looks: u32,
+    /// What has been chosen there and isn't in the file yet, and when to save.
+    unsaved: Vec<&'static str>,
+    save: Option<Instant>,
+    ears: &'static Ears,
+    game: Game,
+    director: Director,
+    street: Street,
+    started: Instant,
+    /// We follow the videos, or have given up on that.
+    videos: bool,
+    hook: Hook,
+    script_runs: bool,
+    /// Time spent offering lines to the game since it last took one.
+    unseen: Duration,
+    /// Whether our window shows the lines; `None` before it ever did.
+    window: Option<bool>,
+    /// The game's own Speaker Name option.
+    speaker_names: bool,
+    diary: Diary,
+}
+
+impl Worker {
+    fn run(mut self) {
+        loop {
+            self.find_the_videos();
+            self.find_a_screen();
+            self.follow_the_menu(Instant::now());
+            self.tick(Instant::now());
+            std::thread::sleep(TICK);
+        }
+    }
+
+    fn find_the_videos(&mut self) {
+        if self.videos {
+            return;
+        }
+        self.videos = hook::watch_videos(self.game);
+        if !self.videos && self.started.elapsed() > WAIT_FOR_VIDEOS {
+            log!("The game doesn't seem to play videos the way we know, so TV and phone get no subtitles");
+            self.videos = true;
+        }
+    }
+
+    /// Puts our page into VISE's menu, and takes over what is chosen there.
+    fn follow_the_menu(&mut self, now: Instant) {
+        if self.look.is_some_and(|due| now >= due) {
+            self.looks += 1;
+            self.look = None;
+            match menu::find(&self.settings) {
+                Search::Absent => {
+                    self.look = Some(now + LOOK);
+                    if self.looks == LOOKS {
+                        log!("VISE's menu isn't running, so the settings are only in SubtitlesPlus.ini");
+                    }
+                }
+                Search::Refused => {
+                    log!(
+                        "This VISE's menu doesn't take pages from other mods, so the settings are only in SubtitlesPlus.ini"
+                    )
+                }
+                Search::Found(menu, missing) => {
+                    self.menu = Some(menu);
+                    log!("VISE's menu has a page for Subtitles Plus now, under Extensions & Custom Menus");
+                    if missing > 0 {
+                        log!("It couldn't take {missing} of the settings. Those are only in SubtitlesPlus.ini");
+                    }
+                }
+            }
+        }
+        let changed = self.menu.as_ref().map(|menu| menu.changes(&mut self.settings));
+        for key in changed.unwrap_or_default() {
+            stage().renamed |= matches!(key, "names" | "name_colors");
+            if !self.unsaved.contains(&key) {
+                self.unsaved.push(key);
+            }
+            self.save = Some(now + SAVE);
+        }
+        if self.save.is_some_and(|due| now >= due) {
+            self.save = None;
+            let list = self.settings.list(&self.unsaved);
+            match self.settings.save(&self.unsaved, &self.file) {
+                Ok(()) => {
+                    log!("From the menu, and saved in SubtitlesPlus.ini: {list}");
+                    self.unsaved.clear();
+                }
+                // They stay on the list for the next time something changes.
+                Err(e) => {
+                    log!("From the menu, but only until the game closes: {list}. Can't save SubtitlesPlus.ini: {e}")
+                }
+            }
+        }
+    }
+
+    /// The game's own box if we can get to it, our window otherwise.
+    fn find_a_screen(&mut self) {
+        if self.hook == Hook::Absent && self.settings.draw != Draw::Window {
+            self.hook = vicehook::start(self.module as HMODULE, self.game);
+            match self.hook {
+                Hook::Absent => {}
+                Hook::TooOld => {
+                    log!("This ViceHook has no subtitle functions. VISE 0.9.9 and later bring one that does")
+                }
+                Hook::Ready => log!("Lines go into the game's own subtitles, through ViceHook"),
+            }
+        }
+        let reason = match (self.settings.draw, self.hook) {
+            (Draw::Game, _) => None,
+            (Draw::Window, _) => Some("as SubtitlesPlus.ini says"),
+            (Draw::Auto, Hook::Ready) if self.script_runs => {
+                (self.unseen > PATIENCE[0]).then_some("because the game doesn't take them")
+            }
+            (Draw::Auto, Hook::Ready) => (self.unseen > PATIENCE[1]).then_some("because VISE doesn't run our script"),
+            (Draw::Auto, Hook::TooOld) => Some("since this ViceHook can't"),
+            (Draw::Auto, Hook::Absent) => {
+                (self.started.elapsed() > WAIT_FOR_VISE).then_some("since VISE isn't running")
+            }
+        };
+        if self.window.unwrap_or(false) == reason.is_some() {
+            return;
+        }
+        if let Some(reason) = reason {
+            log!("Lines go into a window over the game, {reason}");
+        }
+        if self.window.replace(reason.is_some()).is_none() {
+            let game = self.game;
+            let thread = std::thread::Builder::new().name("SubtitlesPlus window".into());
+            let _ = thread.spawn(move || window::run(move || game.paused() || !game.playing()));
+        }
+        stage().window = reason.is_some();
+    }
+
+    fn tick(&mut self, now: Instant) {
+        let library = &self.ears.library;
+        let heard = self.ears.heard(now);
+        let options = self.game.options();
+        let mut radio = self.game.radio();
+        if radio.on && (Director::needs_proof(library, &heard) || self.diary.asks(now, &heard)) {
+            radio.tracks = self.game.tracks();
+            self.diary.tracks(now, library, &radio);
+        }
+        let (theirs, went_up) = {
+            // Read under the stage's lock, so that no line of ours comes in between.
+            let mut stage = stage();
+            let theirs = self.game.subtitle_handles().map_or(Vec::new(), |h| stage.game_lines(now, h));
+            (theirs, std::mem::take(&mut stage.went_up))
+        };
+        for (key, ms) in went_up {
+            let from = match key.0 {
+                THEIRS => From::Video,
+                what if what & STREET != 0 && self.street.shown(what & !STREET, ms) => From::Police,
+                what if what & STREET != 0 => From::Street,
+                clip if library.clips[clip as usize].kind.is_video() => From::Video,
+                _ => From::Radio,
+            };
+            self.diary.went_up(from, key, ms);
+        }
+        self.diary.sum_up(now);
+        let view = View {
+            playing: self.game.playing(),
+            paused: self.game.paused(),
+            subtitles: options.is_none_or(|o| o.subtitles),
+            game_line: !theirs.is_empty(),
+            radio,
+        };
+        let theirs: Vec<_> = theirs.into_iter().map(|h| (h, self.game.subtitle(h).unwrap_or_default())).collect();
+        self.diary.theirs(&theirs);
+        if let Some(o) = options {
+            self.speaker_names = o.speaker_names;
+            window::look(o.size, o.background);
+        }
+        self.diary.options(options);
+        self.diary.radio(&self.game, library, &view, &heard);
+        self.diary.unheard(now, self.ears, &view, &heard);
+        if view.playing {
+            self.diary.colors(&self.game, now);
+            self.diary.waits(&self.game);
+        }
+        let (mut playing, notes) = {
+            let mut screens = hook::screens();
+            if view.paused {
+                screens.wait(now);
+            }
+            (screens.look(now, library, &self.settings, &self.game), std::mem::take(&mut screens.notes))
+        };
+        notes.iter().for_each(|note| log!("{note}"));
+        if let Some(playing) = &mut playing {
+            playing.sees(&theirs);
+        }
+        self.diary.wishes(playing.as_ref());
+        let names = self.settings.names && self.speaker_names;
+        let colors = self.settings.name_colors;
+        let captions = self.director.step(&self.settings, library, now, &heard, playing.as_ref(), &view);
+        let mut want: Vec<Want> = captions
+            .iter()
+            .filter_map(|c| {
+                let (who, text) = if c.clip == THEIRS {
+                    let wishes = playing.as_ref()?.wishes.as_ref()?;
+                    (None, &wishes.iter().find(|wish| wish.number == c.line)?.text)
+                } else {
+                    let clip = &library.clips[c.clip as usize];
+                    let line = &clip.lines[c.line as usize];
+                    (line.who.filter(|_| names).map(|i| &clip.cast[usize::from(i)]), &line.text)
+                };
+                Some(Want {
+                    key: (c.clip, c.line),
+                    name: who.map(|(name, _)| name.clone()),
+                    color: who.filter(|_| colors).map(|(_, color)| *color),
+                    text: text.clone(),
+                    since: now.checked_sub(Duration::from_millis(c.age_ms.into())).unwrap_or(now),
+                    until: now + Duration::from_millis(c.left_ms.into()),
+                })
+            })
+            .collect();
+        self.follow_the_street(now, &view, theirs, names, &mut want);
+        if !view.paused {
+            let mut stage = stage();
+            if stage.runs && !std::mem::replace(&mut self.script_runs, true) {
+                self.unseen = Duration::ZERO;
+            } else if self.hook == Hook::Ready && !stage.window && !want.is_empty() {
+                let unseen = !stage.runs || stage.refused > 0;
+                self.unseen = if unseen { self.unseen + TICK } else { Duration::ZERO };
+            }
+            stage.set(want);
+        }
+    }
+
+    /// Adds what people around the player and the police radio say, if there's
+    /// room next to the rest.
+    fn follow_the_street(
+        &mut self,
+        now: Instant,
+        view: &View,
+        theirs: Vec<(u32, String)>,
+        names: bool,
+        want: &mut Vec<Want>,
+    ) {
+        if view.paused {
+            return self.street.wait(now);
+        }
+        let (talk, news) = (&self.ears.talk, self.ears.news());
+        if !view.playing || !view.subtitles {
+            return self.street.clear();
+        }
+        let screen = Screen {
+            theirs: theirs.into_iter().map(|(_, line)| line).collect(),
+            room: AT_ONCE.saturating_sub(want.len()),
+            aside: !self.settings.next_to_game_lines && self.director.game_talks(now),
+        };
+        let said = self.street.step(&self.settings, now, talk, &news, &screen, &self.game);
+        want.extend(said.into_iter().map(|s| Want {
+            key: (STREET | s.key.0, s.key.1),
+            name: s.name.filter(|_| names).map(Into::into),
+            color: self.settings.name_colors.then_some(s.color),
+            text: s.text,
+            since: s.since,
+            until: s.until,
+        }));
+        self.street.notes.drain(..).for_each(|note| log!("{note}"));
+        if self.settings.street {
+            self.diary.street(now, self.ears, &self.street);
+        }
+    }
+}
+
+/// Writes down what changes, and only that. The parts about stations and
+/// tracks are there to learn from: how the game describes what it plays.
+#[derive(Default)]
+struct Diary {
+    options: Option<Option<Options>>,
+    /// On, tuned to, and whether the player isn't the driver.
+    station: Option<(bool, Option<u32>, bool)>,
+    paused: bool,
+    /// Clip, station, and whether it was the player's.
+    clips: HashSet<(u32, Option<u32>, bool)>,
+    /// Length in hundredths, category and names of what the station plays.
+    playing: Vec<Item>,
+    /// Those that should be a clip of ours, which one, and since when.
+    due: Vec<(Item, Vec<u32>, Instant)>,
+    asked: Option<Instant>,
+    /// Since when we wait for somebody in the street to say something, and
+    /// whether that's over.
+    silent: (Option<Instant>, bool),
+    /// The game's own lines that are up, and how many there have been.
+    theirs: Vec<(u32, String)>,
+    count: u32,
+    /// The same for those that it would like to have up for a video.
+    wishes: Vec<u32>,
+    wished: u32,
+    /// How long it makes its lines wait.
+    waits: Option<u32>,
+    /// How many ms late lines were since the last time we summed that up, and
+    /// which ones those are.
+    late: [Vec<u32>; 4],
+    counted: HashSet<(u32, u32)>,
+    summed_up: Option<Instant>,
+    colored: bool,
+    looked: Option<Instant>,
+}
+
+type Item = (i64, u32, [u32; 2]);
+
+/// Where a line is from.
+#[derive(Clone, Copy)]
+enum From {
+    Radio,
+    Video,
+    Street,
+    Police,
+}
+
+fn passed(since: &mut Option<Instant>, now: Instant, wait: Duration) -> bool {
+    let passed = since.is_none_or(|t| now.saturating_duration_since(t) >= wait);
+    if passed {
+        *since = Some(now);
+    }
+    passed
+}
+
+fn formats(ears: &Ears) -> String {
+    let formats: Vec<_> = ears.formats().iter().take(8).map(|(f, n)| format!("{f:02x}: {n}")).collect();
+    format!("Packets by format: {}", formats.join(", "))
+}
+
+impl Diary {
+    /// Whether it wants to know what the station plays: once a second and for
+    /// every new clip.
+    fn asks(&mut self, now: Instant, heard: &[Heard]) -> bool {
+        let new = |h: &Heard| !self.clips.iter().any(|&(c, ..)| c == h.clip);
+        heard.iter().any(new) || passed(&mut self.asked, now, Duration::from_secs(1))
+    }
+
+    fn tracks(&mut self, now: Instant, library: &Library, radio: &Radio) {
+        self.asked = Some(now);
+        let item = |t: &Track| ((t.seconds * 100.0).round() as i64, t.category, t.names);
+        for track in radio.tracks.iter().filter(|t| !self.playing.contains(&item(t))) {
+            let plays = |c: &Clip| radio.station.is_some_and(|s| Director::plays(library, s, c));
+            let same = |c: &Clip| plays(c) && track.is(c).is_some();
+            let clips: Vec<_> = (0..).zip(&library.clips).filter(|(_, c)| same(c)).map(|(i, _)| i).collect();
+            let numbers: Vec<_> = clips.iter().map(|&i: &u32| library.clips[i as usize].number.to_string()).collect();
+            let ours = if clips.is_empty() { String::new() } else { format!(", so clip {}", numbers.join(" or ")) };
+            let (seconds, category, [a, b]) = (track.seconds, track.category, track.names);
+            log!("The station plays {a:#010x} {b:#010x}, category {category}, {seconds:.2} s{ours}");
+            if !clips.is_empty() {
+                self.due.push((item(track), clips, now));
+            }
+        }
+        self.playing = radio.tracks.iter().map(item).collect();
+        self.due.retain(|(item, ..)| self.playing.contains(item));
+    }
+
+    /// Clips the game says it plays and that we don't recognise.
+    fn unheard(&mut self, now: Instant, ears: &Ears, view: &View, heard: &[Heard]) {
+        if !view.radio.on {
+            self.due.clear();
+        }
+        self.due.retain_mut(|(_, clips, since)| {
+            if view.paused {
+                *since = now;
+            }
+            if heard.iter().any(|h| clips.contains(&h.clip)) {
+                return false;
+            }
+            let waiting = now.saturating_duration_since(*since) < DEAF;
+            if !waiting {
+                let clip = ears.library.clips[clips[0] as usize].number;
+                log!("Can't make out clip {clip}, though the game plays it. {}", formats(ears));
+            }
+            waiting
+        });
+    }
+
+    /// Nobody in the street says anything that we recognise.
+    fn street(&mut self, now: Instant, ears: &Ears, street: &Street) {
+        let since = *self.silent.0.get_or_insert(now);
+        if !self.silent.1 && now.saturating_duration_since(since) > SILENT {
+            self.silent.1 = true;
+            if street.heard() == 0 {
+                log!("Haven't recognised anybody in the street yet. {}", formats(ears));
+            }
+        }
+    }
+
+    /// The game's own lines, to compare ours with.
+    fn theirs(&mut self, up: &[(u32, String)]) {
+        for (_, line) in up.iter().filter(|l| !l.1.is_empty() && !self.theirs.contains(l)) {
+            self.count += 1;
+            if self.count <= MOST {
+                log!("The game's own: {}", bare(line));
+            }
+            if self.count == MOST {
+                log!("The game's own: the log leaves them out from here on, to stay short");
+            }
+        }
+        self.theirs = up.to_vec();
+    }
+
+    /// What the game has to say itself in a video, and whether it does.
+    fn wishes(&mut self, playing: Option<&Playing>) {
+        let wishes = playing.and_then(|p| p.wishes.as_deref()).unwrap_or_default();
+        self.wishes.retain(|number| wishes.iter().any(|wish| wish.number == *number));
+        for wish in wishes.iter().filter(|wish| wish.up || wish.ms >= SETTLED_MS) {
+            if self.wishes.contains(&wish.number) {
+                continue;
+            }
+            self.wishes.push(wish.number);
+            self.wished += 1;
+            if self.wished <= MOST {
+                let who =
+                    if wish.up { "the game shows this itself" } else { "the game leaves this out, so we show it" };
+                log!("TV, {who}: {}", wish.text);
+            }
+        }
+    }
+
+    fn waits(&mut self, game: &Game) {
+        let ms = game.texts_wait();
+        if self.waits.replace(ms) != Some(ms) {
+            log!("The game makes its own subtitles wait for {ms} ms");
+        }
+    }
+
+    fn went_up(&mut self, from: From, key: (u32, u32), late: u32) {
+        // Some go up a second time.
+        if self.counted.insert(key) {
+            self.late[from as usize].push(late);
+        }
+    }
+
+    /// How late lines have been lately.
+    fn sum_up(&mut self, now: Instant) {
+        if !passed(&mut self.summed_up, now, SUM_UP) {
+            return;
+        }
+        self.counted.clear();
+        let topics = ["radio", "TV", "street", "police radio"].iter().zip(&mut self.late);
+        let sums: Vec<_> = topics
+            .filter(|(_, late)| !late.is_empty())
+            .map(|(topic, late)| {
+                let mut late = std::mem::take(late);
+                late.sort_unstable();
+                let within = |tenths: usize| late[(late.len() * tenths / 10).min(late.len() - 1)];
+                format!("{topic} {} and {} ms ({} lines)", within(5), within(9), late.len())
+            })
+            .collect();
+        if !sums.is_empty() {
+            log!("How late lines were, half of them and nine in ten at most: {}", sums.join(", "));
+        }
+    }
+
+    fn options(&mut self, options: Option<Options>) {
+        if self.options != Some(options) {
+            self.options = Some(options);
+            match options {
+                Some(o) => log!("The game's options: {o:?}"),
+                None => log!("The game's options can't be read yet; going by SubtitlesPlus.ini alone"),
+            }
+        }
+    }
+
+    fn radio(&mut self, game: &Game, library: &Library, view: &View, heard: &[Heard]) {
+        if self.paused != view.paused {
+            self.paused = view.paused;
+            log!("{} (flags {:?})", if view.paused { "Paused" } else { "Back in the game" }, game.pause_flags());
+        }
+        let Radio { on, station, riding, tracks } = &view.radio;
+        if self.station != Some((*on, *station, *riding)) {
+            self.station = Some((*on, *station, *riding));
+            let name = match station {
+                None => "nothing".into(),
+                Some(0) => "a station we can't read".into(),
+                Some(h) => match library.stations.iter().find(|(s, _)| s == h) {
+                    Some((_, name)) => name.clone(),
+                    None => format!("a station we don't know ({h:#010x})"),
+                },
+            };
+            let whose = if *riding { ", you aren't driving" } else { "" };
+            log!("Radio {}, tuned to {name}{whose}", if *on { "on" } else { "off" });
+            self.clips.clear();
+        }
+        for h in heard.iter().filter(|_| *on) {
+            let clip = &library.clips[h.clip as usize];
+            let ours = Director::ours(library, clip, &view.radio).is_some();
+            if !self.clips.insert((h.clip, *station, ours)) {
+                continue;
+            }
+            let game = match tracks.iter().find_map(|t| t.is(clip)) {
+                Some(Why::Hash) => "the game agrees, by name",
+                Some(_) => "the game agrees, by length",
+                None if tracks.is_empty() => "the game doesn't say what it plays",
+                None => "the game says it plays something else",
+            };
+            let verdict = match clip.kind {
+                _ if ours => "Yours",
+                Kind::News | Kind::Advert => "Not sure it's yours",
+                _ => "Someone else's",
+            };
+            let (number, at, title, seconds) = (clip.number, h.packet / 50, &clip.title, clip.seconds());
+            log!("{verdict}: clip {number} at {at} s, {title} ({seconds:.2} s); {game}");
+        }
+    }
+
+    /// The color table fills up while the game loads.
+    fn colors(&mut self, game: &Game, now: Instant) {
+        if self.colored || !passed(&mut self.looked, now, Duration::from_secs(5)) {
+            return;
+        }
+        let table = game.colors();
+        if table.is_empty() {
+            return;
+        }
+        self.colored = true;
+        let chosen = paint::choose(&table);
+        let used: Vec<_> = chosen.iter().map(|c| format!("{:08x} {:02x?}", c.hash, c.rgb)).collect();
+        log!("{} text colors in the game, using {}", table.len(), used.join(", "));
+        if chosen.is_empty() {
+            log!("None of them look like the game's own speaker colors, so names stay white");
+        }
+        stage().palette = chosen;
+    }
+}

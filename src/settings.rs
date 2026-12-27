@@ -1,0 +1,381 @@
+//! `SubtitlesPlus.ini`.
+
+use std::ops::RangeInclusive;
+use std::path::Path;
+use std::{fs, io};
+
+use crate::clips::Kind;
+
+/// What the file says when the mod makes it, at its first start.
+pub const FILE: &str = include_str!("SubtitlesPlus.ini");
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Draw {
+    /// The game's subtitles if they can be reached, our own window if not.
+    Auto,
+    Game,
+    Window,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Settings {
+    pub podcasts: bool,
+    pub talk_shows: bool,
+    pub djs: bool,
+    pub jingles: bool,
+    pub news: bool,
+    pub ads: bool,
+    pub tv: bool,
+    pub phone_videos: bool,
+    pub street: bool,
+    pub police_radio: bool,
+    /// How far away a TV may be, in meters, and somebody who says something.
+    pub tv_distance: i32,
+    pub street_distance: i32,
+    pub names: bool,
+    pub name_colors: bool,
+    /// The first is for the radio and TV, the second for people and the police
+    /// radio.
+    pub hide_for_game_lines: bool,
+    pub next_to_game_lines: bool,
+    pub delay_ms: i32,
+    pub tv_delay_ms: i32,
+    pub draw: Draw,
+}
+
+impl Settings {
+    const NEW: Self = Self {
+        podcasts: true,
+        talk_shows: true,
+        djs: true,
+        jingles: true,
+        news: true,
+        ads: true,
+        tv: true,
+        phone_videos: true,
+        street: true,
+        police_radio: true,
+        tv_distance: 4,
+        street_distance: 4,
+        names: true,
+        name_colors: true,
+        hide_for_game_lines: true,
+        next_to_game_lines: true,
+        delay_ms: 0,
+        tv_delay_ms: 0,
+        draw: Draw::Auto,
+    };
+}
+
+impl Default for Settings {
+    fn default() -> Self {
+        Self::NEW
+    }
+}
+
+/// Where one of the settings is kept, and for a number how far it goes.
+enum Field<'a> {
+    Switch(&'a mut bool),
+    Number(&'a mut i32, RangeInclusive<i32>),
+}
+
+impl Settings {
+    /// The one with this name in the file, for all but `draw`.
+    fn field(&mut self, key: &str) -> Option<Field<'_>> {
+        const METERS: RangeInclusive<i32> = 1..=100;
+        const DELAY: RangeInclusive<i32> = -5000..=5000;
+        Some(match key {
+            "podcasts" => Field::Switch(&mut self.podcasts),
+            "talk_shows" => Field::Switch(&mut self.talk_shows),
+            "djs" => Field::Switch(&mut self.djs),
+            "jingles" => Field::Switch(&mut self.jingles),
+            "news" => Field::Switch(&mut self.news),
+            "ads" => Field::Switch(&mut self.ads),
+            "tv" => Field::Switch(&mut self.tv),
+            "phone_videos" => Field::Switch(&mut self.phone_videos),
+            "street" => Field::Switch(&mut self.street),
+            "police_radio" => Field::Switch(&mut self.police_radio),
+            "tv_distance" => Field::Number(&mut self.tv_distance, METERS),
+            "street_distance" => Field::Number(&mut self.street_distance, METERS),
+            "names" => Field::Switch(&mut self.names),
+            "name_colors" => Field::Switch(&mut self.name_colors),
+            "hide_for_game_lines" => Field::Switch(&mut self.hide_for_game_lines),
+            "next_to_game_lines" => Field::Switch(&mut self.next_to_game_lines),
+            "delay_ms" => Field::Number(&mut self.delay_ms, DELAY),
+            "tv_delay_ms" => Field::Number(&mut self.tv_delay_ms, DELAY),
+            _ => return None,
+        })
+    }
+
+    /// The value of a switch, 0 or 1, or of a number.
+    pub fn get(mut self, key: &str) -> i32 {
+        match self.field(key) {
+            Some(Field::Switch(on)) => (*on).into(),
+            Some(Field::Number(number, _)) => *number,
+            None => 0,
+        }
+    }
+
+    pub fn set(&mut self, key: &str, value: i32) {
+        match self.field(key) {
+            Some(Field::Switch(on)) => *on = value != 0,
+            Some(Field::Number(number, range)) => *number = value.clamp(*range.start(), *range.end()),
+            None => {}
+        }
+    }
+
+    /// From where to where a number goes; `None` for a switch.
+    pub fn range(key: &str) -> Option<RangeInclusive<i32>> {
+        match Self::default().field(key)? {
+            Field::Switch(_) => None,
+            Field::Number(_, range) => Some(range),
+        }
+    }
+
+    /// These settings, the way the file has them, in one line.
+    pub fn list(self, keys: &[&str]) -> String {
+        let one = |key: &&str| format!("{key} = {}", self.written(key));
+        keys.iter().map(one).collect::<Vec<_>>().join(", ")
+    }
+
+    /// A value the way the file has it.
+    fn written(self, key: &str) -> String {
+        match Self::range(key) {
+            Some(_) => self.get(key).to_string(),
+            None => ["no", "yes"][usize::from(self.get(key) != 0)].into(),
+        }
+    }
+
+    /// Takes over one line of the file, or says what is wrong with it.
+    fn take(&mut self, key: &str, value: &str) -> Result<(), String> {
+        match self.field(key) {
+            Some(Field::Switch(on)) => {
+                *on = match value {
+                    "yes" | "on" | "true" | "1" => true,
+                    "no" | "off" | "false" | "0" => false,
+                    _ => return Err(format!("{key} is yes or no")),
+                }
+            }
+            Some(Field::Number(number, range)) => {
+                let wrong = || format!("{key} goes from {} to {}", range.start(), range.end());
+                *number = value.parse().ok().filter(|n| range.contains(n)).ok_or_else(wrong)?;
+            }
+            None if key == "draw" => {
+                self.draw = match value {
+                    "auto" => Draw::Auto,
+                    "game" => Draw::Game,
+                    "window" => Draw::Window,
+                    _ => return Err("draw is auto, game or window".into()),
+                }
+            }
+            None => return Err(format!("there is no setting called {key}")),
+        }
+        Ok(())
+    }
+
+    /// Reads the file and lists what it couldn't make sense of; those settings
+    /// keep their default.
+    pub fn read(input: &str) -> (Self, Vec<String>) {
+        let mut s = Self::default();
+        let mut wrong = Vec::new();
+        for (n, line) in input.trim_start_matches('\u{feff}').lines().enumerate() {
+            let line = line.trim();
+            if line.is_empty() || line.starts_with([';', '#', '[']) {
+                continue;
+            }
+            let taken = match line.split_once('=') {
+                Some((key, value)) => s.take(&key.trim().to_ascii_lowercase(), &value.trim().to_ascii_lowercase()),
+                None => Err("expected name = value".into()),
+            };
+            wrong.extend(taken.err().map(|e| format!("line {}: {e}", n + 1)));
+        }
+        (s, wrong)
+    }
+
+    /// The text of the file with these settings changed, and everything else
+    /// the way it was. What isn't in there yet goes at the end.
+    fn write(self, keys: &[&str], input: &str) -> String {
+        let mut out = String::new();
+        let mut missing = keys.to_vec();
+        for line in input.split_inclusive('\n') {
+            let named = |(name, value)| {
+                let name: &str = name;
+                let key = keys.iter().find(|k| name.trim_start_matches('\u{feff}').trim().eq_ignore_ascii_case(k))?;
+                Some((name, *key, value))
+            };
+            let Some((name, key, value)) = line.split_once('=').and_then(named) else {
+                out += line;
+                continue;
+            };
+            missing.retain(|k| *k != key);
+            let value: &str = value;
+            let rest = value.trim_start_matches([' ', '\t']);
+            let (before, after) = (&value[..value.len() - rest.len()], &rest[rest.trim_end().len()..]);
+            out += &format!("{name}={before}{}{after}", self.written(key));
+        }
+        let end = if input.contains("\r\n") { "\r\n" } else { "\n" };
+        for key in missing {
+            let new_line = if out.is_empty() || out.ends_with('\n') { "" } else { end };
+            out += &format!("{new_line}{key} = {}{end}", self.written(key));
+        }
+        out
+    }
+
+    /// Changes these settings in the file.
+    pub fn save(self, keys: &[&str], file: &Path) -> io::Result<()> {
+        let old = match fs::read_to_string(file) {
+            Err(e) if e.kind() == io::ErrorKind::NotFound => String::new(),
+            old => old?,
+        };
+        // It takes the place of the old one in one go, so that it's always whole.
+        let new = file.with_extension("new");
+        let saved = fs::write(&new, self.write(keys, &old)).and_then(|()| fs::rename(&new, file));
+        if saved.is_err() {
+            let _ = fs::remove_file(&new);
+        }
+        saved
+    }
+
+    pub fn shows(&self, kind: Kind) -> bool {
+        match kind {
+            Kind::Podcast => self.podcasts,
+            Kind::Talk | Kind::Show => self.talk_shows,
+            Kind::Banter | Kind::Mix => self.djs,
+            Kind::Ident => self.jingles,
+            Kind::News => self.news,
+            Kind::Advert => self.ads,
+            Kind::Tv => self.tv,
+            Kind::Phone => self.phone_videos,
+        }
+    }
+}
+
+/// The distances that the scenes in the tests are laid out for.
+#[cfg(test)]
+pub const FOR_SCENES: Settings = {
+    let mut s = Settings::NEW;
+    s.tv_distance = 12;
+    s.street_distance = 15;
+    s
+};
+
+/// What a line in the file can begin with.
+#[cfg(test)]
+pub const KEYS: [&str; 19] = [
+    "podcasts",
+    "talk_shows",
+    "djs",
+    "jingles",
+    "news",
+    "ads",
+    "tv",
+    "phone_videos",
+    "street",
+    "police_radio",
+    "tv_distance",
+    "street_distance",
+    "names",
+    "name_colors",
+    "hide_for_game_lines",
+    "next_to_game_lines",
+    "delay_ms",
+    "tv_delay_ms",
+    "draw",
+];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn shipped() -> String {
+        FILE.into()
+    }
+
+    #[test]
+    fn the_new_file_is_the_default() {
+        let file = shipped();
+        assert_eq!(Settings::read(&file), (Settings::default(), vec![]));
+        // ... and mentions every setting there is.
+        for key in KEYS {
+            assert!(file.lines().any(|l| l.starts_with(&format!("{key} ="))), "{key}");
+        }
+    }
+
+    #[test]
+    fn mistakes_keep_the_default() {
+        let (s, wrong) = Settings::read(
+            "\u{feff}news = off\nads=maybe\nshout = yes\nhello\ndelay_ms = -150\ndraw = Window\ntv_distance = 0\n",
+        );
+        assert_eq!((s.news, s.ads, s.delay_ms, s.draw, s.tv_distance), (false, true, -150, Draw::Window, 4));
+        let wants = [
+            "line 2: ads is yes or no",
+            "line 3: there is no setting called shout",
+            "line 4: expected name = value",
+            "line 7: tv_distance goes from 1 to 100",
+        ];
+        assert_eq!(wrong, wants);
+    }
+
+    #[test]
+    fn any_setting_can_change_and_nothing_else_does() {
+        for file in [shipped().replace('\r', ""), shipped().replace('\r', "").replace('\n', "\r\n")] {
+            for key in KEYS.into_iter().filter(|k| *k != "draw") {
+                let mut s = Settings::default();
+                let to = if Settings::range(key).is_some() { 33 } else { 0 };
+                s.set(key, to);
+                assert_eq!((s.get(key), s == Settings::default()), (to, false), "{key}");
+                let new = s.write(&[key], &file);
+                assert_eq!(Settings::read(&new), (s, vec![]), "{key}");
+                let changed: Vec<_> = file.lines().zip(new.lines()).filter(|(a, b)| a != b).collect();
+                assert_eq!(changed.len(), 1, "{key}");
+                assert_eq!(new.lines().count(), file.lines().count());
+                assert_eq!(new.matches("\r\n").count(), file.matches("\r\n").count());
+                assert_eq!(Settings::default().write(&[key], &new), file);
+            }
+        }
+    }
+
+    #[test]
+    fn writes_into_a_file_that_somebody_has_changed() {
+        let s = Settings { news: false, tv_distance: 20, street: false, ..Settings::default() };
+        let keys = ["news", "tv_distance", "street"];
+        let file = "\u{feff}News=on  \n; news = yes\n[mine]\nTV_distance =\t5\r\nstreet = what?\nnews = off\nads = no";
+        let new = "\u{feff}News=no  \n; news = yes\n[mine]\nTV_distance =\t20\r\nstreet = no\nnews = no\nads = no";
+        assert_eq!(s.write(&keys, file), new);
+        // Only what is asked for, and what wasn't there goes at the end.
+        assert_eq!(s.write(&["street"], "ads = no"), "ads = no\nstreet = no\n");
+        assert_eq!(s.write(&["street", "news"], "ads = no\r\n"), "ads = no\r\nstreet = no\r\nnews = no\r\n");
+        assert_eq!(s.write(&["tv_distance"], ""), "tv_distance = 20\n");
+        assert_eq!(s.write(&["news"], "news ="), "news =no");
+    }
+
+    #[test]
+    fn a_number_stays_in_its_range() {
+        let mut s = Settings::default();
+        s.set("street_distance", 1000);
+        s.set("tv_delay_ms", -9000);
+        s.set("draw", 1);
+        assert_eq!((s.street_distance, s.tv_delay_ms, s.draw), (100, -5000, Draw::Auto));
+        assert_eq!((Settings::range("tv_distance"), Settings::range("tv")), (Some(1..=100), None));
+    }
+
+    #[test]
+    fn saves_the_file() {
+        let dir = std::env::temp_dir().join(format!("subtitlesplus-settings-{}", std::process::id()));
+        fs::create_dir(&dir).unwrap();
+        let file = dir.join("SubtitlesPlus.ini");
+        let s = Settings { ads: false, ..Settings::default() };
+        s.save(&["ads"], &file).unwrap();
+        assert_eq!(fs::read_to_string(&file).unwrap(), "ads = no\n");
+        fs::write(&file, "ads = yes\nnews = no\n").unwrap();
+        s.save(&["ads"], &file).unwrap();
+        assert_eq!(fs::read_to_string(&file).unwrap(), "ads = no\nnews = no\n");
+        // One that isn't UTF-8 is somebody's, and stays the way it is.
+        fs::write(&file, b"; \xe8\nads = yes\n").unwrap();
+        assert!(s.save(&["ads"], &file).is_err());
+        assert_eq!(fs::read(&file).unwrap(), b"; \xe8\nads = yes\n");
+        assert_eq!(fs::read_dir(&dir).unwrap().count(), 1);
+        fs::remove_dir_all(&dir).unwrap();
+        assert!(s.save(&["ads"], &file).is_err());
+    }
+}

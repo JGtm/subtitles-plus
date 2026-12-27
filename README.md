@@ -1,0 +1,58 @@
+# Subtitles Plus
+
+![Subtitles Plus](images/cover.png)
+
+More subtitles for GTA VI, in the game's own style: radio, podcasts, TV, phone videos, police radio and people in the street.
+
+## What gets subtitles
+
+- **Radio and podcasts.** All 20 podcast episodes, talk shows, DJs, jingles, news and ads, with the speaker's name where it's known.
+- **TV and phone.** 144 videos. Shows in Spanish get English lines.
+- **Street.** Passers-by, clerks, gangs, the police, Jason and Lucia.
+- **Police radio.** Dispatch, helicopters, and officers who call in.
+
+Each of these has its own switch in VISE's menu. To keep the screen calm, TVs and people only count within 4 meters by default. Shouts, the police, Jason and Lucia count from 8, and megaphones from anywhere.
+
+The text is English, and song lyrics aren't in it. Most of the street lines were written down by a machine, so expect a wrong word now and then.
+
+## Install
+
+You need GTA VI build 1.0.2.1 on a launcher such as Vodka or Tequila, and [VISE](https://github.com/letilav0/VISE/releases) 0.9.10 or later. Download the zip from [Releases](https://github.com/nemojinn/subtitles-plus/releases).
+
+**With the installer:** close the game, unpack the whole zip and double-click `Install.cmd`. It finds VISE, copies the mod into the `plugins` folder, and asks before it switches off a mod that clashes with this one.
+
+**By hand:**
+
+1. Close the game.
+2. Find VISE's `plugins` folder. It's next to `vise_core.dll`: usually beside `vodka.exe` or `tequila.exe`, sometimes in the `mods` folder there.
+3. Copy `SubtitlesPlus.asi` and the `SubtitlesPlus` folder into it, next to each other.
+4. If you have `radio-subs.asi`, remove it. Otherwise podcasts get two sets of subtitles.
+
+Subtitles have to be on in the game's own settings. To uninstall, run `Uninstall.cmd` or delete the same two things.
+
+## Settings
+
+In the game, press F4 or Insert, then go to Extensions & Custom Menus and Subtitles Plus. The same settings are in `SubtitlesPlus\SubtitlesPlus.ini`, which the mod makes at its first start.
+
+Want more on the screen? Raise the street distance and the TV distance. Want less? Switch off People in the street or Police radio.
+
+## Something wrong?
+
+Open an issue and add `SubtitlesPlus\SubtitlesPlus.log`. It says what the mod heard, and why a line came up or didn't. Wrong words can be fixed in the text files in the same folder; corrections are welcome as pull requests to `data/`.
+
+## Building
+
+With Rust 1.98.1 and mingw-w64:
+
+```sh
+RUSTFLAGS="-C target-feature=+crt-static" cargo build --release --target x86_64-pc-windows-gnu
+sh package.sh target/x86_64-pc-windows-gnu/release/subtitles_plus.dll
+```
+
+`cargo test` checks the rules and the data files. `tests/fakegame/run.py` plays the finished mod against a stand-in for the game (needs Wine and Xvfb). `tools/run.sh` rebuilds the data files.
+
+## Credits and license
+
+Made by nemo, with code and research by Claude (Anthropic). It builds on radio-subs, Veyra-LocalizationPlus, gamesub-overlay, LeonidaPedia, SixNG, VISE and others: see [credits.txt](credits.txt).
+
+GNU GPL, version 3. An unofficial fan mod, not affiliated with Rockstar Games or Take-Two. It has no files from the game in it.
