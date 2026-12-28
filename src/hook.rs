@@ -5,18 +5,24 @@
 //! table. Once Vodka has filled that pointer in, we put our own function there;
 //! it looks at the command, never changes it, and always passes it on. The same
 //! goes for three functions of Bink, which plays the videos.
+//!
+//! Tequila's native version has no use for `XApuEnqueueCommand`: it puts jumps
+//! to a decoder of its own where the game's functions for Opus begin. There we
+//! make those jumps lead to us first.
 
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Mutex, MutexGuard, OnceLock};
 use std::time::{Duration, Instant};
 
+use windows_sys::Win32::System::Diagnostics::Debug::FlushInstructionCache;
 use windows_sys::Win32::System::Memory::{
-    MEM_COMMIT, MEMORY_BASIC_INFORMATION, PAGE_EXECUTE, PAGE_EXECUTE_READ, PAGE_EXECUTE_READWRITE,
-    PAGE_EXECUTE_WRITECOPY, PAGE_READWRITE, VirtualProtect, VirtualQuery,
+    MEM_COMMIT, MEM_FREE, MEM_RESERVE, MEMORY_BASIC_INFORMATION, PAGE_EXECUTE, PAGE_EXECUTE_READ,
+    PAGE_EXECUTE_READWRITE, PAGE_EXECUTE_WRITECOPY, PAGE_READWRITE, VirtualAlloc, VirtualProtect, VirtualQuery,
 };
+use windows_sys::Win32::System::Threading::GetCurrentProcess;
 
 use crate::ears::Ears;
-use crate::game::{ENQUEUE_SLOT, Game, SIZE, STAMP, VIDEO_SLOTS};
+use crate::game::{ENQUEUE_SLOT, Game, NATIVE_CONNECTED, NATIVE_OPUS, SIZE, STAMP, VIDEO_SLOTS};
 use crate::log::log;
 use crate::mem;
 use crate::screens::Screens;
@@ -85,6 +91,85 @@ unsafe extern "system" fn enqueue(connection: usize, command: *const Command, to
     unsafe { std::mem::transmute::<usize, Enqueue>(REAL.load(Ordering::Acquire))(connection, command, total) }
 }
 
+/// What the native version's decoder is asked for: a packet with two bytes in
+/// front of it, which count.
+#[repr(C)]
+#[derive(Clone, Copy)]
+struct Request {
+    packet: *const u8,
+    length: u64,
+    _10: u32,
+    stream: i32,
+}
+const HEAD: usize = 2;
+/// Where the game's object for a stream has its number; negative for none.
+const OBJECT_STREAM: usize = 0x5b58;
+/// Stands for the connection, of which the native version has none.
+const NATIVE: usize = 0;
+
+type BeginStream = unsafe extern "system" fn(usize, u32, u32, u32) -> u8;
+type OnStream = unsafe extern "system" fn(usize);
+type Decode = unsafe extern "system" fn(*const Request);
+
+/// The functions that the jumps at `NATIVE_OPUS` led to.
+static REAL_OPUS: [AtomicUsize; 4] = [const { AtomicUsize::new(0) }; 4];
+
+/// The stream of this object goes on to another sound.
+fn over(object: usize) {
+    let _ = std::panic::catch_unwind(|| {
+        let stream = mem::read::<i32>(object + OBJECT_STREAM).and_then(|s| u32::try_from(s).ok());
+        if let (Some(ears), Some(stream)) = (EARS.get(), stream) {
+            ears.reset(NATIVE, stream);
+        }
+    });
+}
+
+unsafe extern "system" fn begin_stream(object: usize, format: u32, channels: u32, rate: u32) -> u8 {
+    // SAFETY: the function that the jump led to, called as the game would.
+    let begun = unsafe {
+        let real = std::mem::transmute::<usize, BeginStream>(REAL_OPUS[0].load(Ordering::Acquire));
+        real(object, format, channels, rate)
+    };
+    // Only now it has its number.
+    over(object);
+    begun
+}
+
+unsafe extern "system" fn reset_stream(object: usize) {
+    over(object);
+    // SAFETY: as above.
+    unsafe { std::mem::transmute::<usize, OnStream>(REAL_OPUS[1].load(Ordering::Acquire))(object) }
+}
+
+unsafe extern "system" fn end_stream(object: usize) {
+    over(object);
+    // SAFETY: as above.
+    unsafe { std::mem::transmute::<usize, OnStream>(REAL_OPUS[2].load(Ordering::Acquire))(object) }
+}
+
+unsafe extern "system" fn decode(request: *const Request) {
+    if !request.is_null()
+        && let Some(ears) = EARS.get()
+    {
+        let _ = std::panic::catch_unwind(|| {
+            // SAFETY: the game keeps the request and its packet alive until
+            // the call returns.
+            unsafe {
+                let r = request.read_unaligned();
+                let length = (r.length as usize).saturating_sub(HEAD);
+                if let Ok(stream) = u32::try_from(r.stream)
+                    && !r.packet.is_null()
+                    && (1..=0x1_0000).contains(&length)
+                {
+                    ears.packet(NATIVE, stream, std::slice::from_raw_parts(r.packet.add(HEAD), length));
+                }
+            }
+        });
+    }
+    // SAFETY: as above.
+    unsafe { std::mem::transmute::<usize, Decode>(REAL_OPUS[3].load(Ordering::Acquire))(request) }
+}
+
 /// The video comes from memory, so what should say its name is its first byte.
 const FROM_MEMORY: u32 = 0x0400_0000;
 
@@ -142,8 +227,16 @@ fn region(at: usize) -> Option<MEMORY_BASIC_INFORMATION> {
     (n != 0).then_some(info)
 }
 
-/// Build stamp and image size, if a program image starts at `at`.
-fn image(at: usize) -> Option<(u32, u32)> {
+/// A program image: its build stamp and size, and whether it's the game as
+/// Tequila's native version has it. That is a copy with two sections more, so
+/// it's larger, though for a while it may say that it isn't.
+struct Image {
+    stamp: u32,
+    size: u32,
+    native: bool,
+}
+
+fn image(at: usize) -> Option<Image> {
     if mem::read::<u16>(at)? != u16::from_le_bytes(*b"MZ") {
         return None;
     }
@@ -151,12 +244,119 @@ fn image(at: usize) -> Option<(u32, u32)> {
     if mem::read::<u32>(pe)? != u32::from_le_bytes(*b"PE\0\0") {
         return None;
     }
-    Some((mem::read(pe + 8)?, mem::read(pe + 80)?))
+    let (count, optional) = (mem::read::<u16>(pe + 6)?, mem::read::<u16>(pe + 20)?);
+    let table = pe + 24 + usize::from(optional);
+    let mut names = (0..usize::from(count.min(96))).map(|i| mem::read::<u64>(table + i * 40));
+    let native = names.any(|name| name == Some(u64::from_le_bytes(*b".pcdata\0")));
+    Some(Image { stamp: mem::read(pe + 8)?, size: mem::read(pe + 80)?, native })
 }
 
-/// The game's image whose import slot is filled in, and what is in the slot.
+/// How the game's sound gets to the decoder.
+enum Way {
+    /// Through its import slot, and this is in there.
+    Slot(usize),
+    /// Through the native version's jumps.
+    Jumps,
+}
+
+/// Where the jump that a function begins with leads to, if it does.
+fn jump(at: usize) -> Option<(u64, usize)> {
+    let code = mem::read::<u64>(at)?;
+    let [first, a, b, c, d, ..] = code.to_le_bytes();
+    let to = (at + 5).wrapping_add_signed(i32::from_le_bytes([a, b, c, d]) as isize);
+    (first == 0xe9).then_some((code, to))
+}
+
+/// Room for our own jumps, close enough to `at` for a short one.
+fn room(at: usize) -> Option<usize> {
+    const REACH: usize = 0x7000_0000;
+    const GRAIN: usize = 0x1_0000;
+    let mut next = at.saturating_sub(REACH).max(GRAIN);
+    while next < at + REACH {
+        let info = region(next)?;
+        let end = info.BaseAddress as usize + info.RegionSize;
+        let start = next.next_multiple_of(GRAIN);
+        if info.State == MEM_FREE && start + 0x1000 <= end {
+            // SAFETY: new memory at an address where there is none.
+            let page = unsafe { VirtualAlloc(start as *const _, 0x1000, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE) };
+            if !page.is_null() {
+                return Some(page as usize);
+            }
+        }
+        next = end.max(next + GRAIN);
+    }
+    None
+}
+
+/// Makes the native version's jumps lead to our functions, which pass every
+/// call on to where they led before.
+fn listen_natively(game: Game) -> bool {
+    let ours = [
+        begin_stream as *const () as usize,
+        reset_stream as *const () as usize,
+        end_stream as *const () as usize,
+        decode as *const () as usize,
+    ];
+    let Some(page) = room(game.base + NATIVE_OPUS[0]) else {
+        return false;
+    };
+    let mut old = 0;
+    // SAFETY: a page of our own, large enough for four jumps to an address.
+    unsafe {
+        for (i, to) in ours.into_iter().enumerate() {
+            let at = (page + i * 16) as *mut u8;
+            at.copy_from_nonoverlapping([0xff, 0x25, 0, 0, 0, 0].as_ptr(), 6);
+            at.add(6).cast::<usize>().write_unaligned(to);
+        }
+        if VirtualProtect(page as *const _, 0x1000, PAGE_EXECUTE_READ, &mut old) == 0 {
+            return false;
+        }
+        FlushInstructionCache(GetCurrentProcess(), page as *const _, 0x1000);
+    }
+    (0..4).all(|i| {
+        let at = game.base + NATIVE_OPUS[i];
+        // SAFETY: these eight bytes are the start of a function: a jump, and
+        // after it nothing that ever runs. They lie in one piece, so whoever
+        // comes by sees either the old jump or the new one.
+        unsafe {
+            if VirtualProtect(at as *const _, 8, PAGE_EXECUTE_READWRITE, &mut old) == 0 {
+                return false;
+            }
+            let code = AtomicU64::from_ptr(at as *mut u64);
+            let done = loop {
+                let Some((was, real)) = jump(at) else {
+                    break false;
+                };
+                REAL_OPUS[i].store(real, Ordering::Release);
+                let Ok(far) = i32::try_from((page + i * 16) as i64 - (at + 5) as i64) else {
+                    break false;
+                };
+                let mut new = was.to_le_bytes();
+                new[1..5].copy_from_slice(&far.to_le_bytes());
+                // If another mod was quicker, it's the one to pass calls to.
+                if code.compare_exchange(was, u64::from_le_bytes(new), Ordering::AcqRel, Ordering::Acquire).is_ok() {
+                    break true;
+                }
+            };
+            VirtualProtect(at as *const _, 8, old, &mut old);
+            FlushInstructionCache(GetCurrentProcess(), at as *const _, 8);
+            done
+        }
+    })
+}
+
+/// What there is while the game isn't ready, for the log.
+#[derive(Default)]
+struct Seen {
+    /// Stamp and size of a large program that isn't the game as we know it.
+    other: Option<(u32, u32)>,
+    /// The native version's game, with its sound still to come.
+    native: bool,
+}
+
+/// The game's image once it's ready for us, and how its sound goes.
 /// Vodka also keeps a plain copy of the file in memory; its slot isn't.
-fn find(other_build: &mut Option<(u32, u32)>) -> Option<(Game, usize)> {
+fn find(seen: &mut Seen) -> Option<(Game, Way)> {
     let mut at = 0x1_0000;
     while at < 0x7fff_ffff_0000 {
         let info = region(at)?;
@@ -165,19 +365,30 @@ fn find(other_build: &mut Option<(u32, u32)>) -> Option<(Game, usize)> {
         if info.State != MEM_COMMIT {
             continue;
         }
-        match image(base) {
-            Some((STAMP, SIZE)) => {}
-            Some(other) => {
-                if other.1 > 0x0400_0000 {
-                    *other_build = Some(other);
+        let native = match image(base) {
+            Some(Image { stamp: STAMP, native: true, .. }) => true,
+            Some(Image { stamp: STAMP, size: SIZE, .. }) => false,
+            Some(Image { stamp, size, .. }) => {
+                if size > 0x0400_0000 {
+                    seen.other = Some((stamp, size));
                 }
                 continue;
             }
             None => continue,
-        }
+        };
         let game = Game { base };
-        if let Some(target) = imported(game, ENQUEUE_SLOT) {
-            return Some((game, target));
+        if !native {
+            if let Some(target) = imported(game, ENQUEUE_SLOT) {
+                return Some((game, Way::Slot(target)));
+            }
+        // Tequila doesn't start if it finds a change of ours where it is about
+        // to make its own, so those have to be in use already.
+        } else if mem::read::<u64>(base + NATIVE_CONNECTED).is_some_and(|c| c != 0)
+            && NATIVE_OPUS.iter().all(|at| jump(base + at).is_some())
+        {
+            return Some((game, Way::Jumps));
+        } else {
+            seen.native = true;
         }
     }
     None
@@ -198,14 +409,17 @@ fn imported(game: Game, slot: usize) -> Option<usize> {
 /// Waits for the game to start and begins listening.
 pub fn install(ears: &'static Ears) -> Option<Game> {
     let started = Instant::now();
-    let mut other_build = None;
+    let mut seen = Seen::default();
     let mut told = false;
-    let (game, real) = loop {
-        if let Some(found) = find(&mut other_build) {
+    let (game, way) = loop {
+        if let Some(found) = find(&mut seen) {
             break found;
         }
         if started.elapsed() > Duration::from_secs(30) && !std::mem::replace(&mut told, true) {
-            match other_build {
+            match seen.other {
+                _ if seen.native => {
+                    log!("The game is here, in Tequila's native version. Waiting for its sound to begin")
+                }
                 Some((stamp, size)) => log!(
                     "Still waiting for GTA VI 1.0.2.1. There is a program of another build here ({stamp:#010x}, {size:#x}); if that is the game, this version of the mod doesn't know it"
                 ),
@@ -216,7 +430,14 @@ pub fn install(ears: &'static Ears) -> Option<Game> {
     };
     log!("Found the game at {:#x}", game.base);
     let _ = EARS.set(ears);
-    if swap(game.base + ENQUEUE_SLOT, enqueue as *const () as usize, &REAL, real) {
+    let listens = match way {
+        Way::Slot(real) => swap(game.base + ENQUEUE_SLOT, enqueue as *const () as usize, &REAL, real),
+        Way::Jumps => {
+            log!("This is Tequila's native version, which decodes the sound itself");
+            listen_natively(game)
+        }
+    };
+    if listens {
         Some(game)
     } else {
         log!("Windows won't let us listen in on the audio. The mod stops here");

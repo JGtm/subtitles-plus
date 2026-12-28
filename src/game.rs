@@ -16,6 +16,12 @@ pub const STAMP: u32 = 0x6af7_83d4;
 pub const SIZE: u32 = 0x0b06_d000;
 /// Import slot of `xapu.dll!XApuEnqueueCommand`.
 pub const ENQUEUE_SLOT: usize = 0x0679_4158;
+/// Tequila's native version decodes Opus itself. It has put functions of its
+/// own in the place of these: a stream begun, begun anew and ended, and its next
+/// packet. (Tequila v0.8.1, native/crates/tequila-sound/src/program.rs.)
+pub const NATIVE_OPUS: [usize; 4] = [0x04ee_9920, 0x0004_8390, 0x04f2_0900, 0x04f2_0ad0];
+/// Not zero once its sound has begun, which is after all of that is in place.
+pub const NATIVE_CONNECTED: usize = 0x09ae_8960;
 /// And those of `BinkOpenWithOptions`, `BinkClose` and `BinkSetVolume`.
 pub const VIDEO_SLOTS: [usize; 3] = [0x0679_4210, 0x0679_41c0, 0x0679_4248];
 

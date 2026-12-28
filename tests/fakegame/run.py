@@ -10,7 +10,8 @@ police shout. menu: changes the settings in a stand-in for VISE's menu, and star
 still there. With VISE_MENU=<vise-menu.asi of your own VISE>, the log says whether that takes the page. lost: when the
 list of people isn't where it was.
 The others end up with our window and take pictures of it. refused: a ViceHook that turns lines down after the first two. old: one without the subtitle calls.
-late: one that only turns up at the end. They can run side by side."""
+late: one that only turns up at the end. They can run side by side.
+With "-native" behind it (game-native, street-native), the game is the one of Tequila's native version."""
 import os, shutil, struct, subprocess, sys, time
 from pathlib import Path
 
@@ -18,6 +19,7 @@ here = Path(__file__).resolve().parent
 asi, prefix, name = Path(sys.argv[1]).resolve(), sys.argv[2], sys.argv[3]
 root = here.parent.parent
 work = root / "target" / "fakegame" / name
+native, name = name.endswith("-native"), name.removesuffix("-native")
 shipped = next(d for d in (root / "data", root.parent / "SubtitlesPlus") if d.is_dir())
 default_ini = root / "src" / "SubtitlesPlus.ini"
 M64 = (1 << 64) - 1
@@ -126,12 +128,12 @@ if name == "menu" and (real := os.environ.get("VISE_MENU")):
     shutil.copy(real, work / "vise-menu.asi")
 elif name == "menu":
     subprocess.run(cc + ["-shared", "-o", work / "vise-menu.asi", here / "menu.c"], check=True)
-display = f":{80 + ['game', 'videos', 'street', 'chase', 'menu', 'lost', 'refused', 'old', 'late'].index(name)}"
+display = f":{80 + ['game', 'videos', 'street', 'chase', 'menu', 'lost', 'refused', 'old', 'late'].index(name) + 10 * native}"
 # A prefix of its own, so that no other run's window can take the focus.
 own = work / "prefix"
 shutil.copytree(prefix, own, symlinks=True, ignore=lambda d, _: ["drive_c"])
 (own / "drive_c").symlink_to(Path(prefix).resolve() / "drive_c")
-env = {"PATH": os.environ["PATH"], "HOME": os.environ["HOME"], "WINEPREFIX": str(own), "WINEDEBUG": "-all", "DISPLAY": display}
+env = {"PATH": os.environ["PATH"], "HOME": os.environ["HOME"], "WINEPREFIX": str(own), "WINEDEBUG": "-all", "DISPLAY": display} | ({"NATIVE": "1"} if native else {})
 screen = subprocess.Popen(["Xvfb", display, "-screen", "0", "1920x1080x24"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(1)
 win = lambda p: "Z:" + str(p).replace("/", "\\")

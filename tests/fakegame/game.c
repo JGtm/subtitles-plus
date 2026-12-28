@@ -14,6 +14,20 @@ typedef int(WINAPI *Enqueue)(void *, const void *, uint32_t *);
 enum { IMAGE = 0x0b06d000, SLOT = 0x06794158 };
 static uint8_t *img; static volatile LONG calls, sent, changed;
 __declspec(noinline) int WINAPI real_enqueue(void *h, const void *c, uint32_t *t) { (void)h; (void)c; InterlockedIncrement(&calls); if (t) *t = 77; return 0x1234; }
+// Tequila's native version instead: four jumps in the game's code to functions of its own, and nobody should use the slot.
+typedef struct { const uint8_t *packet; uint64_t bytes; uint32_t _10; int32_t stream; uint32_t _18[2], drop; uint8_t channels; } Request;
+static int native; static uint8_t *object; static const uint32_t OPUS[4] = {0x04ee9920, 0x00048390, 0x04f20900, 0x04f20ad0};
+__declspec(noinline) int WINAPI not_native(void *h, const void *c, uint32_t *t) { (void)h; (void)c; (void)t; puts("XApuEnqueueCommand, WHICH NOBODY SHOULD CALL"); return 1; }
+__declspec(noinline) uint8_t WINAPI native_begin(uint8_t *o, uint32_t format, uint32_t channels, uint32_t rate) { *(int32_t *)(o + 0x5b58) = (int32_t)format; if (channels != 2 || rate != 48000) changed++; InterlockedIncrement(&calls); return 1; }
+__declspec(noinline) void WINAPI native_stream(uint8_t *o) { if (o != object) changed++; InterlockedIncrement(&calls); }
+__declspec(noinline) void WINAPI native_decode(const Request *r) { if (r->bytes != 14 || r->drop != 9 || r->channels != 2) changed++; InterlockedIncrement(&calls); }
+static void make_native(void) { // two sections more, and the jumps by way of a page nearby
+    *(uint16_t *)(img + 0x86) = 1; *(uint16_t *)(img + 0x94) = 0xf0; memcpy(img + 0x188, ".pcdata", 8); *(uint32_t *)(img + 0xd0) += 0x4000; object = calloc(1, 0x6000);
+    void *ours[4] = {native_begin, native_stream, native_stream, native_decode}; DWORD old;
+    for (int i = 0; i < 4; i++) { uint8_t *relay = img + 0x2000 + i * 16, *at = img + OPUS[i]; memcpy(relay, "\xff\x25\0\0\0\0", 6); memcpy(relay + 6, &ours[i], 8);
+        memset(at, 0xcc, 10); *at = 0xe9; *(int32_t *)(at + 1) = (int32_t)(relay - (at + 5)); }
+    for (int i = 0; i < 4; i++) VirtualProtect(img + OPUS[i], 10, PAGE_EXECUTE_READ, &old); // two share a page
+    VirtualProtect(img + 0x2000, 64, PAGE_EXECUTE_READ, &old); }
 static uint32_t begin(const char *s, size_t n) { uint32_t h = 0; for (; n--; s++) { h += (uint8_t)*s; h += h << 10; h ^= h >> 6; } return h; }
 static uint32_t joaat(const char *s) { uint32_t h = begin(s, strlen(s)); h += h << 3; h ^= h >> 11; return h + (h << 15); }
 #define G64(rva) (*(volatile uint64_t *)(img + (rva)))
@@ -77,9 +91,12 @@ static void show_wishes(void) { // 0x145211fd0 and 0x142aac040, once per frame
 enum { RADIOS = 4, PEOPLE = 40, STREAMS = RADIOS + PEOPLE };
 typedef struct { int clip, at, on; double next; uint32_t seq; int end; } Radio; static Radio radios[STREAMS];
 static void send_packet(int i) { Radio *r = &radios[i]; uint8_t p[12] = {r->clip == 373 ? 0xf8 : 0xfc}; /* mono or stereo */ *(uint32_t *)(p + 1) = r->at++; *(uint32_t *)(p + 5) = r->clip;
+    if (native) { uint8_t with[14] = {12}; memcpy(with + 2, p, 12); Request q = {with, 14, 0, 40 + i, {0}, 9, 2}; r->seq++; ((void(WINAPI *)(const Request *))(img + OPUS[3]))(&q); sent++; r->next += r->clip > 3000 ? .03 : .02; return; }
     Cmd c = {0}; c.kind = 3; c.stream = 40 + i; c.seq = r->seq++; c.in = p; c.ilen = sizeof p; uint32_t t = 0;
     int v = ((Enqueue)G64(SLOT))((void *)0x77, &c, &t); sent++; if (v != 0x1234 || t != 77) changed++; r->next += r->clip > 3000 ? .03 : .02; /* the police radio is slower */ }
-static void command(int i, int kind) { Cmd c = {0}; c.kind = kind; c.stream = 40 + i; uint32_t t; ((Enqueue)G64(SLOT))((void *)0x77, &c, &t); sent++; }
+static void command(int i, int kind) {
+    if (native) { sent += 2; if (((uint8_t(WINAPI *)(void *, uint32_t, uint32_t, uint32_t))(img + OPUS[0]))(object, 40 + i, 2, 48000) != 1) changed++; ((void(WINAPI *)(void *))(img + OPUS[kind == 5 ? 1 : 2]))(object); return; }
+    Cmd c = {0}; c.kind = kind; c.stream = 40 + i; uint32_t t; ((Enqueue)G64(SLOT))((void *)0x77, &c, &t); sent++; }
 static void play(int i, int clip, double from) { command(i, 5); radios[i] = (Radio){clip, (int)(from * 50), clip != 0, now(), 0, 0}; }
 
 static const struct { int clip, packets; const char *name; } lines[] = {
@@ -210,13 +227,16 @@ int main(int argc, char **argv) { // game.exe <mod.asi> <lines|videos|street|cha
     setvbuf(stdout, 0, _IONBF, 0); t0 = now();
     img = VirtualAlloc(0, IMAGE, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
     memcpy(img, "MZ", 2); *(uint32_t *)(img + 0x3c) = 0x80; memcpy(img + 0x80, "PE\0", 4); *(uint32_t *)(img + 0x88) = 0x6af783d4; *(uint32_t *)(img + 0xd0) = IMAGE;
+    if ((native = getenv("NATIVE") != 0)) make_native();
     int pictures = !strcmp(argv[2], "pictures"), late = !strcmp(argv[2], "late");
     if (!late) attach(argv[3]);
     WNDCLASSA wc = {0}; wc.lpfnWndProc = wp; wc.lpszClassName = "fake"; wc.hInstance = GetModuleHandleA(0); wc.hbrBackground = CreateSolidBrush(RGB(70, 95, 110)); RegisterClassA(&wc);
     HWND w = CreateWindowExA(0, "fake", "fake game", WS_POPUP | WS_VISIBLE, 0, 0, 1920, 1080, 0, 0, wc.hInstance, 0); SetForegroundWindow(w); UpdateWindow(w);
     if (argc > 4 && *argv[4] != '-') { load_mod(argv[4]); wait(.2); }
     load_mod(argv[1]); if (argc > 5 && *argv[5] != '-') load_mod(argv[5]);
-    wait(.5); G64(OPEN_SLOT) = (uint64_t)real_open; G64(CLOSE_SLOT) = (uint64_t)real_close; G64(VOLUME_SLOT) = (uint64_t)real_volume; G64(SLOT) = (uint64_t)real_enqueue; double t = now(); while (G64(SLOT) == (uint64_t)real_enqueue && now() - t < 20) wait(.02);
+    wait(.5); G64(OPEN_SLOT) = (uint64_t)real_open; G64(CLOSE_SLOT) = (uint64_t)real_close; G64(VOLUME_SLOT) = (uint64_t)real_volume; G64(SLOT) = (uint64_t)(native ? not_native : real_enqueue); double t = now();
+    if (native) { uint64_t was = G64(OPUS[3]); wait(.5); printf("the jumps are %s before the sound begins\n", G64(OPUS[3]) == was ? "left alone" : "CHANGED"); G64(0x09ae8960) = 1; t = now(); while (G64(OPUS[3]) == was && now() - t < 20) wait(.02); }
+    else while (G64(SLOT) == (uint64_t)real_enqueue && now() - t < 20) wait(.02);
     printf("%7.2f hooked after %.2f s\n", now() - t0, now() - t);
     // The game finishes loading.
     manager = calloc(1, 0x1100); G64(0x0ab5cdf8) = (uint64_t)manager; for (int i = 0; i < 2; i++) list[i] = (uint64_t)(tracks[i] = calloc(1, 0x400));
