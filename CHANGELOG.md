@@ -9,7 +9,7 @@ Thanks to:
 
 - [matveef2016-hash](https://github.com/matveef2016-hash) for the Russian translation and the work on Tequila's native version ([#2](https://github.com/nemojinn/subtitles-plus/pull/2)).
 - [SiTWulf](https://github.com/SiTWulf) for the idea to follow the game's language ([#1](https://github.com/nemojinn/subtitles-plus/issues/1)).
-- PotentialLegend, nights and yulzer_y on gta6-mods.fr for reporting the problems on Tequila.
+- PotentialLegend, nights and yulzer_y on gta6-mods.fr for reporting problems on Tequila and with the radio subtitles.
 - KAZZius and Zote1181 on gta6-mods.fr for asking for Spanish and offering to help with it.
 - Yanno on gta6-mods.fr for confirming that the mod works on Vodka.
 
