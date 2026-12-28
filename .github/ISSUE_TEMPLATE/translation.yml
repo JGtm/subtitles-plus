@@ -1,0 +1,29 @@
+name: Translation fix
+description: A line that is wrong or could be better
+title: "[Translation] "
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options: [Spanish, Russian, English]
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: The line as it is now
+      description: Copy it from the screen or from the text file. Several lines are fine.
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: How it should read
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where you heard it
+      description: The station, podcast, show or ad, if you know it.
