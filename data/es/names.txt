@@ -1,0 +1,12 @@
+# Subtitles Plus: the names it gives people itself, in Spanish.
+#
+# Each line is a name in English, a tab and the name to show. Change the second one as you like.
+Dispatch	Central
+Helicopter	Helicóptero
+Police	Policía
+Tower	Torre
+Officer	Agente
+Woman	Mujer
+Man	Hombre
+Jason	Jason
+Lucia	Lucia

@@ -1,0 +1,3609 @@
+# Subtitles Plus: what GTA VI's TV shows, ads and phone videos say, in Spanish.
+#
+# A video starts with an @ line:
+#   @hash of its path  kind  frames  size  speaker=color;...  title
+# (the size only if no other video has the same size and length) and its lines follow:
+#   start ms  end ms  speaker  text
+# Columns are separated by tabs. Change the text as you like; keep the rest. You can add speakers, too.
+@e15f0d91	tv	2350	1920x1080		"Time to Act" movie trailer (Andrés de León plays himself)
+60	3340		En una carrera deslumbrante, ha hecho muchos papeles.
+3340	4420		Cabrón.
+4420	8200		Pero este podría ser el papel más difícil de Andrés de León hasta ahora:
+9480	11200		él mismo.
+15920	18160		Paga el rescate o el chico muere.
+18160	24060		Esta es la historia real de una leyenda del cine, un visionario, un padre de familia llevado al límite.
+24060	25260		Se te olvida
+26060	27740		que los actores no negocian.
+30000	35060		Porque la verdad va a doler a todo el que se cruce en el camino de Andrés de León.
+35060	38880		Serás el rey de tréboles, pero esta partida de póker se acaba de poner seria.
+38880	42680		Tranquilo, tengo un as bajo la manga, y dispara balas.
+42680	45520		Acaban de meterse con un actor de puta madre.
+61320	62800		¿Cómo has hecho eso?
+62800	64440		Me aprendí el guion
+65040	67160		y confié en el gran director de ahí arriba.
+68420	74800		Megamundo se enorgullece de presentar a Andrés de León como Andrés de León en Hora de actuar.
+75560	78040		Muy pronto, solo en Megamundo.
+@d768e70c	tv	1679	1920x1080		ARES sports car ad: "Become immortal"
+280	6660		Damas y caballeros, están a punto de presenciar un poder superior.
+8800	10000		Hoy
+10220	12460		trascendemos nuestros límites mortales
+13180	14880		y nos volvemos inmortales.
+14880	17840		Más grande que el hombre, más grande que la máquina.
+19240	22240		¿Eres salvaje y libre, o estás atrapado en una jaula?
+22240	23640		¿Sueño o estoy despierto?
+23640	25160		¿Crees?
+25160	28460		¿Estás listo
+29600	30840		para salir? Puedes ser una estrella.
+30840	32040		Solo da un paso hacia la luz.
+30840	32040		¿Crees?
+47180	48380		Oye, atrápame si puedes. Soy tu héroe veloz, americano.
+47332	49760		Creo que dije, ay, creo que dije que es tarde. Otra vez hablando de pasarlo en grande.
+55320	55966		Otra vez hablando de pasarlo en grande.
+@9b524dfa	tv	1354	1920x1080		Ammu-Nation ad: "Protecting Your Rights"
+1180	3140		¡Yija, nena!
+3140	7641		Hay quien dice que el patriotismo es racismo, y a eso respondo:
+7641	12422		"Este es un negro que conocemos. Se tira a blancas, así que a lo mejor el racista eres tú".
+12422	17580		Hay mucha gente que odia a Estados Unidos, odia las armas y odia a las tías buenas.
+17580	21300		Nosotros decimos: que se jodan.
+25980	27080		Ammu-Nation.
+27080	29440		Todo es hermoso en este país.
+29440	31920		Así que ven hoy a Phil's Ammu-Nation.
+31920	34180		Tenemos más armas de las que permite la ley.
+34180	35380		¡Yuju!
+36260	39580		En serio, parte de lo que vendemos es ilegal, seguro.
+@e5fdbde5	tv	900			Angstip ad: "Fly into the Funset"
+160	2200		¿Crees que la vida no tiene sentido?
+2200	5160		¿Quieres que se acabe todo de una vez?
+5160	9140		Buenas noticias: eso ya es historia gracias a Angstapam.
+10080	15580		Angstapam es un medicamento que elimina las partes de tu cerebro que te causan preocupación.
+15580	16780		Suéltalo todo.
+15600	18280		Así es. Adiós, ansiedad.
+18280	24121		Angstapam tranquiliza tu mente sin causar tanta adicción. ¿Qué esperas? Pon el optimismo en ti mismo.
+24121	29600		Habla ya con tu médico para que te recete Angstapam y pon tu vida bajo control.
+@f2fabc03	tv	2714	1920x1080		Anti-air missiles for citizens: political ad
+200	6820		Estados Unidos sufre el ataque de nuevas amenazas desde el cielo.
+6820	10480		Drones, estelas químicas y cigüeñas que traen bebés de inmigrantes.
+10480	15660		Por eso hay que armar a nuestros patriotas con armas antiaéreas,
+15660	20138		porque lo único que detiene a un malo con un misil es un bueno con un misil.
+20138	22160		Pero la amenaza no viene solo del aire.
+22160	24780		Miren a los extranjeros que cruzan en masa nuestras fronteras.
+24780	28440		Esos ilegales habrán podido con nuestras fuerzas especiales,
+28440	32339		contratados por diversidad, con título universitario y pijamas de arcoíris.
+32339	36240		Habrán podido con nuestros agentes fronterizos, que atrapan y sueltan a los bad
+36240	40620		hombres tras cinco minutos en el rincón de pensar por darles fentanilo a
+40620	42520		bebés estadounidenses.
+43040	45858		Pero si esos ilegales creen que eso es lo peor que tenemos,
+45858	50668		que conocen este país y pueden mangonearnos, que se lo piensen otra vez,
+50668	56700		porque no han contado con la gente de élite que mantiene vivo el corazón de este país.
+56700	61933		Los de los monster trucks, las bailarinas exóticas, los comedores de competición,
+61933	66060		los policías asediados que patrullan de noche nuestros barrios.
+66060	71580		A esa gente le debemos todas las herramientas que necesita para protegernos.
+71580	75140		La votación de la Propuesta 72 se acerca.
+75140	80396		Cuando estén en la cabina, piensen en serio en conservar nuestro preciado estilo de
+80396	86660		vida y voten sí a legalizar que los ciudadanos tengan lanzamisiles antiaéreos.
+86660	90466		Mensaje patrocinado por el Escuadrón de Defensa de la Asociación Nacional de Dueños de Armas.
+@9a85a42b	tv	900			Barnyard Blue — promo
+840	4020		El agente Bigotes y yo estamos de patrulla.
+4020	7740		Ojalá podamos partir unos cráneos y sacar unas confesiones a la fuerza.
+7740	8800		Qué emoción.
+8800	11360		Esto es la leche.
+11900	15040		Cuida esa puta boca, máquina de leche gorda.
+15860	18260		Dame todo lo que tengas. ¡Dame todo lo que tengas!
+18260	20570		Acompáñanos al agente Bigotes y a mí
+20570	26560		a ayudar a la gente y resolver crímenes en la comisaría conocida como Barnyard Blue.
+@f1491168	phone	350			Big Ball Burger ad (Marbles)
+120	1660		Bolas grandes.
+1660	3620		Unas bolas grandes, muy grandes.
+5400	6600		V-v-vente.
+6140	7640		Bolas grandes.
+7640	8100		V-v-vente.
+8100	9300		Vente.
+8140	9340		Bolas grandes.
+9340	11620		V-v-vente por dos Delicious.
+@2c00fef0	tv	900			Big Ball Burger ad: Marbles meat factory
+380	1940		Bolas grandes.
+1940	3900		Unas bolas grandes, muy grandes.
+5940	6360		Vente.
+6360	7560		Vente.
+6420	7939		Bolas grandes.
+7939	9139		Vente.
+8420	9680		Bolas grandes.
+9680	11640		Esas bolas grandes, muy grandes.
+13940	15140		Vente.
+14420	15480		Bolas grandes.
+15480	15940		Vente.
+15480	16460		Bolas grandes.
+15940	17140		Vente.
+16460	17880		Bolas grandes.
+17880	19400		Unas bolas grandes, muy grandes.
+19400	22680		Acércate a Marbles y llévate dos bolas
+22680	25680		enormes y deliciosas por el precio de una.
+25680	27660		Esas bolas grandes, muy grandes.
+27660	28860		Bolas grandes.
+27940	29940		Vente por dos deliciosas.
+@8bc6994f	tv	1200	1920x1080		Brad-Law injury lawyer ad: "Get that slice!"
+320	2960		Sí.
+2960	8900		Iba al club a tirar un poco de dinero.
+8900	11700		Y alguien me chocó el coche y me dejó una conmoción.
+11700	14380		Quemaduras de tercer grado. Me rompieron el puto cuello.
+14380	17020		Voy a llamar a Brian Bradley y a cobrar un cheque.
+17020	18640		Chico, no estés triste.
+18640	22400		Si tienes un choque, llama a Brian Bradley y llévate la pasta.
+22400	26040		Hola, soy Brian Bradley, de Brian & Bradley.
+26040	30402		¿Tú o un ser querido han sufrido un accidente de coche por culpa de otro?
+30402	32180		No querrás dejar escapar la pasta.
+32180	33380		No querrás.
+32840	35240		Llama al 1-999-bradlaw.
+35240	36180		Ya lo oíste.
+36180	37680		Vamos por ese dinero.
+37680	40000		Vamos.
+@eecc9aee	tv	4145	1920x1080		Cellerica ad: Cassie and Megan, "She-E-Os"
+300	5000		Me partí el lomo tras la universidad para subir en la empresa, ¿y para qué?
+5000	9640		¿Para ver cómo ascienden otra vez a Robbie de finanzas mientras yo le reenvío los correos?
+9640	14840		Soy Cassie, y fui una crac de oficina durante años hasta que encontré Cellerica.
+16340	19040		Ahora soy mi propia jefa, una She-E-O de Cellerica.
+19040	23980		Hola, soy Megan, y antes de Cellerica vivía en una cárcel.
+23980	27600		Mi marido siempre me decía en qué gastar su dinero.
+27600	35860		Pero llegué a Pilar en solo dos años, y ahora me sobran ingresos para comprar lo que quiera.
+35860	39680		¿Quién ríe ahora, Jerry?
+41520	45420		Te lo digo ya: vas a estar preciosa en este coche.
+45420	47720		¿Qué tal? Soy Joe Lorino.
+47720	50820		Soy vendedor en Status Auto Imports.
+50820	52978		Veo a muchísimas de estas chicas de Cellerica
+52978	56200		que vienen con su bono en efectivo de benefactora, ¿no?
+56200	58780		Entran, pum, y listo.
+58780	62500		Es un coche precioso, además. Ahora, el color, eh,
+63140	64919		no es asunto mío, ¿verdad?
+64919	66460		Bueno, ¿qué me dices?
+66460	67920		Sí, me convenciste.
+67920	69120		Muy bien.
+69120	71280		Eres fabulosa. ¡Mua!
+73040	79000		Cuando llegué a Pilar, me dieron las llaves de esta casa nueva en Belleville.
+79000	85920		Me encanta estar cerca de mis hermanas de Cellerica, y así vender es comodísimo.
+85920	87080		Hola, Natalie.
+87080	89220		Hola. Fiesta de yoga en mi casa.
+89220	91420		Yo llevo los cacahuetes.
+93180	97160		Soy Cecilia Richardson, fundadora y directora de Cellerica.
+97160	99480		¿Qué es Cellerica? Hablemos de eso.
+99480	105065		Ante todo, es una oportunidad de crear tu propia fuente de ingresos pasivos
+105065	111140		vendiendo productos de bienestar geniales, limpios y beneficiosos a toda la gente que quieres.
+111140	115680		Puedes influir para bien en la vida de otros mientras montas tu propia empresa.
+115680	120220		Nuestros Manifestics tienen un sabor para cada faceta de tu ser.
+120220	130300		Por fin es hora de manifestar tu mejor versión. No te preguntes quién podrías haber sido.
+130300	132400		Sé tu propia She-E-O.
+133320	135060		Tus nuevas hermanas te esperan.
+@652b69a9	tv	900			Eager Beaver supermarket ad: sandwich combo deals
+280	4940		En Eager Beaver bajamos todos los precios. Hasta nos bajamos por los chescos.
+4940	6980		No me puedo resistir a su longaniza.
+6980	10760		Siempre me vengo cuando tengo antojo de chile relleno.
+10760	12680		Nunca había probado unas conchas tan jugosas.
+12680	13680		Mmm.
+13680	17880		Así es. Llevamos años haciendo salivar a nuestros clientes.
+17880	20120		Mi papá siempre terminaba dentro de Beaver
+20120	21180		y ahora yo también.
+21180	24820		Comida fresca y tradiciones familiares. Esa es la esencia de Beaver.
+25420	29800		Ahorra un montón y cómete algo rico en Eager Beaver.
+@69b8e350	tv	1406	1920x1080		Esperanza Insurance ad
+1560	3560		Rico.
+3560	4060		Buenas.
+3980	5180		Hola.
+4060	5340		Buenos días.
+5340	8440		Los cachorritos fueron caros, pero lo barato sale caro.
+8440	12180		Entonces fue un dineral, porque estos puppies están más grandes que un pit bull.
+12180	15544		Bueno, por la plata que me gané con Esperanza Insurance,
+15544	19160		me fui directo al gran danés, mija. Nada de chihuahuas aquí.
+19160	22960		Y cuéntame, ¿se portan bien?
+22960	26500		Ay, no. Chuchi y Puchi se portan muy mal.
+26500	28000		¿Son cariñosos?
+28000	29680		¿Por qué? ¿Quieres jugar con ellos?
+29680	32300		¿Puedo?
+32300	33520		Claro que sí, mija.
+33520	36500		¿Pa' qué son los puppies si no es pa' compartir?
+37180	40600		Ay, qué suaves y esponjosos.
+@09d443d5	tv	2132	1920x1080		Euroform tuner garage ad: "Your car is the problem"
+240	2000		Nadie sabe que existes.
+2000	4220		A nadie le importa si vives o mueres.
+4220	8180		Vengo a decirte que el problema no eres tú, es tu coche.
+8180	12500		En Euroform no solo mejoramos tu coche, te mejoramos la vida.
+12500	16365		Seamos sinceros. Llega en uno de nuestros coches y la gente cruzará
+16365	21080		la calle solo para oler el éxito que emanan tus pelotas.
+21080	23200		Le ponemos turbo a tu estatus.
+23200	28960		Deja que los cirujanos de Euroform le den un cambio de imagen y la conviertan en una diosa.
+29480	32400		A nadie le importa tu aspecto, tu ropa ni tu personalidad.
+32400	35741		Les importa tu pintura personalizada, tus llantas y tus neumáticos,
+35741	39200		y tus cristales blindados cuando intenten robarte algo.
+39200	44320		Que nunca te pillen desprevenido.
+44320	47280		En la jungla de la vida hay depredadores y presas.
+47280	50740		No seas el tipo del cortacésped al que le comen el culo vivo.
+51400	55988		Sé el que come culos. En Euroform hacemos de tu coche el protagonista
+55988	60120		de la carretera, para que dejes de pasar inadvertido y empieces a destacar.
+60120	62340		Prepárate para todo el odio y todos los coños
+62340	65420		que te van a llover cuando seas un auténtico gánster.
+67340	71066		No es para cualquiera.
+@8eedefb5	tv	900			Flaming-Os ad: "Traumatize your tastebuds"
+840	3840		¿Esos flamencos superpicantes duelen tanto como dicen?
+3840	7480		¿Estos? Sí, duelen más o menos como cuando eres niño y solo quieres
+7480	10340		jugar a la pelota con tu padre, pero nunca está, y descubres que tiene
+10340	14200		otra familia y juega con ese otro niño, que además es el matón de tu escuela.
+14200	16739		Y años después te enteras de que tu mujer ha estado grabando tu pito
+16739	20175		deforme para que tu madre lo suba a una web llamada minoviotieneunasalchicharara.com,
+20175	24840		que fundó con el mismo matón de la escuela, que ahora es tu padrastro.
+24840	26020		Así de doloroso, ¿eh?
+26020	26920		Y con mucho queso, además.
+26920	29000		Llévame más alto, club de caramelo.
+@c64445cf	tv	935	1920x1080		Gellhorn Motorsports Park ad
+80	2780		Los buenos muchachos van para el sur.
+2780	5480		En el circuito de Gellhorn rugen los motores.
+5480	8140		Abajo en boxes aprietan esas tuercas.
+8140	10820		Dándole al eje, bien lubricados.
+10820	13520		Dale duro, haz ruido.
+13520	16260		Sudando bien, queriendo a esos muchachos.
+16260	18980		Aguantando cada centímetro, llegando por detrás.
+18980	24380		Mira a esos muchachos a punto de llegar a la meta del circuito de Gellhorn.
+24380	27400		Llegando fuerte y arrasando.
+27400	29800		Circuito de Gellhorn.
+@68bb5099	tv	1350			Griffin Shooting Range ad
+780	3780		Hola, mis cabronas favoritas.
+3780	6700		Si adivinaron que voy a hacer ejercicio, acertaron.
+6700	9200		¡Pum! A ejercer mi derecho a la Segunda Enmienda... No puedes saltarme
+9200	10760		... en Griffin Shooting Range.
+10760	12600		Las mujeres abrimos nuestras propias puertas.
+12600	15320		Ah.
+15320	18460		Háganse a un lado, chicos, que una mujer les enseñe cómo se hace.
+18460	19660		Fuego. Muere.
+20060	24780		Protégete en una ciudad llena de degenerados.
+24780	28740		Brr, ba, ba. Brr, piu, piu.
+28740	30940		Brr, ba, ba, ba, ba, ba, piu.
+30940	33740		Entonces, a lo mejor la que necesita protección eres tú, ¿eh?
+33740	36780		Trae a toda tu maldita familia para que se puedan proteger.
+36780	45000		Griffin Shooting Range: la chica que siempre está lista no tiene que prepararse.
+@f1890920	tv	2282	1920x1080		Hank's Waffles ad
+0	4740		Hola a todos.
+4740	6562		Soy Hank Wright, dueño de Hank's Waffles,
+6562	11920		y llevamos dando una cálida bienvenida en Port Gellhorn desde 1984.
+11920	14820		Mmm, mira esas cositas lindas.
+14820	16960		Es que no se cansan de mis
+17740	22738		gofres. Nuestros gofres son cuadrados: aquí nunca recortamos por las esquinas,
+22738	25680		no como en otras gofrerías pervertidas.
+25680	30580		Miren a los clientes, se lo pasan tan bien que es casi ilegal.
+30580	31900		Un poco como Consuela.
+31900	34320		Vamos, levántate y baila para Hank.
+34320	35520		Vamos.
+34920	36960		Eh, me llamo Denise.
+36960	41880		Esa es mi chica. Como en Hank's Waffles somos una gran familia
+41880	46880		feliz, a veces se me olvida que Javier no es mi hijo.
+46880	47740		Ya llegó papi.
+47740	49120		Ajá. Eh, no, no toques.
+49120	50060		No se toca, Hank.
+50060	53700		Solo respiro el aroma del sueño americano.
+53700	57960		La higiene está en el centro de todo lo que hacemos en Hank's.
+58480	60440		Ah. Pero ¿qué...? ¿Qué coño haces, Hank?
+60440	63100		Recuerden lavarse las manos.
+63100	64080		Asqueroso.
+64080	68940		Así que vengan a Hank's Waffles: familia y amistad en cada bocado.
+@6a7c5c4d	phone	210			Juice Loose ad
+0	2860		Naranjas de Leonida perfectamente procesadas.
+2860	5820		Juice Loose. Ríndete a un gran día.
+@de1fddd3	tv	900			Juice Loose orange juice ad
+0	4440		Cada mañana, Juice Loose te da el impulso para comenzar el día.
+4440	7720		Está hecho de las mejores naranjas procesadas de Leonida.
+8380	11240		Y lo mejor, a los niños les encanta.
+11240	12440		Y a mí.
+12960	15260		Pero si no quieren Juice Loose...
+15260	18140		Juice Loose es una mierda.
+18140	19780		Les gustará a la fuerza.
+20640	21980		¿Por qué complicas todo?
+21980	22780		Pero se mueve.
+22780	23960		Esto es tu culpa.
+23960	25900		Empieza bien la mañana, perra.
+25900	28720		Juice Loose, entrégate al sabor.
+@8833fed5	tv	2039	1920x1080		King Gator Adventure Golf ad
+0	4659		Hola a todos. ¿Alguna vez pensaste cómo sería tener algo que hacer hoy?
+4659	8980		Pues en Gator NT te lo vas a pasar como nunca.
+8980	11560		En King Gator Adventure Golf.
+13840	19420		Las reglas son simples. Agarras nuestras bolas de caimán y las metes en el agujero,
+19420	21540		igual que este campeón de King Gator.
+21540	23800		¡Pum! Eso es.
+23800	29480		Mmm, miren todos esos agujeros esperando a que los llenen con sus dulces golpes,
+29480	31860		como este. ¡Bang!
+31860	33060		Y este.
+33480	38252		Sí, señor. King Gator tiene muchas maravillas y misterios por descubrir,
+38252	42800		como nuestras famosas cascadas y nuestras espeluznantes cuevas de cocodrilos.
+42800	48240		Parece que estos amigos sobrevivieron al pantano del minigolf con todas sus extremidades.
+48240	50400		Es broma.
+50400	52140		Tu madre se avergüenza de ti.
+52140	54320		Así que venga, dale.
+54320	55260		Dale.
+55020	56220		Dale.
+55260	56320		Dale. Hazlo... Oh, dale.
+56320	57520		Dale.
+56960	67966		Date una vuelta por King Gator Adventure Golf: no hay nada mejor que el golf con caimanes.
+@35318a7e	tv	900			Leonida Lottery: "Winning feels great!!"
+660	6720		Leonida Lottery no es solo para crear ganadores, es para dar esperanza a los perdedores también.
+7300	9140		Quiero jugar a la lotería.
+9140	12400		Por eso ofrecemos la financiación de Leonida Lottery,
+12400	13960		prestándole lana a devolver
+13960	15160		con tus futuras ganancias.
+15640	19483		Ay, Diosito, gané una casa. ¿Y más? ¿Y más?
+19483	25080		¿Y más? ¿Y más? ¿Y más? ¡Tengo que raspar!
+25080	28020		Porque si la vida es una lotería, tienes que raspar.
+@81ec3bfc	tv	900			Lustré Pénétrante hair color ad
+40	2940		¿Quieres transformicar el color apagado de tu pelo?
+2940	7965		La tecnología de coloración de Lustré penetra profundamente en la composición genética de los folículos.
+7965	9760		Veámoslo de cerca.
+9760	11160		Coloración profunda.
+11160	12360		Más cerca.
+14320	15520		Coloración de larga duración.
+14940	16860		Más cerca.
+17640	19380		Ciencia.
+19380	21040		Rejuvenecimiento con vitamina B.
+21040	24920		El pelo te quedará tan bonito que te explotará la cabeza.
+25900	29240		Pénétrante de Lustré, la ciencia explosiva del color.
+@a9b2847a	tv	900			Marshland Animal Park ad
+1500	3919		Sí. Marshland Animal Park.
+3919	5900		Es hora de moverse al ritmo del pantano.
+5900	9840		Si quieres ser moderno y genial, ven a la fiesta del zoo Marshland.
+9840	14100		Hay caimanes, grr, y serpientes, sss, y varias cosas más.
+14100	16320		Es seguro, divertido y salvaje total.
+16320	18760		Mira a este caimán con su gran sonrisa.
+18760	19740		Vamos, niños.
+19740	20600		Vamos.
+20600	22000		He dicho que aplaudan.
+22000	22840		Aplaudan.
+22840	24080		Y no olviden...
+24080	24940		No.
+24940	26120		Abrazar a sus amigos.
+26120	27320		Oye, por favor.
+26360	29080		En Marshland damos vida a lo salvaje.
+@969dc855	tv	900			Patriot Beer ad
+0	1720		Cerveza Patriot.
+1720	4240		La vida está llena de momentos, buenos y malos.
+4240	5200		Sí, quiero.
+5200	6400		¿En serio?
+5580	8000		Y para cada uno hay una cerveza Patriot.
+8000	9440		Gemelos. Mierda.
+9440	10820		Momentos que recordarás.
+10820	13240		¡Joder, sí! Tanta apuesta deportiva valió la pena.
+13240	14840		Momentos que querrás olvidar.
+14840	16300		No puedes pegarles a los clientes.
+16300	17240		Tenemos que despedirte.
+17240	18320		Maldita sea.
+18320	21920		Pero al final, cada momento es un momento Patriot.
+21920	24920		Bebe. Patriot.
+26080	29680		Cerveza Patriot. Bébete cada momento.
+@0ee67a9d	phone	150	720x1280		Pee Wee's chicken sandwich ad: "Y'all ready for round two?"
+0	1980		¿Estás listo pa' la segunda ronda?
+4220	5000		Esta mierda es mía.
+@1cbf8fa6	tv	450			Pißwasser NEIN ad: back-alley cage fight
+9940	14160		Pisswasser, ¡no! Sin alcohol, sin chorradas.
+@c996bac8	tv	450			Pißwasser NEIN ad: morning after in bed
+5600	8640		¿Mamá?
+10080	12680		Pisswasser nein. Nein Alkohol.
+12680	14120		Nein Bullscheisse.
+@14816f1f	tv	450			Pißwasser NEIN ad: passed out among beer cans
+10780	14800		Pisswasser, no, sin alcohol, sin chorradas.
+@6d885a6e	tv	2841	1920x1080		Revenge lawyer ad: "Who failed you? Call 1-999-REVENGE"
+100	5500		Soy Gerardo García, y si alguien te ha hecho daño, un médico corrupto,
+5500	11160		un casero pesado o un cónyuge infiel, yo se lo hago pagar.
+11160	15000		Siento tu dolor y luego lo paso a otros
+15660	16540		para ayudarte.
+16540	18660		Ayúdame.
+18660	21020		Me importas mucho, créeme.
+21020	24060		Esto dicen algunos de mis clientes satisfechos.
+24060	26840		Me quemé la lengua en la oficina con su café.
+26840	28500		Recursos Humanos me dijo que era culpa mía.
+29080	32500		Ahora soy el dueño del edificio. Yo no pedí eso, pero el Sr.
+32500	36600		García me dijo: "Te lo mereces todo". Da un poco de miedo.
+36600	39940		En fin, no sé cómo lo hizo ni qué hizo.
+39940	41680		Eso queda entre él y Dios.
+41680	46440		Mi mujer se quedó con todo en el divorcio: casa, niños, criptos.
+46440	47940		Entonces llamé a Gerardo.
+47940	49940		Ahora ella me pasa pensión.
+50500	54180		Y los niños, eh, andan por aquí, en algún lado.
+54180	59207		Fui al cirujano para aumentarme el trasero, y se me puso duro como pan cubano de ayer.
+59207	65679		Llamé a Gerardo y me consiguió dinero para arreglarme el culo, el crédito y el daño emocional.
+66360	68220		Ah, este era mi cirujano.
+68220	71120		Ahora es mi mayordomo, y no tengo que pagarle.
+71120	72780		Gracias, Sr. García.
+74500	77900		La justicia es dolor con venganza.
+77900	82580		Y si quieres vengar tu dolor, dame una llamada al
+82580	86040		1-999-REVENGE.
+86040	87580		También hablo español.
+87580	93060		Porque tu dolor es mi propósito.
+93060	94700		Marca 1-999-REVENGE.
+@965dedea	tv	1322	1920x1080		Sands of Time assisted living ad
+6140	7700		Puede que pienses que te llegó la hora.
+7700	9200		Déjenme ir. Quiero morirme.
+9200	11240		Ay, Gerald, eres un caso.
+11240	15080		Pero aquí, en la residencia Sands of Time, esa decisión no es tuya.
+15080	19200		Ofrecemos toda clase de servicios y actividades para mantener tu pulso lo bastante alto
+19200	24480		como para seguir cobrándole al seguro: sesiones de ejercicio con instructor,
+24480	29800		activación cardíaca y estimulación de la conexión entre cuerpo y mente.
+29800	32743		La vida social que ofrece nuestro cuidado atento
+32743	38400		y muy motivado te hará sentir vivo, aunque tus constantes digan lo contrario.
+38400	43660		Así que entra y no salgas nunca de la residencia Sands of Time.
+@c1086dc6	tv	1266	1920x1080		Scooterbros app ad
+0	2745		La gente de Vice City siempre anda a la corre-corre,
+2745	6320		y a veces eso significa dejar el carro botado en media calle.
+6320	9225		Si te persigue la policía o los recingados delincuentes,
+9225	13280		no se trata de si vas a dejar el carro, sino cuándo.
+13280	17140		En Scooter Bros nos encargamos de devolverte tu carro sin rollo.
+17140	19793		Contáctanos por la app y un Scooter Bro oficial
+19793	23180		lo recoge y te lo entrega donde carajo estés.
+23180	25640		Todos nuestros Scooter Bros son profesionales certificados
+25640	28760		y saben cómo moverse hasta en los peores barrios de Vice City.
+28760	33420		No solo soy la cara de la compañía, también soy un Scooter Bro
+33420	39980		de verdad. Descarga la app, porque cuando dices: "Pa'l carajo con esto", te devolvemos tu carro y listo.
+@c230c284	tv	900			Secrete all-over deodorant ad
+760	3240		Reina, te están lloviendo los billetes.
+3240	4260		¿Cuál es tu secreto?
+4260	6660		No es un secreto, es Secret.
+6660	7560		¿Secret?
+7560	12340		Secret es un desodorante de cuerpo entero, y me refiero a todo el cuerpo.
+12340	13220		Mmm.
+13220	15840		Los brazos, la cara, las nalgas y hasta la papaya.
+15840	17040		Yo quiero uno.
+17040	21300		96 horas de frescura para deslizarte en el tubo de la noche a la mañana.
+21300	23000		Qué rico.
+23000	26120		Perra, me salvaste el culo.
+26900	30000		Secret, convierte al mal olor en tu perra.
+@151e2b45	tv	1350			Sprunk Fuel ad
+0	3540		¡Uuu!
+3540	5520		Muy bien.
+5520	12400		Bebe, bro, bebe, bro, bebe, bro, bebe, bro, bebe.
+12400	14080		Quédate despierto.
+14080	16220		Eso sí que es romper la cura.
+17000	18260		Gánale al sistema
+18920	20440		con un poco de combustible.
+21400	25700		Quédate despierto. Lucha contra el poder del sueño.
+25700	28380		Cuando veinticuatro horas no bastan.
+28380	31360		Necesito beber una chispa. Quédate despierto.
+33140	34340		Arriba, libre,
+39220	45000		vivo. Quédate despierto. Chispa.
+@8a666426	tv	900			The Prairie Sandwich Box Meal ad
+0	2880		Ah, la naturaleza,
+2880	7540		el patio de la Madre Tierra. Un carnaval de infinitas posibilidades,
+7540	12940		rebosante de grandes y pequeñas criaturas, magníficas y orgullosas.
+12940	15020		¿Tienes hambre?
+15020	18300		¡Pollo, no!
+18300	23940		Deliciosas y exquisitas rebanadas de carne de caza coronadas con nuestros famosos panes.
+24820	27180		Chase's. Échale lazo al hambre.
+27180	29380		Por favor, consulta con tu médico antes de consumir.
+@c8fb9582	tv	3269	1280x720		The Real Dimez music video (neon club and burnouts)
+3820	5620		Bop it, suck it.
+11020	13000		Bop it. Bop it, suck it.
+14080	16540		I like my ass slick, come and spread it.
+16540	18360		Coochie tight, nigga stretch it.
+18360	20240		Swap spit, sloppy second.
+20240	22180		Toe slit, be my peasant.
+22180	23940		Ass slick, come and spread it.
+23940	25740		Coochie tight, nigga stretch it.
+25740	27620		Swap spit, sloppy second.
+27620	29860		Toe slit, be my peasant.
+37280	41040		Spread this coochie, nigga. Fuck this booty, nigga.
+41040	42160		I don't got cooties, nigga. Let's make a movie, nigga. Spread this coochie, nigga.
+42160	44260		Fuck this booty, nigga. I don't got cooties, nigga. Let's make a movie, nigga.
+44260	45900		Bae, you know I like to stunt.
+45900	47700		He one of one to eat me up.
+47700	49760		He say that I'm his favorite cunt.
+49760	52020		Hit this pussy like a blunt.
+52020	53480		Blowin' his booty, nigga.
+53480	55100		Fat cat, whole lotta coochie, nigga.
+55100	57160		He like that I don't never run.
+57160	59040		Wet as fuck, just dick and cum.
+59040	60900		Oh my God, that dick go dumb.
+60900	62760		Oh my God, that dick go dumb.
+62760	64560		Oh my God, they all want some.
+64560	66440		Pull my hair and do not stop.
+66440	68260		Like you runnin' from the cops.
+68260	70100		Brand new car, I need a chop.
+70100	71900		Booty short, that shirt is cropped.
+71900	80940		Oh my God, that-- Oh my God, that-- Spread this coochie,
+84560	85800		nigga. Fuck this booty, nigga. I don't got cooties, nigga.
+85800	87000		Let's make a movie, nigga. Spread this coochie, nigga.
+85800	88320		Fuck this booty, nigga. I don't got cooties, nigga. Let's make a movie, nigga.
+88320	89520		Oh my God, that-- Oh my God. Oh my God, that--
+105100	106300		Oh my God.
+105420	108966		¿Qué coño? Mira mi coche, bro.
+@4e9ff978	tv	1558	1920x1080		Thrillbilly Mud Club ad
+3120	7260		I'm ridin' down the street, 4 AM, waking babies up.
+7260	10000		Smoke in my lungs, smoke coming out the windpipe.
+10000	12380		Whiskey on my breath, yeah, tattoo skin.
+12380	15360		I ain't asking for permission, I'ma jump right in.
+15360	18080		Livin' on the edge, I'm the neighborhood badass.
+18080	20780		Won't back down, yeah, I'm pissin' on your grass.
+20780	23160		Rebel runnin' through my blood, got a wicked grin.
+23160	26160		I'm a road rage villain, aw fuck, yeah, I'm all in.
+26160	28520		Double long runnin', gettin' drunk in all summer.
+28520	31400		Ain't nothin' too high, I'ma get my chips.
+31400	33960		American honey and some big ass tits.
+33960	36960		If it ain't about the money, then fuck that shit.
+36960	39340		Gold on my belt buckle, freedom in my eyes.
+39340	42320		I'm a shirtless menace on the Fourth of July.
+42320	44700		Jumpin' out the car with my hands to the sky.
+44700	47940		No face, no taste, no, fuck that shit
+@9e557b74	tv	2492	1920x1080		Tishawaka Flea Market ad: El Gallo in a chicken suit
+0	4020		En Tishawaka encuentras todo lo que puedas querer.
+4020	10364		Oye, mi gente, soy El Gallo y les digo que vengan al mercadillo de Tishawaka,
+10364	12720		el lugar donde los sueños se hacen realidad.
+12720	16800		Bueno, si sueñas con hacerte una mamografía en la trastienda de una tienda de iguanas.
+16800	18720		Vamos.
+18720	21260		En Tishawaka hay de todo.
+21260	23220		¿Necesitas un spa, mamita? ¡Bing!
+23220	24900		¿Extensiones nuevas? ¡Bang!
+24900	27720		¿Una declaración notarial para los papeles de inmigración de tu primo?
+27720	30540		¡Bum! Ah, y también tenemos ping pong pongs.
+30540	34100		Oye. Au. ¿Un carné nuevo y unas llantas de 26 pulgadas?
+34100	38760		Llámame, conozco a alguien. Si es turbio, se hace en Vice City.
+38760	39900		Solo efectivo, gente.
+39900	42720		¿Quieres brillar más que un bebé cubano en su bautizo?
+42720	44900		¿Imitaciones de marca, como Trimmers y Verdon?
+44900	46760		¿Un inodoro usado que vende un dentista?
+46760	49260		¿Una tortuga ilegal de mascota? Ay, coño.
+49820	52460		Ay. Aquí hay tremenda jama, asere.
+52460	55880		La comida mexicana es tan poco auténtica que les gusta a los blancos.
+55880	60660		Sí. Croquetas más grandes que tu cabeza y café tan fuerte que igual acabas muerto.
+60660	62300		También hacemos funerales.
+62300	68526		En Tishawaka creemos en buscarse la vida y mirar para otro lado.
+68526	72640		Porque si no te han estafado en Vice City, ¿acaso eres de aquí?
+72640	74020		Cógelo con take it easy.
+74020	76220		Eh, eh, eh.
+76220	78420		No me mires así. Eh, no te acerques más.
+78420	80160		Encuentras todo lo que puedas... No. Eh. Eh.
+80160	81820		En Tishawaka
+@30842bcc	tv	467	1920x1080		buckme app ad: man in purple shirt and roommates
+340	2440		Hola, cariño. Recojo tu ropa de la lavandería al salir del trabajo.
+2440	3760		Luego me haces un Buckme.
+3760	4580		Hmm.
+4580	6380		Cariño, ya llegué.
+6380	7600		Hola. ¿Qué tal?
+7600	8500		Estamos listos.
+8500	13780		Pero ¿qué...? Ah, creí que dijiste ven... Buckme, paga lo que sea a familia y amigos.
+@8752b007	tv	450			buckme app ad: neighbors at the pool
+140	2100		Joder, bro.
+2100	3840		Eso es mucho alcohol. Deja que te lo pague.
+3840	6460		No, tranquilo, bro. Hazme un Buckme.
+8620	9920		Eh. No ha dicho "Fuck me".
+9920	12200		Buckme, dinero fácil.
+@d8efb5fc	tv	450			buckme app ad: pizza delivery at a party
+540	2820		Reparto de pizza.
+2820	6280		Ah, hola. Eh, uf, perdona, no tenemos efectivo.
+6280	8440		Tranqui. Hazme un Buckme.
+8440	9820		Hmm. Vale.
+10400	14520		Eh. No he dicho... Buckme, paga con un rapidito.
+@d925b2af	tv	900			iOjo cleaning products ad: "The 'Jefe' of all cleaners!"
+980	4040		¡Ay, Dios mío!
+4040	7280		Cuando te encuentras un estropicio, necesitas un producto de confianza.
+7840	11700		Presentamos iOjo, el poderoso limpiador multiusos.
+11700	12900		Ooh.
+13200	16080		Aniquila al 99 % de las bacterias.
+17500	23580		Y oculta el olor tan bien que ni la unidad canina sabrá de él. ¡Bum!
+23580	29360		Tus problemas desaparecerán en un visto y no visto con iOjo, el jefe de los productos de limpieza.
+@214a7c80	tv	7144	1920x1080		Barnyard Blue — episode 1: meet Jackie and Officer Whiskers
+260	1680		Me llamo Jackie.
+1680	5960		Mi abuelo me contaba unas historias increíbles de cuando era policía,
+5960	9940		antes de que los polis tuvieran que cuidar el bienestar emocional de los criminales.
+9940	12860		Luego el abuelo se jubiló y se mudó al campo.
+12860	18306		Pero, mira por dónde, hay un montón de trabajo policial en toda su granja,
+18306	22360		en los establos, en el huerto y en los campos.
+22360	26650		Así que ven con el agente Bigotes y conmigo. Es un gato, por cierto.
+26650	32780		a ayudar a la gente y resolver crímenes en la comisaría conocida como Barnyard Blue.
+32780	35440		Otro día ajetreado en el corral.
+35440	37520		El agente Bigotes y yo estamos de patrulla.
+37520	40980		Ojalá podamos partir unos cráneos y sacar unas confesiones a la fuerza.
+40980	45680		Ay, Jackie, nuestro trabajo es tender puentes, no quemarlos.
+45680	47980		Socorro. Me llamo Patty Beef.
+47980	50100		Se me atascó la pezuña en esta rejilla.
+50100	52380		Hmm, aquí hay algo raro.
+52380	56080		Deberíamos comprobar si Patty tiene antecedentes.
+56080	60920		Ay, Jackie, ¿no ves que solo es una pobre ternerita que se ha perdido?
+60920	63080		Venga, llevémosla a la comisaría.
+63080	65139		Pero ¿y si se resiste al arresto?
+65139	67260		Podría darle a probar esta comba.
+67260	69080		Se volverá mucho más obediente.
+69080	74200		Jackie, ¿cuántas veces te he dicho que hay que respetar a la comunidad?
+74200	80240		¿Porque cada plumita y cada mechoncito de pelo es importantísimo?
+80240	85340		Sí, y también porque la comisaría no puede permitirse más demandas.
+85340	91120		A ver, dime qué hacías junto a la rejilla del ganado.
+91120	92860		No estoy enfadada, solo quiero saberlo.
+92860	95760		Yo... Dame todo lo que tengas. Dame todo lo que tengas.
+95760	98120		Perdí a mi mamá y me quedé atascada.
+98120	99960		Aquí estás, mi niñita.
+99960	101940		Ay, siento mucho todo esto.
+101940	103980		Perdí de vista a mi pequeña Patty.
+103980	106980		Perdió de vista. Qué oportuno.
+106980	109580		Señor, déjeme un par de minutos a solas con la Sra.
+109580	113700		Beef y le quitamos la paja al asunto y atamos todos los cabos.
+113700	116120		Ay, Jackie, deja de asustar a la señora.
+116120	118600		Hay formas correctas de hacer las cosas.
+118600	120760		Ay, gracias, agente Bigotes.
+120760	122280		Me llevo a mi hija a casa.
+122280	125471		Sí, sobre eso... Tendremos que procesar a Patty y evaluar
+125471	128980		si usted ha incumplido sus deberes como madre.
+128980	131180		No, no pueden llevarse a mi hija.
+131180	134580		Señora, las pezuñas a los lados o la detengo por agredir a un agente.
+134580	136120		Eh, eh, tranquila, Jackie.
+136120	138580		La pobre señora solo está un poco disgustada.
+138580	145000		Por eso recibirá apoyo emocional, cortesía del consejero
+145000	146200		Bellota.
+145580	148800		Buenas tardes a todos. Tengo entendido que ha habido un pequeño incidente.
+148800	151100		Firme aquí por eso. Son 5 dólares por pañuelo.
+151100	153580		En fin, vengo a ayudarla a recuperar a su hija.
+153580	155380		Ay, gracias, Sr. Bellota.
+155380	156580		¿Dónde firmo?
+156080	157520		Eh, quieta esa ubre.
+157520	161160		Habrá que empezar un programa de 10 visitas supervisadas.
+161160	163320		¿10? Me parece un poco excesivo.
+163320	166160		Cuida esa puta boca, máquina de leche gorda.
+166160	170340		Tranquila, a Patty la cuidará una pareja de caballos de acogida, Mickey y
+170340	171640		Mary Mustang.
+171640	172900		Hola a todos.
+172900	175160		Ahora queda usted en un registro, Sra.
+175160	178286		Beef, y le daremos cita para la primera visita supervisada
+178286	182300		en cuanto haya un hueco, es decir, dentro de tres meses.
+182300	187360		Pero no se preocupe, hasta entonces Patty tendrá un hogar muy estable.
+189820	191380		Hoy es el gran día, Sra.
+191380	192580		Beef.
+191780	196980		Qué emoción. Hicimos todo lo que nos dijo el consejero Bellota en las visitas.
+196980	199860		A lo mejor la próxima vez tiene más cuidado.
+199860	201540		¿Han visto eso?
+201540	203280		La pequeña Patty ya es mayor.
+203280	205780		Ya lo creo, agente Bigotes.
+205780	207240		Aprendí muchísimo del Sr.
+207240	209820		y la Sra. Mustang. Mira cómo relincho.
+210800	213500		Gracias, agente Bigotes y Jackie.
+213500	215820		El sistema funciona de verdad.
+215820	217980		Vaya que sí. ¿Quién lo diría?
+217980	221240		No hace falta romper las reglas para romper una familia.
+221240	224097		Y supongo que eso demuestra que, incluso en estos tiempos modernos,
+224097	228300		los polis aún tienen muchas formas de enseñar a la gente quién manda.
+228300	234060		Así que no se metan en líos, y nos vemos la próxima vez en Barnyard Blue.
+@66444a6f	tv	8228	1920x1080		Barnyard Blue — episode 2
+260	1680		Me llamo Jackie.
+1680	5440		Mi abuelo me contaba unas historias increíbles de cuando era
+5440	9940		policía, antes de que los polis tuvieran que cuidar el bienestar emocional del criminal.
+9940	12860		Luego el abuelo se jubiló y se mudó al campo.
+12860	14420		Pero, mira por dónde,
+14420	18549		hay un montón de trabajo policial en toda su granja,
+18549	22360		en los establos, en el huerto y en los campos.
+22360	26650		Así que ven con el agente Bigotes y conmigo. Es un gato, por cierto.
+26650	32700		a ayudar a la gente y resolver crímenes en la comisaría conocida como Barnyard Blue.
+32700	36660		Ah, hola. Me pongo una flor en el sombrero para que parezcamos más simpáticos.
+36660	39500		Es bueno ganarse la confianza de toda la gente.
+39500	43540		¿Para que delaten a los malos y podamos partirles la carita peluda?
+43540	45440		De eso no estoy tan seguro, Jackie.
+45440	51087		Pero sé que una comunidad que confía es una comunidad más pacífica,
+51087	54620		y así podemos dedicar más tiempo a los alborotadores.
+54620	56680		Ah, o sea, fichar por perfil.
+56680	58980		Los topos siempre me parecen culpables.
+58980	60500		Nosotros no fichamos por perfil.
+60500	61700		Oh.
+60800	63640		Se llama intervención precrimen.
+63640	67800		¡Bien! Hablando de precrimen, hice equipo antidisturbios.
+67800	70360		Te ha quedado espléndido, Jackie.
+70360	74260		Pero recuerda... Ya sé. Es el último recurso.
+74260	83720		Ah, el golpeteo de la porra en el escudo, el rugido de la multitud, el olor a gas lacrimógeno en el viento.
+83720	85200		Agente, venga rápido.
+85200	86840		Señor, esta es su primera advertencia.
+86840	88260		No habrá una segunda.
+88260	91360		Está bien, Jackie, descansa.
+91360	93480		Eh, ¿q-qué ocurre, Sr.
+93480	94680		Rondell?
+95440	98060		Jimmy Bufidos. Debí imaginarlo.
+98060	99840		Tiene el cerebro más pequeño que una luciérnaga.
+99840	102240		Debió de entrar por esa puerta abierta.
+102240	105920		Creo que podemos con él. Vamos, lo atamos, lo cortamos y hoy comemos
+105920	107780		criadillas a la montañesa.
+107780	112420		Un momento, Jackie. No hemos visto a Jimmy causar estos daños.
+112420	114160		Sí. A lo mejor fue el viento.
+114160	115080		Señor, por favor.
+115080	116780		Mantenga la calma.
+116780	119540		Sin movimientos ni ruidos bruscos.
+119540	123540		Quiquiriquí.
+123540	125360		Aguanta la línea, Jackie.
+128180	130260		Eh, ¿qué acaba de pasar?
+130260	132820		Lo que acaba de pasar soy yo.
+132820	139220		Pero si es la sargento Cuac, de Paddock Blue, con un aparato moderno para calmar vacas.
+139220	141280		¿Te has perdido, Cuac?
+141280	147420		¿Perdida? Ja. Qué gracia, porque te encontré a punto de perder una discusión con un toro furioso.
+147420	151180		Pues a lo mejor tú te encuentras en el fondo de un estanque.
+151180	154180		¿De dónde sacas a estos novatos, Bigotes?
+154180	158880		En nombre de Barnyard Blue, te doy las gracias por ayudarnos a atrapar a Bufidos.
+158880	162020		Pero la investigación de la puerta abierta es nuestra.
+162020	166420		Qué tierno. Pero Bufidos es un delincuente conocido en Paddock Blue, así que ahora es mío.
+166420	168020		La jurisdicción es nuestra.
+168020	169880		O sea, que te vayas a hacer cuac a otra parte.
+169880	172180		Vaya, qué respondona, ¿no?
+172180	177260		Esta puerta está en Paddock Blue, así que lo que entre por ella es asunto mío.
+177260	179260		La jurisdicción es nuestra.
+179260	181360		Vale, vale. Ya basta.
+181360	182820		Yo me hago cargo.
+182820	186540		¿El agente especial Hunter, del FIB?
+186540	189240		¿La Oficina de Investigación de Granjas?
+189240	191340		Siempre he querido trabajar con ustedes.
+191340	196040		Trabajará a las órdenes del FIB, no con él, sargento.
+196040	198499		Siempre es lo mismo con los de granja:
+198499	203100		discuten quién hace el arresto, pero nadie pregunta quién dejó abierta la puerta.
+204260	209320		Lo que pensaba. Alguien drogó el desayuno del toro y abrió esa puerta.
+209320	215740		¿Cuál de estos pervertidos rumiantes y cagones querría soltar un toro en nuestro corral?
+215740	219840		Nos informan de que alguien se ha infiltrado en la granja Butterscotch.
+219840	222740		A lo mejor son tus zorros los que mueven este trigo sucio.
+222740	224140		Esta zona queda precintada.
+224140	230344		Escuchen bien. Quiero que registren a fondo cada casa,
+230344	236308		ahumadero, invernadero, casita de juegos, gallinero, letrina y caseta de perro de la zona.
+236308	241900		Vamos a encontrar al responsable de abrir esa puerta y a atrapar a ese hijo de...
+243400	244520		Ah,
+244520	245720		Ah, fue el viento.
+244520	246360		Ah, fue el viento.
+247560	249540		Caso cerrado.
+249540	252866		Hoy aprendí que a alguien se le llama jefe porque,
+252866	257120		bueno, es el jefe. No cuestiones a la autoridad, tonto.
+257120	260489		Respeta la cadena de mando como si te fuera la vida en ello,
+260489	265780		y un día tú serás la ley y podrás hacer, bueno, casi lo que quieras.
+265780	268740		Nos vemos la próxima vez en Barnyard Blue.
+268740	270640		Bueno, ¿quién quiere bailar?
+@bb861aea	tv	8333	1920x1080		Barnyard Blue — episode 3
+300	1720		Me llamo Jackie.
+1720	5571		Mi abuelo me contaba unas historias increíbles de cuando era
+5571	9980		policía, antes de que los polis tuvieran que cuidar el bienestar emocional de los criminales.
+9980	12880		Luego el abuelo se jubiló y se mudó al campo.
+12880	14460		Pero, mira por dónde,
+14460	18559		hay un montón de trabajo policial en toda su granja,
+18559	22380		en los establos, en el huerto y en los campos.
+22380	26672		Así que ven con el agente Bigotes y conmigo. Es un gato, por cierto.
+26672	32780		a ayudar a la gente y resolver crímenes en la comisaría conocida como Barnyard Blue.
+32780	36500		Ah, hola. Me pillas haciéndome amiga de los animales.
+36500	39860		Así es más fácil que delaten a sus vecinos.
+39860	42760		A ver, a ver, ¿qué ocurre aquí?
+42760	47020		Dé un paso atrás o me veré obligada a usar mi yoyó.
+47020	49640		Vamos, de uno en uno.
+49640	51360		L-lo siento, agente Jackie.
+51360	55800		Es que esta mañana encontramos estos montones de tierra y ni una sola zanahoria.
+55800	58560		Voy a tener que pedir refuerzos.
+58560	60080		Refuerzos. Necesito refuerzos.
+60080	62700		Eh, eh, eh. ¿Qué ocurre?
+62700	65120		Casi me caigo de la silla al oírte gritar.
+65120	68540		Estas criaturas peluditas dicen que les robaron las zanahorias.
+68540	72760		Hmm. Me parece que es obra de un topo.
+72760	75100		Como ese de ahí.
+75100	78180		Jackie, hay que acercarse con cuidado.
+78180	83320		Un paso en falso y... ¡A por él! Señor, deje la zanahoria en el suelo.
+83320	85480		Jackie, saca la comba.
+85480	87500		El sospechoso se resiste claramente al arresto.
+87500	90000		Podría pisotearlo así.
+90000	91260		Mmm, mmm, mmm, mmm.
+91260	93320		He dicho que saques la comba.
+93840	96060		Nos vemos. ¡Yuju! Tenemos que seguirlo.
+96060	97960		Sin una orden, no.
+97960	101360		No queremos que se repita la redada de los tejones del 79.
+101360	105740		Culpables a más no poder, pero salieron libres por falta de papeleo.
+106760	115980		Una pena que esos tejones acabaran tan mal a manos de atacantes desconocidos.
+115980	119380		No puedo dar una orden sin causa probable.
+119380	123000		Tenía una zanahoria. ¿Qué más quieres, rata rosa mascaneumáticos?
+123000	127500		Jackie. Disculpe a mi impetuosa compañera, señor.
+127500	131420		Jovencita, debe respetar a la auto... Au.
+131420	132620		Au.
+131560	134160		Sr. Balido, no sea tan llorón.
+134160	137874		Miren, ni ese topo ni sus amigos me caen bien,
+137874	143360		pero tengo más trabajo acumulado que un silo en época de cosecha.
+143360	146520		¿Y si pedimos la orden al jefe de policía Pezuñas?
+146520	148440		Ah, podrían. Podrían.
+148440	150300		Y ahora déjenme en paz.
+150300	152700		Eh, Rochelle, si eres tan amable.
+152700	155220		Esta barba no se va a alisar sola.
+155980	160280		Oye, Rochelle, a ver si de paso le enderezas la actitud.
+160280	162860		Disculpe, eh, jefe de policía Dan B.
+162860	165920		Pezuñas, ¿nos concede un momento, por favor?
+165920	170660		Vaya, vaya, vaya. Si es mi viejo amigo, el agente Harry Bigotes.
+170660	172020		¿Cómo están?
+172020	173520		Como si te importara un rábano.
+173520	175920		Jefe, tenemos un problema de topos.
+175920	179270		Un joven sospechoso se ha llevado unas zanahorias de la comunidad de
+179270	182451		conejos y necesitamos una orden para... Te voy a parar ahí.
+182451	186671		Verás, en mi distrito hay una gran comunidad de topos, y una serie de
+186671	193300		arrestos sonados los tiene alborotados. Necesito el voto topo.
+193300	196620		¿Ves? Así que me temo que no puedo darles esa orden.
+196620	197500		Eso apesta.
+197500	200480		Jackie, no le hables así al jefe.
+200480	202480		Hablaba de esa pocilga.
+202480	207240		Puaj. Pero no me creo que haya que preocuparse de lo que votan los topos.
+207240	208460		Bienvenida a mi mundo.
+208460	212060		Espero poder contar con tu voto.
+212060	214480		Queda un último sitio donde probar.
+214480	216400		Vamos a ver al alcalde Cockrel.
+216400	220360		Lo siento, no hay tiempo. Tengo que emitir un voto de emergencia.
+220860	223580		Y mi voto es para ti, guapa.
+229240	231600		Hoy el yoyó no te ayuda, ¿eh, Jackie?
+231600	236160		No veo por qué todo el sistema protege a esos canallas subterráneos,
+236160	241380		que vienen por debajo de nuestras vallas y socavan nuestra comunidad, literalmente.
+241380	243120		Y se salen con la suya, así de claro.
+243120	245220		Yo no diría que eso es salirse con la suya.
+245220	247440		Eh, que yo solo quería hacer un pícnic.
+247440	251580		No debiste usar ese mantel rojo de pícnic.
+251580	253460		¿Pido refuerzos?
+253460	254540		Claro.
+254540	256620		Refuerzos. Necesito refuerzos.
+256620	262680		Supongo que a veces la mejor labor policial es no hacer nada.
+262680	264780		Solo hay que hacerse el ciego.
+264780	267540		Ay, uy, he dicho ciego.
+267540	269320		¿Eso es topofobia?
+269320	273880		¿A quién le importa? Nos vemos la próxima vez en Barnyard Blue.
+@360dc6dc	tv	8370	1920x1080		Barnyard Blue — episode 4
+0	1720		Me llamo Jackie.
+1720	6000		Mi abuelo me contaba unas historias increíbles de cuando era policía,
+6000	9980		antes de que los polis tuvieran que cuidar el bienestar emocional de los criminales.
+9980	12900		Luego el abuelo se jubiló y se mudó al campo.
+12900	14460		Pero, mira por dónde,
+14460	18559		hay un montón de trabajo policial en toda su granja,
+18559	22400		en los establos, en el huerto y en los campos.
+22400	26690		Así que ven con el agente Bigotes y conmigo. Es un gato, por cierto.
+26690	32840		a ayudar a la gente y resolver crímenes en la comisaría conocida como Barnyard Blue.
+32840	37100		Lo que me gusta de ser policía es que no hay dos días iguales.
+37100	39960		A que no nos pillas.
+39960	41160		Honk, honk.
+40660	43820		¿Honk y Hank te dan problemas, cabo Collie?
+43820	47820		Gracias por el refuerzo. Pillé a estos dos haciendo cosquillas con plumas a las ovejas recién nacidas.
+47820	50300		Un corderito se rio tanto que se le escapó un pedito.
+50300	53100		Pues a lo mejor debería darles una lección.
+54460	60540		Jackie... Ya lo sé. Siempre hay que intentar resolverlo primero de forma pacífica.
+60540	66707		No, asegúrate siempre de poner en el informe que avisaste antes de darles su merecido.
+66707	69940		Vamos, llevemos a estos dos bandidos al calabozo.
+69940	71480		¿Quieres que les lea esto?
+71480	74620		Claro, cuando ya tengas la confesión.
+74620	78400		Verás, un libro gordo no deja esos moratones que te delatan.
+78400	80480		Es una pasada.
+80480	84425		Antes atrapaba a estos granujas más rápido que una rana salta del nenúfar.
+84425	86700		Menos mal que me jubilo.
+86700	90360		Barnyard Blue debería montar una gran fiesta de jubilación en la comisaría.
+90360	95280		Eres buena chica, Jackie, pero no hay dinero en el presupuesto del trimestre.
+95280	96340		¿No hay fiesta?
+96340	102324		Ojalá el detective Gluglú no hubiera bromeado con que la cabeza de la jueza Ulula gira como una veleta.
+102324	105820		Ahora nos ha puesto una demanda civil.
+105820	110320		Hasta que se resuelva, no habrá fiestas en la comisaría.
+110320	113440		A lo mejor no hace falta usar la comisaría.
+113440	118860		La comisaría de Barnyard Blue confisca este gallinero.
+119660	121120		Gallina, fuera.
+121120	125860		No me toques, sucia cacareadora.
+125860	129960		A menos que quieras ver más de cerca este libro de derechos civiles.
+129960	132160		Shh, shh, ya viene.
+132840	134300		¿Alguien ha denunciado la falta de un huevo?
+134300	135500		Sorpresa.
+135700	136920		Manos arriba. Oh.
+136920	141260		Una fiesta de jubilación en un gallinero, ¿eh?
+142500	144980		Cabo Collie, ¿quieres decir unas palabras?
+144980	147340		Bueno, estoy conmovido.
+147340	152022		Cuando yo era novato todo era distinto, nadie te vigilaba. Si dejabas
+152022	158080		libre a un coyote que molestaba a unas ovejas porque le debías dinero del póker a su padre, a nadie le importaba.
+159300	162651		Y si te gustaban las palomas callejeras que recogías en el calabozo,
+162651	165880		je, a nadie se le erizaba la cola.
+165880	169280		Bigotes, has venido.
+169280	171620		Y trajiste a la jueza Ulula.
+171620	174100		Lo siento, Collie, pero hay que cerrar esta fiesta.
+174100	179340		Los multo por música en vivo en un refugio avícola sin licencia.
+179340	182672		Como si este departamento no tuviera bastantes problemas tras esos
+182672	186020		comentarios buhofóbicos sobre el precioso cuello con el que nací.
+186020	187909		Entre esta multa y la demanda,
+187909	191180		tendremos que vaciar el fondo de pensiones para pagar la luz.
+191180	193820		Pues me vuelvo a patrullar.
+195740	197780		¿Quién ha eructado en mi presencia?
+198940	203560		En todos mis años de jueza jamás había oído algo tan
+205040	206240		gracioso.
+207180	212320		Olvidemos la demanda y démosle al viejo Collie la jubilación que merece.
+212320	216240		Por la presente autorizo música en vivo en este gallinero.
+218540	223040		Sigues tan guapa como la noche en que te arrestaron.
+223040	226540		¿De verdad la esposa del cabo Collie es una paloma de la noche?
+226540	230140		Collie era buen policía, pero es de la vieja granja, Jackie.
+230140	233960		Hoy en día hay que quedar bien a ojos del público.
+233960	236040		Pero si solo son sacos de estiércol sin cerebro.
+236040	239500		Pues esos sacos de estiércol nos pueden quitar toda la financiación.
+239500	242360		En la policía moderna hay que pensar en la imagen.
+242360	243560		Oh.
+243060	248180		Y hablando de imagen, mi ejemplar de los derechos civiles está hecho un desastre.
+248180	252200		Pero veo que le has sacado buen provecho, Jackie.
+252200	255919		Fue una lectura pesada, y el final pegó muy fuerte.
+255919	258480		Seguro que no podías soltarlo.
+259440	263080		Hoy aprendí lo que es la imagen.
+263080	266867		Como decía mi abuelo: si un sospechoso dice que lo empujaron por
+266867	271060		las escaleras y nadie lo vio, a lo mejor solo se cayó.
+271060	275320		Me pregunto qué descubriré la próxima vez en Barnyard Blue.
+@7116ac9b	tv	13385	1920x1080		Macca's Magical Smoke Boat Tour — part 1: rent day
+26820	28920		Uuu.
+37980	40300		Macca, Macca. Eh.
+41240	42640		Macca, Macca, Macca, Macca.
+42640	44360		Ah, ¿qué coño? Ah.
+44360	45760		Macca, soy yo.
+45760	46920		Ven aquí.
+46920	48220		Oye, oye, oye, oye.
+48220	49780		Oh, oh.
+49780	51840		Macca, soy yo, Pinche.
+51840	52720		Ah.
+52720	53920		Tu casero.
+54700	55900		¿Qué?
+55340	57540		¿No contestas el puto teléfono?
+57540	59080		Ah, hola, Pinche.
+59080	61260		Hijo de puta, cabrón.
+61260	62740		Me debes el alquiler.
+62740	64840		Eh, ¿q-qué es un alquiler?
+64840	71160		¿Crees que puedes vivir de gorra en mi plantación de hierba sin trabajar?
+71160	72200		Ah.
+71780	72980		Ah.
+72200	73400		Ah, ah, ah.
+73880	76140		Se acabó la casa gratis. Se acabó la hierba gratis.
+76140	79760		Si vuelves sin mi dinero, te convierto en botas de vaquero.
+80580	84440		Uf, parece que estás en un lío, Macca.
+89920	94600		Sunny, eh, ¿no tendrás un millón de dólares o algo para que no me maten y eso?
+94600	98300		Hermano, obsesionarse con la riqueza alimenta la codicia.
+98300	102880		Haz como yo: brilla y fúmate canutos gordos todo el día.
+104580	107960		Ya, bro, pero ese cangrejo dijo que me iba a convertir en...
+107960	109620		Ah, no me acuerdo de qué dijo.
+109620	111620		Vas fumadísimo, ¿eh?
+111620	112820		Te toca.
+119720	120820		Ay, ay.
+120820	121780		Ooh.
+121780	123140		Ataque de tiburón.
+123140	127320		Llama al socorrista. Ay, allá vamos.
+127320	128140		Mierda.
+128140	131360		¿Por qué coño sigues aquí, pendejo?
+131360	134020		Se acabó, te convierto en bolso.
+145640	148020		¿Qué pasa, perras?
+148020	149860		Manos a la obra.
+149860	155520		Vale.
+155520	158580		Ah.
+158580	161720		Hola, hola, Leonardo, mañana dirán que hoy fue un buen día.
+161720	164697		Levántate, sal y pilla esa hierba del barco de humo mágico de Macca,
+164697	167320		que esa mierda vuela. ¿Me oyes, Macca?
+167320	169880		Guárdales una onza o dos a tus colegas de Dirty South Classics.
+169880	171300		Y ahora, en marcha.
+171300	173060		Venga, a pasar lista.
+173060	176780		Chunkie, presente. Ese soy yo.
+176780	178840		Papel de liar, p-presente.
+178840	181060		Hierba, p-p-presente. Macca.
+181060	182260		Presente.
+181840	184000		Fetty, pre... ah, no, que está en la cárcel.
+184000	185560		Papel higiénico, presente.
+185560	187300		Eh, bro, Fetty sale hoy.
+187300	188420		Vamos a recogerlo.
+188420	191360		No creo que los presos fugados le vengan bien a nuestra marca.
+191360	193080		Seguro que hay perros buscándolo.
+193080	194340		¿Y si huelen nuestra hierba?
+194340	195880		No, quiero decir que ya cumplió.
+195880	197500		Vamos a reunir a la banda.
+197500	199480		¡Joder, sí! Vamos allá.
+208860	210060		A ver, silencio todos.
+208980	212560		Bueno, Fetty, gracias por ser un recluso tan ejemplar.
+212560	218080		En cuanto cruces esas puertas, serás un hombre libre.
+221200	223880		Fetty, cuánto tiempo sin fumar.
+223880	226620		Sube.
+226620	228600		Ay, los echaba muchísimo de menos.
+228600	229980		Eh, eh, eh, miren, miren, miren, miren.
+229980	234260		Miren esto.
+234260	236600		Hierba de la cárcel. No diremos que no.
+236600	237860		No diremos que no.
+237860	242460		Llevo esta pedazo de pepita en el culo desde hace muchas lunas.
+242460	246280		Oh. Puaj, esta mierda sabe a tu culo, bro.
+246280	248560		Está curada a la perfección.
+248560	249760		Mua.
+249260	250460		Oh.
+249780	251580		Esto no es una piscina.
+251580	254000		Tienen que volver a sus celdas.
+254000	255200		Vamos.
+257600	259900		Venga, colegas, hora de hacer un plan.
+259900	261822		Hoy tengo que hacer un montón de pasta,
+261822	265480		porque mi casero cangrejito me echa si no le pago.
+265480	269140		Que le den a ese cangrejito. ¿Cómo vamos a mover todo esto en un día?
+269140	273340		Mierda. Bah, que le den al cangrejo.
+283060	284260		Ah.
+283100	287000		Tío, conozco un sitio lleno de fumetas degenerados.
+287000	288840		Ahí podríamos mover un montón de hierba.
+296720	299800		Eh, este es el sitio perfecto para hoy.
+299800	303260		Y que lo digas. Llevo meses sin tocar una teta.
+303260	305820		Vale, una teta y a trabajar.
+307620	308820		Eh,
+308820	312460		vale, vale, supongo que podemos captar clientes en persona.
+314300	315640		Vamos a vender hierba.
+333580	334780		Ah.
+333580	335360		Ah. Culpa mía, Macca.
+335360	338100		Ella me mandó, ¿cómo se dice?, u-un mensaje confuso.
+338100	340540		Bro, ¿alguien vendió hierba ahí dentro?
+340540	343900		Me quedé en blanco al ver esas tetazas de iguana.
+343900	346100		Tranquilos, colegas, ya encontraremos otro sitio.
+346100	347720		En este pantano sobran fumetas.
+347720	352600		Tío, ¿dónde está el barco de humo?
+352600	356080		Joder. ¿Se habrá evaporado con el calor?
+356080	357460		Hice que la grúa se llevara tu trasto, tío.
+357460	359620		Esa cosa era fea de cojones.
+362940	364620		Nos han quitado el trabajo.
+364620	368520		Tío, ese montón de chatarra es lo único que me libra de dormir en la calle.
+368520	370340		Hay que ir pitando al depósito.
+370340	372140		Yo no cruzo la ciudad andando, tío.
+372140	373560		Estoy más gordo que la hostia.
+373560	375380		Vaya, miren lo que tenemos aquí.
+379800	381540		Vale, joder, sí.
+382740	387420		Uf. Ese es mi coche.
+387420	389120		Cabrones de mierda.
+392420	394180		Eh, eh, ahí, ahí está.
+397500	400520		¿500 pavos? Me acabo de gastar el fajo en tetas de iguana.
+400520	402960		Chicos, chicos, chicos, miren con quién hablan.
+402960	404680		Es Federico, el mejor.
+404680	411166		Salto la valla, le hago un puente al barco y atravieso la puerta hacia la libertad.
+411166	413760		En menos de una hora estaremos vendiendo.
+413760	416660		Buen plan.
+419440	421540		¿Creen que pueden colarse en mi depósito?
+421540	423900		Se equivocan de medio a medio.
+423900	430260		Tienen tres segundos para explicarse antes de que les abra un agujero por entrar sin permiso.
+430260	437520		Bueno, vaya aventura que llevan los chicos, ¿no?
+437520	439520		Me pregunto adónde irán después.
+439520	443820		Descúbranlo en la segunda parte de El tour mágico en barco de humo de Macca.
+@3fc7ede8	tv	14239	1920x1080		Macca's Magical Smoke Boat Tour — part 2: getting the smoke boat back
+300	4700		Hola, bienvenidos otra vez.
+4700	7920		La última vez que vimos a nuestros héroes, estaban, eh,
+9080	10280		eh...
+9640	15900		Cuento hasta tres para que salgan de mi propiedad.
+15900	17920		Uno. Dos.
+18440	21860		Señor, denos nuestro barco de humo y-y nos quitamos de en medio.
+21860	23140		Eh, sin ofender.
+23140	28180		Eh, amigo verdecito, solo intentamos salir adelante con nuestro esfuerzo,
+28180	30020		como los americanos de verdad.
+30020	33000		A mí no me suenas americano.
+33000	36060		¿Y qué demonios te pasa en los ojos?
+36060	40000		¿Vas fumado?
+40000	42820		No, es, eh, la cara que tengo.
+42820	45260		Si fuera fumado, eh, ¿podría hacer esto?
+45260	46480		Uy.
+48420	49940		Eso mola bastante.
+50720	52580		Pero lo siento por ti.
+52580	56640		Siempre sé cuándo alguien le da a la ensalada del diablo.
+57420	60860		Venga, vamos. Vamos. Eh.
+69440	70740		Oh, oh, venga. No.
+70740	74240		Se me está pasando el colocón y me doy cuenta de lo jodido que puedo estar.
+74240	75680		Eh, a lo mejor esos gatos nos ayudan.
+75680	83480		Bonito trasto,
+83480	84680		zorra.
+84040	86820		Muy buenas, señor. Eh, tengo una propuesta para usted.
+86820	91899		Verá, en el depósito hay un aerobote verde gigante con unas 30 libras de hierba dentro.
+91899	95600		Si lo roba para nosotros, le doy una libra entera.
+95600	96960		¿Trato hecho?
+103880	105040		Ah.
+105040	107080		De eso hablaba yo. Funcionó.
+108380	109320		¿Qué coño?
+109320	111080		Tú le pediste que lo robara.
+111080	114160		Uf. Pues ya no le doy la libra de hierba que le prometí.
+114160	116140		Creo que ya la tiene, primo.
+116920	119620		Eh, aún tengo el pincho que hice en el trullo.
+119620	122600		Vamos a patearle el culo y a recuperar nuestro barco de humo.
+122600	125500		Vengan, chicos.
+125500	126560		Le di al que no...
+126560	128659		Ni de coña, tío. Tú...
+128659	130059		Un segundo. Es... es...
+131040	132240		Uuu.
+131100	132860		Ay, no. La pasma.
+132860	138620		No, no puedo volver.
+141460	142660		A ver, grandullón.
+144400	146300		Carné y papeles del coche.
+146300	149120		T-t-tengo un carné de biblioteca de cuando sabía leer.
+149120	150320		¿Le sirve?
+154440	155800		Macca, ¿eh?
+155800	157480		Salga del vehículo, por favor.
+157480	158680		Uf.
+159280	161760		Eh, yo a esos ni los conozco. Y-y-yo hacía autostop en la carretera.
+161760	162840		Me recogieron. N-no los conozco.
+162840	165480		¿Tienes idea
+166380	168320		de cuánto me gusta tu trabajo?
+168320	169340		¿Que qué?
+169340	171340		Eres el mejor camello de la ciudad.
+171340	178000		Soy tu mayor fan desde la primera vez que confisqué un poco y me lo quedé para consumo propio, tío.
+178000	181320		Je, la hierba mágica de Macca es la puta leche.
+181320	183320		Hostia. Gracias, señor poli.
+183320	186360		Por desgracia, un capo de la droga me acaba de robar el barco de humo.
+186360	189237		Y, eh, la verdad, tu, tu producto es lo único que me impide
+189237	192340		recordar lo que hice en la operación Asalto del Desierto.
+192340	194700		A desconocidos,
+195500	196700		de noche,
+197640	198900		en sus casas,
+199780	201240		creían que estaban a salvo.
+201820	203560		Yo hice que no lo estuvieran.
+204460	207160		Tío, ¿qué?
+207160	211699		22-80, tenemos un, un vehículo dando bandazos que echa humo,
+211699	216100		con lo que parece un capo de la droga al volante.
+216100	220280		Descripción del vehículo: una puta cosa absurda, mitad aerobote y mitad coche.
+220280	221460		Cambio.
+221460	227480		Eh, es el barco de humo.
+227480	228680		Suban, chicos.
+231560	235842		Una vez, fumando tu mierda, me imaginé otra vez en
+235842	240100		la selva bebiendo sangre de panda, tío. ¿Has oído gritar a un panda?
+240100	242120		Hacen mucho ruido al caer, tío.
+242120	243320		Ah. Ah.
+249360	252960		Mierda. Voy a por el barco de humo.
+252960	254340		Te vamos a echar de menos, tío.
+255020	259900		No. Nos han desplumado.
+259900	261600		Estamos arruinados.
+262360	268340		Ya no recuerdo por qué hoy era más importante que otros días, pero creo que estoy jodido.
+268880	271660		¿Crees que tú estás jodido? Pues adivina quién más lo está.
+271660	279740		Los buenos ciudadanos de Leonida, que no podrán relajarse con tus cogollos de puta madre.
+279740	281460		Joder, tío. Mierda.
+281460	286280		Pero no teman, porque el agente Butsky está aquí y tiene un plan B.
+286280	294955		Juré servir a Leonida, y no descansaré hasta que haya un porro bien gordo en la
+294955	303040		boca de cada ciudadano amante de la hierba y el humo llene el aire de esquina a esquina.
+304740	309280		Vístanse, chicos. Entramos y salimos.
+309280	310940		Agarren toda la hierba que puedan.
+310940	315400		Nada más. No digan ninguna estupidez, sobre todo tú.
+315400	317500		Tú no digas ni una puta palabra, ¿vale?
+339500	340700		Jefe.
+341220	342420		Butsky.
+342420	343700		Ah, hola, chicos.
+343700	345360		Esto, eh, eh, los presento.
+345360	347960		Este es mi amigo, el jefe de policía.
+347960	349160		Hola, jefe.
+350280	352760		Vaya, deben de ser nuestros nuevos cadetes.
+352760	354960		Bienvenidos a la comisaría 41, chicos.
+354960	356580		Gracias, jefe Hombre Plátano.
+356580	360040		¿Y adónde van, muchachos?
+360040	364994		Eh, bueno, vamos a la sala de pruebas a recuperar toda la hierba que les han confiscado
+364994	369651		a los ciudadanos de Leonida estos años, para volver a vendérsela con,
+369651	374720		ya sabe, un pequeño beneficio, y que Macca le pague a su casero cangrejito.
+375320	376940		Ese es más o menos el plan.
+376940	380580		Muy bueno, cadete.
+380580	382740		Nos hace falta más humor en el cuerpo.
+382740	387040		Continúen. Casero cangrejo, eso me lo apunto.
+391540	393020		Venga. Vamos. Vamos.
+393020	398100		Eh. Espera, ¿y ahora adónde vamos?
+398100	399540		Nuestro barco de humo está muerto.
+405480	407300		¿Nos das la furgoneta de los SWAT?
+408960	410160		¿Y qué?
+410560	411940		¿Sabes una cosa, Butsky?
+412660	413940		Eres buena gente.
+415500	417680		También voy fumadísimo.
+420520	426580		Tío, ¿son de verdad?
+432020	433220		Butsky,
+433780	440180		¿tienes un segundo?
+440180	442600		Vale, dos de estos. Sí, dos por 50.
+442600	443800		Gracias. Gracias.
+444620	446340		Eh, vuelvan pronto. Vale.
+446340	447540		Vale.
+446540	449420		Necesitas una pipa. Te gusta una gominola, ¿eh?
+449420	450600		Esto es un CBDD.
+450600	459380		Y eso es más o menos lo que les pasó a Macca y sus amigos aquel día soleado en Leonida.
+461060	465580		Paz, colegas. Oh, oh, oh,
+466260	467460		mierda.
+@b9d3c10b	tv	8951	1920x1080		Right Wing: America's Hero — "Live free or die hard" (President Blunt loses)
+0	1540		Vive libre
+2540	4440		o muere matando.
+5700	9540		He dicho que vive libre o muere matando.
+9540	13160		Hola, ciudadano. ¿Viene a por pastillas para la erección?
+13160	15020		No son para mí.
+15020	17660		Apellido Sam, nombre Tío Abuelo.
+17660	21440		Necesito las pastillas para que se me ponga dura como una roca.
+21440	23940		Puaj. Vale, un segundo.
+23940	26760		En un resultado sorprendente, la líder progresista Rebecca Quinn
+26760	29580		venció ayer al presidente Tim Blunt en las elecciones... ¿Qué?
+29580	33040		... y abre una nueva era de políticas progresistas.
+33040	34620		¿Blunt perdió?
+34620	35780		Pero ¿cómo?
+35780	37640		Que lo pase bien. Nos vemos en una semana.
+37640	39660		Cuántas pastillas para la erección necesita.
+39660	41940		Hija, esta bandera no se iza sola, ¿vale?
+41940	43200		Menudo partidazo es usted.
+43200	47100		Presidente Blunt, me acabo de enterar.
+47100	48900		Escucha, amigo, no tenemos mucho tiempo.
+48900	53760		Quinn tiene un plan secreto para convertir a todos los funcionarios en calzonazos progres, a ti también.
+53760	54960		Oh my God.
+54440	57640		Diga lo que diga, no la escuches si no quieres que te hagan trans.
+57640	59920		Voy a esconderme. Corto y fuera.
+59920	62960		¿Todos vamos a ser trans?
+62960	65080		Una zorra es una zorra.
+65080	67000		Oh, oh. ¿Hola?
+67000	69820		Right Wing, soy Rebecca Quinn, tu nueva presidenta.
+69820	73997		Sé que pensamos distinto, pero como gran superhéroe americano
+73997	79020		seguro que pondrás a tu país por delante y serás tan leal conmigo como con mi predecesor.
+79020	80980		Lo intentaré, aunque sea usted mujer.
+80980	83460		¿Comemos mañana en el Despacho Oval?
+83460	87380		Claro, mientras no intente lavarme el cerebro con su agenda progre.
+90920	92120		¡América!
+94500	97980		Agradezco el papel vital que cumples para mantener seguro el país, Sr.
+97980	99180		Wing.
+98620	100140		Guay. ¿Qué hay de comer?
+100140	104760		Pastel de carne, espero. Oiga, ¿el Despacho Oval no está por el otro lado?
+104760	108560		Ah, solo hay que ponerte al día con nuestro protocolo de formación obligatoria.
+108560	111004		Hmm. Creía que la formación en normativa era solo algo
+111004	113720		que uno pasa a toda prisa en el ordenador a la hora de comer.
+113720	115880		Hola, chicos.
+117900	121640		Uh, ajustado. Ah, ganchos para los ojos.
+121640	125320		Bueno, puedo tenerlos ab... oh, tengo algo en el culo.
+125320	127400		Nos vemos en nueve días.
+127400	129520		Vaya. ¿Pueden cambiar de canal?
+129520	131800		Esto no me gusta nada.
+131800	134440		Mejor cierro los ojos, por si acaso.
+134440	135640		Ay, ay.
+134760	144580		Volvemos con nuestra película, El amor es amor.
+144580	148140		No me creo que antes pensara que esto era propaganda de la agenda gay.
+148140	149640		Qué cerrado de mente.
+149640	152500		Sr.
+152500	156280		expresidente, se me ha caído la venda de los ojos.
+156280	159100		Es que... Déjate de chorradas. Ven a mi búnker ahora mismo.
+159100	162380		¿Hola, Sr.
+162380	163720		expresidente?
+163720	165920		Right Wing, ¿e-eres tú? ¿Te han seguido?
+165920	169880		Perdone, señor, pero le faltan los pantalones y el otro ojo.
+169880	171620		Menos mal que has venido, RW.
+171620	172980		¿Sabes lo que está pasando?
+172980	174900		Yo le digo lo que está pasando.
+174900	178720		Las mujeres ganan 72 centavos por cada dólar que gana un hombre.
+178720	181780		Y ojo, los negros lo tienen muy difícil.
+181780	186440		Dios mío, el gran superhéroe americano es un, un calzonazos progre.
+186440	189400		Vale, típica reacción al trauma, Tim.
+189400	191800		Venga aquí, grandullón. Deje que lo abrace.
+191800	193300		Ahora soy empático.
+193300	196180		Aguanta, hijo. Sé justo lo que te va a poner bien.
+196180	197540		Cerveza Patriot.
+198280	200620		Gracias por recibirme, señora mujer presidenta.
+200620	204129		Anoche tuve una larga charla con el expresidente Blunt,
+204129	206980		que me contó muchas teorías de la conspiración...
+206980	209900		... mientras nos bajábamos una caja de cerveza americana bien fría.
+209900	214820		Sr. Wing, debería estar con la fase uno de mi agenda progresista:
+214820	218300		construir hogares para toda persona sin hogar en Estados Unidos.
+218300	220400		Los sintecho son un poco un asco.
+220400	221940		O sea, ¿no se irán solos?
+221940	224040		Ahora vivimos en una sociedad sin efectivo.
+224040	227100		Vale, parece que ese alcohol te ha cortocircuitado la formación.
+227100	228580		Sr.
+228580	231340		Wing, ¿recuerdas tu frase de activación?
+231340	233100		¿Activa qué?
+233100	234300		Tarta de lima.
+235080	236800		Hmm.
+236800	242160		Construiré hogares para todas las personas sin hogar.
+242160	244200		Buen chico.
+244200	245640		Y ahora, sobre ese traje.
+245640	250500		Atrás, copito de nieve.
+250500	254480		Me temo que llegas tarde, Blunt.
+254480	258400		Ah, esta supuesta presidenta Quinn no es ninguna mujer presidenta.
+258400	262140		De hecho, ni siquiera es una mujer, es "elle".
+262140	264820		Pues yo le daba igual.
+264820	267485		Así es, Blunt. Con mi nueva arma
+267485	274240		someteré al país, y luego al mundo. Contemplad a Left Wing.
+276220	277440		¿Qué coño es eso?
+277440	280320		Dios mío, ¿qué le has hecho a mi muchacho?
+280320	285580		Hay que bajar la temperatura del clima al menos dos grados Celsius para 2050.
+285580	290920		Piensa en le hije no binarie de le descendiente de género fluido de tu hije no binarie.
+290920	293320		¿Podrá salvarse Right Wing?
+293320	295980		Lo sabremos en otro momento.
+@bac890cb	tv	9365	1920x1080		Right Wing: America's Hero — The Educated Woman
+280	3220		Bebe, bebe, bebe, bebe, bebe, bebe, bebe
+3220	5980		Caballeros, por fin lo logramos.
+5980	11100		Creamos un suero que vuelve a las mujeres completamente sumisas y tontas.
+11100	12820		Y con las tetas todavía más grandes.
+12820	14020		Sí.
+13520	16360		Eso es lo mejor. Vamos, tetas, crezcan.
+16360	17560		Crezcan, crezcan, crezcan.
+16980	17940		Crezcan, tetas, crezcan.
+17940	19140		Crezcan, crezcan, crezcan.
+18380	19580		Crezcan, tetas, crezcan.
+19580	20780		Crezcan, crezcan, crezcan.
+19600	20920		Crezcan, tetas, crezcan.
+20920	22120		Ah.
+20980	22140		Ay, madre.
+22140	23280		Uf.
+23280	26040		Creía que se le tenían que agrandar las tetas.
+26040	27240		Uf.
+27880	32460		Santo cielo, sus niveles de inteligencia e intuición se salen de la gráfica.
+32460	35960		Uf. Su misoginia se acaba aquí.
+36560	37880		Odio de teta.
+37880	39700		Tenemos que salir de aquí.
+39700	40800		Ah.
+40800	44300		Démosle una lección al patriarcado, cortesía de
+45160	46880		La Mujer Educada.
+51180	54917		Es un honor estar aquí, rodeado de tanta artillería pesada,
+54917	63200		para dar la salida con un obús a esta tradicional y masculina carrera de 5 km con armas, solo para hombres.
+63200	67560		Caballeros, en sus marcas, listos... Muere.
+67560	69480		Ay, mi cabeza.
+69480	72820		Bum.
+72820	75980		Miren, es una mujer con un cerebro enorme.
+75980	82320		Así es, opresor con pene: el lugar de una mujer es el poder, y el tuyo, una bolsa para cadáveres.
+82320	85140		¿Sabes? Estarías guapa si sonrieras un poquito.
+85140	86340		Ay, Dios.
+87180	88380		Oh.
+87220	92740		Unos hombres idiotas quisieron usarme de conejillo de Indias por su ansia de poder, pero fracasaron.
+95960	97140		¿Sí, Sr. presidente?
+97140	100142		Right Wing, un experimento en los laboratorios Mentelligence salió mal
+100142	103280		y crearon por accidente una mujer inteligentísima.
+103280	106280		Tienes que encontrarla. Acaba con ella con extremo prejuicio.
+106280	108780		Sí, señor, a mí me sobran los prejuicios.
+108780	114840		Ahora empoderaré a todas las mujeres del planeta hasta que reine la igualdad de género.
+114840	117260		Vale, guapa, empodera esto.
+117260	122540		¿Qué demonios?
+122540	126600		Tu masculinidad tóxica se acaba aquí, cerebro de pájaro.
+126600	130140		¿Ah, sí? ¿Y entonces quién nos hará los sándwiches?
+130140	131000		Espera, ¿qué?
+131000	133780		¿Ves? No lo has pensado nada bien.
+133780	136020		Te dejas llevar por las emociones, como mujer que eres.
+136020	137780		Ah, espera, a no ser que...
+137780	139180		¿Estás con la regla?
+139180	141580		Uf, que te jodan. Ahí va un acertijo.
+141580	145679		¿Qué es algo que las mujeres no tienen ni quieren, y los hombres sí tienen,
+145679	149020		pero a veces intentan librarse de ello?
+149020	152940		Artimañas femeninas. ¿Qué tienen los hombres que no tienen las mujeres?
+152940	155000		Ya sé, seguro de coche.
+155680	156880		Maldita sea.
+157160	158580		No te castigues, RW.
+158580	161380		Es, es un buen acertijo. Uh, ya lo tengo.
+161380	163740		Erecciones asesinas. Ya sabes, como cuando asesinas...
+163740	165705		Sr. presidente, nos informan de que hay esposas que
+165705	168080		contestan a sus maridos y no están en la cocina.
+168080	168980		Dios mío.
+168980	170640		Algunas incluso conducen.
+170640	174560		En nombre de los roles de género, ¿qué está pasando?
+174560	179700		Escúchenme, mujeres de Smallwood y más allá: yo las empodero.
+180960	182600		Esa cena era una basura.
+182600	184640		Prueba otra vez, vaca estúpida.
+184640	186100		Ay, lo siento, cariño.
+186100	188700		¿Y si mejor...? Yo te empodero.
+188700	189680		Bien.
+189680	192560		¿Y si mejor te hago comer mierda?
+194680	200480		Uh, cielo, creo que estás lista para llevar tu carrera al siguiente nivel: mis pantalones.
+200480	202460		Yo te empodero.
+203960	205160		Buu.
+204020	206000		Machaquen al patriarcado... Ah
+206000	207120		... en la polla.
+207120	208160		Mi pene.
+208160	210820		A lo mejor son los bolsillos, porque las mujeres quieren bolsillos.
+210820	212420		Lo dicen todo el rato, pero ¿sabes qué?
+212420	214860		¿A quién coño le importa? Vamos a invadir un país.
+215400	217660		Uh, la cuarta comida. Gracias, mi amor.
+217660	220040		Yo te empodero.
+220040	224740		A lo mejor ustedes, cerdos, deberían trabajar por la igualdad económica o los subsidios salariales.
+224740	228200		Pero ¿qué demonios? Right Wing, han comprometido a la primera dama.
+228200	229380		Silencio.
+229380	230580		Uf.
+229960	231560		Están hablando los hombres.
+231560	234860		Uf, Right Wing, esto tiene que acabar ya.
+234860	236520		Ni siquiera pude comer.
+236520	239020		Yo me encargo, señor. Disfrute del pollo.
+241540	243860		¿Qué queremos? Mallas de yoga.
+243860	246380		¿Dónde las llevamos? En todas partes.
+246380	247580		¿Qué queremos?
+246900	248660		Ahora yo tengo un acertijo para ti.
+248660	251980		¿Qué tiene alas y te va a patear el culo?
+251980	253180		Rah.
+253980	257700		Maldito. Yo... Uy, no puedo... toma esa.
+257700	262420		Y, eh, y, oh, toma, toma esa.
+262420	263620		Oh.
+264140	265820		Hay más de donde salió eso,
+266760	268480		pero primero voy a por agua.
+268480	270260		Ay, mis huevos de pájaro.
+270260	271460		Oh.
+270560	272620		Ríndete, zurullo patriarcal.
+273360	275640		Sí. Me rindo. Me rindo del todo.
+275640	277820		Uf, diosa, qué fácil.
+277820	282600		La próxima vez que me desafíes, todas haremos huelga de sexo indefinida.
+282600	283800		Bien.
+282640	288240		Vale, me da igual, pero hagan lo de las lesbianas para que miremos, señor.
+288240	290320		Sí, la he oído. Está con la regla, segurísimo.
+290320	292000		Retírate de inmediato, amigo.
+292840	297120		El superhéroe caído en desgracia Right Wing ha sido humillado por La Mujer Educada,
+297120	299440		y eso cambia para siempre los derechos de las mujeres.
+299440	302960		Bueno, supongo que la mantequilla de cacahuete va en un pan y la...
+302960	304560		¿Dónde coño están las instrucciones?
+304560	308140		¿Sabes? Podrían, podrían imprimirlas en el lateral del pan de molde.
+308140	310200		Así sería facilísimo
+@ab099039	tv	9193	1920x1080		Right Wing: America's Hero — the Straight Pride Parade
+340	3460		Bienvenidos al desfile anual del Orgullo Hetero de Smallwood.
+3460	7200		Madre mía, parece que este año batimos récord de asistencia.
+7200	9880		Ahí vienen los Rascabolas.
+10980	11880		¿Eh?
+11880	18460		Eh. Oh.
+18460	19260		Perras.
+19260	21500		Dios mío. No mires, hijo.
+21500	22900		Eso no es natural.
+23840	25040		Eh.
+25360	29140		Así se empieza el mes del Orgullo, zorra.
+32620	35940		Capítulo tres: guía de las relaciones hetero.
+38220	39460		Ay, hijo de puta.
+39460	42900		Miren, niños, es mi compañero, el Tío Abuelo Sam.
+42900	44160		¿Cómo estás, Sammy?
+44160	45780		Cierren la puta boca, mocosos.
+45780	47160		Right Wing, son los gais.
+47160	49840		Están en el centro. Lo están llenando de gay.
+49840	50880		Tienes que hacer algo.
+50880	54360		Ahora vuelvo, niños, si sobrevivo.
+54360	61440		América. Dios
+61440	64400		mío, qué festivo es todo.
+64400	66660		Casi demasiado festivo.
+66660	67580		Usted, señor.
+67260	68460		Oh.
+67580	73240		¿Qué pasa? ¿Ha olvidado el tacto de una mujer, como cuando uno silba entre los trigales?
+73240	74720		No sé qué significa eso.
+75980	77180		Oh.
+76520	79160		Venga, hombre. Contrólese.
+79160	80380		Azótame, papi.
+80380	85780		Dios mío, mi pueblo se ha vuelto homosexual.
+85780	88000		Bienvenido a la ferretería Rock Hard, papi.
+88000	90040		¿Quieres probar nuestra madera dura?
+90040	91500		Ah, me encantan esos trastos.
+91500	93260		Dios, eres como un pajarito precioso.
+93260	95340		Mira qué tuercas.
+95340	99200		Atención, clientes, que empiece la fiesta.
+99200	102400		Oh.
+102400	104000		Flamer. Lo sabía.
+104000	105980		El más archi de mis archienemigos.
+105980	109360		¿Cómo te atreves a ayudar a la gente a ser quien es de verdad?
+109360	110740		Tía, ¿por qué te enfadas conmigo?
+110740	114040		Todos lo pasamos genial, y más te vale acostumbrarte, cielo.
+114040	115680		Mira, hasta tu chico.
+115680	121540		Creía que amaba América, pero creo que amo más a Greg, de electrodomésticos.
+121540	122840		Me echaste a perder, Greg.
+122840	126020		Maldito seas, Flamer. Yo te enderezo.
+126860	128939		Cucú, cariño.
+128939	129879		Ah.
+129879	131260		Qué incómodo.
+131260	132780		Un doble puñetum.
+132780	134080		Oh.
+135680	139600		Hay que rezar para que se vaya lo gay.
+140160	141900		Right Wing, ¿qué demonios te pasa, hijo?
+141900	144880		No andas recto ni vuelas recto, pero tú eres hetero, ¿vale?
+144880	147660		No estás pensando en deliciosos culos de hombre.
+147660	150680		Escucha, RW, ese tal Flamer va rápido.
+150680	152040		Uh, me gusta rápido.
+152040	153120		Es muy duro.
+153120	154320		Durísimo.
+154320	156880		Si queremos pararlo, habrá que acercarse sin que nos vea.
+156880	159140		¿Por detrás? No diré que no.
+159140	163700		Nuestros informes lo sitúan en una rave llena de chistes malos, alegría y marineros.
+163700	164900		Semen.
+164420	168580		Me temo que sí, RW. Para encontrarlo, necesitarás este gaydar de última generación.
+168580	170780		Te ayuda a detectar altas concentraciones de gay.
+170780	172000		Gay. Gay. Gay.
+172000	173200		Pero ¿qué...?
+172700	173900		Gay.
+173200	174440		No sé por qué hace eso.
+174440	175640		Gay.
+174620	176160		No te preocupes, reina
+176160	177360		Gay.
+176300	178640		... que papi Right Wing va a arrasar.
+178640	179840		Gay. Gay.
+179400	181280		Está distinto, Sr.
+181280	182480		presidente.
+182060	184960		Y que lo digas. Ese hombre huele de maravilla.
+184960	187840		Gay, gay, gay, gay, gay, gay, gay,
+188360	194060		gay.
+194060	195200		A ver, Flamer.
+195200	196180		Gay.
+195220	196180		¿Dónde estás?
+196180	197380		Gay.
+196220	197420		Sal de una vez.
+197420	198440		Gay, gay, gay, gay.
+198440	201460		Pero ¿qué...? Sam, ¿eres tú?
+201460	202780		Gay, gay, gay, gay, gay, gay, gay.
+202780	204640		Ah, maldito gaydar.
+207760	209620		Right Wing, ¿qué está pasando?
+209620	215100		Estás usando nuestra bandera de hilo dental en ese asqueroso culo bronceado.
+215100	216700		Ya lo creo que sí, maldita sea.
+216700	220380		Tantos años reprimiendo quién era, pero ahora soy libre.
+220380	222700		¿No va de eso América?
+222700	224760		No, América va de armas.
+224760	228840		Muchísimas. ¿Sí, Sr.
+228840	230040		presidente?
+229400	232935		Mira, hermana. Tu amiguito está a punto de salir en la tele nacional
+232935	237200		para anunciar que lo gay es la sexualidad oficial de América.
+237200	239540		La represión forja el carácter, maldita sea.
+239540	242960		No mientras yo vigile.
+242960	244720		Mmm, eres tremendo.
+244720	246380		¿Qué demonios?
+246380	250200		Quítale esas manos de manicura perfecta de encima al presidente, Flamer.
+250200	251940		Llegas tarde, Right Wing.
+251940	253500		Ya ha hecho su anuncio.
+253500	256000		Y ahora vamos a besarnos con lengua.
+256000	257820		Ay, Dios, ¿y si me gusta?
+257820	262040		Prepárate para tu inaugayración.
+262040	268300		No. Oh.
+268300	270180		Mmm. Uh, nene.
+270180	271380		Ah.
+271380	273240		¿Qué pasa? No veo nada.
+273240	275100		Dale lo suyo, RW.
+275100	276440		Pártele ese culo.
+283040	287260		Me alegro de haber besado con lengua a un hombre, y de paso haber salvado a mi país.
+287260	291960		¿Y sabes qué? Habría llegado encantado a la segunda base con él, quizá hasta la tercera.
+291960	298400		No sé cómo va el béisbol para los gais, pero sé que saben manejar pelotas.
+298400	299920		Suban el voltaje.
+@886c2125	tv	900			Right Wing: America's Hero — promo
+760	3280		Yo me encargo, señor.
+3280	8140		Disfrute del pollo. Ya te lo dije, soy Right Wing.
+8140	9220		No sé qué significa eso.
+9220	12200		Uh, me gusta rápido.
+12200	15000		Libertad.
+15500	18260		Independencia. Negar el cambio climático.
+18260	21820		Ahora vuelvo, niños.
+21820	30000		América. Dios mío, qué festivo es todo.
+@75edff4e	tv	900			The Doctor Will See You Now — promo
+880	4200		Nadie, nadie me escucha.
+4200	6360		Señoras, ¿me oyen? ¿Soy yo?
+6360	7560		Vamos.
+8080	9740		A ver, que todo el mundo se calme.
+9740	11980		Poder pasar por la raja del culo de alguien.
+11980	13640		A mí no me hables de ojetes.
+13640	20680		Sí. Preguntarle a alguien: "¿Te importa si paso por la raja de tu culo?".
+20680	22280		Sí, debería ser consentido.
+22280	24360		Debería ser consentido. ¿Y qué, señoras?
+24360	26320		El doctor los atenderá ahora.
+26320	28600		Ya te digo que sí. Vamos allá, nena.
+28600	29800		Vamos.
+@09f4312d	tv	929	1920x1080		The Tyrone Show — promo
+1600	3860		Este año el invierno se ha adelantado.
+3860	5740		Joder, qué buena está. Hola, ¿qué tal?
+5740	7760		Me llamo Tyrone.
+7760	8560		Genial, vamos.
+8560	9760		Ty.
+10460	12620		Pero oye, que no se nos toquen las bolas ni nada.
+12620	13820		Sí.
+12940	15100		A ver, ¿crees que soy prostituta?
+15100	16180		Eh, puede.
+16180	17380		No, esa zorra no ha hecho eso.
+17380	18580		¿Qué?
+17700	19180		¿Estás hablando con mi hombre, perra?
+19180	20260		Más vale que esto merezca la pena.
+20260	21460		Los he tenido mejores.
+20840	22660		¿A quién llamas loca, perra?
+22660	24720		Ay. Eh. Maldita sea, debí hacerle caso a mamá.
+24720	26660		Cuidado con lo que deseas, Tyrone.
+26660	30966		Así me gusta. Pues pensaba que fuéramos directos al aplauso de nalgas.
+@80f35df1	tv	900			Pee Wee's Southern Fried ad: "Peewees causes sandwich meltdown"
+20	2220		Acabamos nuestros deliciosos sándwiches de pollo.
+2220	3420		¡Vamos!
+2380	4560		El nuevo sándwich de pollo de Pee Wee's está demente.
+4560	6940		Necesito probar ese sándwich ya mismo.
+6940	8600		Oye, ¿ustedes le echaron crack a este sándwich o qué?
+8600	13820		Hoy se formó un desastre en un Pee Wee's en Downtown, todo por el famoso sándwich de pollo.
+14420	17600		Oye, la gente se está volviendo loca por un sándwich de pollo.
+17600	18800		Yo también.
+19300	21100		¿Estás listo pa' la segunda ronda?
+28260	29460		Ese es mi sándwich. ¡Mierda!
+@4d38cc7f	tv	3684	1920x1080		Weazel News Leonida: "Butt Lift Come Down"
+10180	15329		A todos nos encantan los BBL en Vice City, pero ¿qué pasa cuando un aumento de glúteos se viene abajo?
+15329	19060		Según una encuesta reciente, las mujeres de Vice City lideran la lista de
+19060	21160		fallos en levantamientos de glúteos brasileños.
+21160	24740		Ay. Para explicárnoslo está con nosotros, desde Washington Beach, la Dra.
+24740	26960		Juanita Ortega. Dra.
+26960	30320		Ortega, vayamos al grano, o al culo.
+30320	31700		¿Qué está pasando?
+31700	38180		Verás, Jerry, el levantamiento de glúteos brasileño, o BBL por su nombre en latín,
+38180	43040		consiste en aumentar las nalgas con terapia de inyección de grasa.
+43040	46213		Lo voy a mostrar con una foto de mi propio BBL,
+46213	49900		que me hice solo con fines demostrativos.
+49900	54493		Lo que ocurre es que la capa de lípidos puede empezar a reabsorberse,
+54493	63500		y aparece el síndrome de flacidez elástica del glúteo brasileño, o BBLESS, conocido también como
+63500	64380		burbujas.
+64380	66740		¿Me atrevo a decir que es para explotar?
+67300	70100		Por desgracia, no es cosa de risa.
+70100	74040		Las burbujas se están volviendo una epidemia por culpa de los cárteles.
+74040	77520		¿Es eso que llaman "alforjas"?
+77520	82253		Exacto. Los narcos implantan bolsas de cocaína en los BBL de
+82253	87300		mujeres a las que luego llevan a esas llamadas fiestas de revelación.
+87300	89323		Allí les perforan las nalgas,
+89323	94460		y ellas empiezan a perrear con ganas y bañan de cocaína a los juerguistas.
+94460	98220		Como bombas de confeti humanas.
+99400	101900		Trágico. Una pregunta más.
+102420	104460		¿Así se pagó usted la carrera de Medicina?
+104460	108600		Estúpido.
+109900	111100		Hmm.
+110060	111640		Adiós.
+111640	115440		Dra.
+115440	117300		Ortega, gracias.
+@68013f90	tv	4481	1920x1080		Weazel News Leonida: "Mister Mangrove Video Proof"
+10180	14600		¿Qué harías si te encontraras cara a cara con el hombre del saco?
+14600	18320		Una pareja de Leonida ni siquiera se dio cuenta de que le había pasado.
+18320	22020		Con un reportaje especial desde Grass Rivers, Dave Ling.
+22020	23260		Grass Rivers,
+23880	29480		un enorme pantano, hogar de caimanes, serpientes y entregas de droga.
+29480	31960		Pero no es lo único que debe preocuparnos.
+31960	36589		Se ha visto a una bestia gigantesca y maloliente que, según los lugareños,
+36589	41220		fue invocada por los pantanos para proteger este hábitat amenazado de los promotores inmobiliarios.
+41860	44200		La llaman Mister
+44200	45400		Mangrove.
+45920	49387		Durante más de una década hay gente que dice haber visto a una criatura del pantano,
+49387	52580		pero siempre a lo lejos, hasta ahora.
+52580	56060		Estamos en Pelican Valley con los últimos que dicen haber visto a Mister
+56060	59120		Mangrove, JoBeth y Mitch Farley.
+59120	64980		Grabábamos otro episodio de nuestro canal de cocina en Snapmatic, Girls and Grills and Guns.
+64980	66660		Luego, al ver la grabación... Ah
+66660	68600		... notamos algo al fondo del plano.
+68600	72160		Solo al editar el vídeo nos dimos cuenta de lo que era.
+72160	77543		Estamos haciendo unos bocaditos de pollo picante, pero antes de seguir,
+77543	84340		a ver qué se cuece con nuestra arma del día, un microsubfusil.
+84340	86300		Uuu.
+86300	91460		Esa es mi mujer. Al principio no veíamos qué era... Eh, eh
+91460	96220		... pero entonces vimos los ojos rojos, como de demonio, en, en esos árboles que tienes detrás...
+96220	100800		Eh, y, y... mirándonos fijamente. Me di cuenta de que tenía que ser ese Mister
+100800	102480		Mangrove del que habíamos oído hablar.
+102480	103680		Ajá.
+102620	105300		Eh, a lo mejor lo atrajo el ruido de los disparos.
+105880	107820		O a lo mejor le gusta el rollo del pollo.
+107820	111060		Sí, sí, y, y denle a me gusta y suscríbanse para más armas y armas.
+111060	114520		¿De verdad lograron JoBeth y Mitch grabar a Mister
+114520	119660		Mangrove, o fue un efecto de la luz, un árbol torcido, un oso curioso?
+119660	123158		Una cosa es segura sobre el vídeo: las chicas pechugonas
+123158	126720		que asan carne y pegan tiros me vuelven loco.
+126720	131180		Dave Ling para Weazel News.
+131180	132420		Te devuelvo la conexión, Jerry.
+132420	136200		Gracias, Dave.
+136200	140340		Eso sí que es una buena delantera.
+140340	144300		Guau. Soy Jerry Turner, para Weazel News.
+@99710e67	tv	4108	1920x1080		Weazel News Leonida: "Playground Drug War"
+9380	15940		Hola, Leonida. Soy Jerry Turner y les doy la bienvenida a Weazel News con las últimas noticias.
+16440	19002		Hace seis meses informamos de un fenómeno
+19002	23080		que se extendió por Leonida como una ETS resistente a las vacunas.
+24020	29062		Todo empezó cuando los vecinos de Ocean Beach despertaron ante una escena impactante en un parque infantil.
+29062	34660		Aquel día fatídico, nuestra Hannah Garcia informó en directo desde el lugar.
+34660	42566		En este frondoso parque infantil, el sol de la mañana trajo una ración extra de culo al aire
+42566	49340		gracias a un pervertido local que se encajó a propósito en un tobogán cerrado.
+49340	52264		Solo le asomaban las piernas y las nalgas desnudas.
+52264	57960		Un grupo de niños rodeó al hombre y empezó a corear: "¿Y tus pantalones?
+57960	63999		¿Y tus pantalones?", hasta que los padres intervinieron y llamaron a los bomberos.
+63999	69820		Cuando acudimos al aviso, vimos que el individuo estaba encajado en el tobogán.
+69820	75620		Por desgracia, eh, estas cosas impiden a los bomberos cumplir con sus tareas habituales:
+75620	79360		jugar a las cartas y ver películas para adultos.
+79360	81020		Señor, ¿puede explicarse, por favor?
+81020	83400		Eh, mírenme, soy un tapón anal.
+84600	91880		Lo, eh, lo intentamos sacar, pero está más apretado que mi exmujer en su vestido de novia.
+91880	93780		Eso fue entonces, y esto es ahora.
+94340	96880		Increíble lo distinto que se veía todo.
+96880	98660		El pelo de Hannah, por ejemplo.
+99160	102580		Resulta que no soy el único que hizo el ridículo en aquella época.
+103260	107839		El reportaje de Hannah se hizo viral, y pronto una oleada de imitadores empezó a
+107839	115100		encajarse a propósito en toboganes y a gritar: "¡Mírenme, soy un tapón anal humano!". ¿Por qué?
+115100	119440		Por internet. Y gracias a los esfuerzos virales de estos tapones,
+119440	123560		las autoridades han anunciado la retirada del último parque infantil de Vice City.
+123560	128260		Enhorabuena, VC, te has vuelto a cubrir de gloria.
+129159	131560		Soy Jerry Turner, para Weazel News.
+@1f968460	tv	4414	1920x1080		Weazel News Leonida: "Toxic Prisoner Release"
+9920	15920		Leonida es un estado que siempre ha presumido de su gran población carcelaria.
+15920	21696		Antes, si cometías un delito, una falta o simplemente mirabas a un poli
+21696	27820		siendo de una minoría, acababas en una celda mordiendo la almohada en un abrir y cerrar de ojos.
+27820	30580		Pero todo eso está a punto de cambiar.
+30580	37100		Por la masificación, con un nuevo programa de excarcelación, el Departamento
+37100	42898		Correccional de Leonida liberará a todos los presos no violentos y a algunos un poco más violentos.
+42898	47360		Pero las autoridades piden a la población que no se alarme.
+48120	51653		Eh, no se alarmen si se les acerca un caballero o
+51653	55180		una dama con tatuajes en la cara y, eh, más ojos que dientes.
+55180	59956		En realidad se parecen mucho a nosotros: número de extremidades,
+59956	65380		un sistema nervioso central y, eh, ciertas, eh, capacidades lingüísticas rudimentarias.
+65380	67960		Y llevarán tobilleras, ¿sí?
+67960	71440		Y, eh, los agentes de la condicional los controlarán con regularidad,
+72000	73200		¿vale?
+73640	79530		El gobernador Mike Jimenez, responsable último de las cárceles, se ha metido
+79530	86140		en un lío al ser grabado en secreto comparando la excarcelación con una fuga de aguas residuales.
+86140	88720		El gobierno me obligó con sus recortes.
+88720	92420		¿Qué podía hacer? Pero estas excarcelaciones nunca funcionan.
+92420	98710		Va a ser malo. Eh, va a ser un vertido tóxico, una fuga de aguas residuales de proporciones épicas.
+98710	103200		Va a ser como esta mañana, cuando solté una cagada de tacos enorme.
+104040	107700		USA, USA, USA.
+107700	108900		Uuu.
+108240	110280		Muchísimas gracias.
+110280	111840		Amo este país.
+111840	113040		Uuu. Uuu.
+114160	115360		Vaya.
+114260	115680		¿Alguien quiere tacos?
+115680	120227		La oficina del gobernador se disculpó por el lenguaje inapropiado,
+120227	126220		pero, tras la filtración, la aprobación del gobernador Jimenez subió un
+126220	131980		12 %. Y aunque está por ver si la avalancha de excarcelaciones
+131980	139560		le suelta a la ciudad una buena cagada de tacos, a mí pueden contarme en ese 12 %.
+139560	141960		USA, USA.
+@395010b6	phone	1264	720x1280		Honeyz video: "HAS BEEN SNACKING ON"
+0	2585		Ah, qué camino tan difícil debemos recorrer todos.
+2585	4867		Cuando la obligación choca con la tentación.
+4867	7284		Cuando tu hombre conoce a tu hermana.
+7284	9900		Y entonces te rompen el nugget.
+10780	12007		Espera, Leticia.
+12007	15009		Si el pito le huele a nuggets de pollo,
+15009	19980		a lo mejor Alexandra se merendó a tu hombre después de su caja de diez.
+22661	25740		Me pregunto qué pasaría si le echo un poco de esta salsa barbacoa.
+28220	29329		Sí, qué rico.
+29329	31420		Ahora devuélveme esos nuggets.
+33180	35100		¡Ese cabrón infiel!
+35100	36860		Mucha suerte con todo eso, Leticia.
+@05e35b48	phone	1216	720x1280		Honeyz video: man in cap says "WHAT"
+0	1312		No tengas miedo.
+1312	5637		Cuéntale a Liquid Wilson tu verdad traviesa, Leticia.
+5637	9168		Porque, ¿sabes?, la sexualidad es hermosa.
+9168	12700		Tome la forma que tome, y con quien...
+12700	15180		Mi hombre tiene el pajarito como una vela.
+15180	18700		Oh. Oh.
+18700	21740		Y me preguntaba si por eso no tenemos sexo, porque es...
+21740	25244		Espera. Te voy a parar ahí, Leticia.
+25244	28326		¿De qué clase de vela hablamos?
+28326	29616		¿Una larga y flaca?
+29616	31408		¿Tiene tres mechas?
+31408	34419		¿O es un cirio de iglesia bien grande?
+34419	36540		¿Me dan un aleluya?
+@b36d3cdd	phone	366	720x1280		Phone video: "AH HE'S COMING FOR ME"
+60	3260		A ver, ya saben que a los caimanes les encanta el Cluckin' Bell.
+3260	6492		También le eché un poco de salsa picante.
+6492	7692		Mmm.
+7100	8380		¡Mierda!
+8380	10437		¡Ah, que viene a por mí!
+10437	12200		¡Aún llevo una peluca en el bolsillo!
+@fa7bcc22	phone	266	720x1280		Phone video: "Anyone's meemaw missing a scooter?"
+0	1580		Mmm, Rocky.
+1580	2780		Vamos.
+3340	8866		Joder, nunca había visto a nadie hacer que un escúter pareciera sexi.
+@ab3e49d7	phone	388	720x1280		Phone video: "BRO'S ON SMOKE BREAK" (@PlanetLeonidaMan)
+3020	4460		¡Bro!
+7721	8921		Eso me gusta.
+10460	11980		Tranquilo.
+11980	12933		Bichito pegajoso.
+@1ce038b0	phone	134	720x1280		Phone video: "BULL" with cop on a horse
+0	1200		¡Joder!
+@53c338fb	phone	390			Phone video: "Bitches be doing anything out here" alligator in yard
+380	2140		No se van a creer esto.
+2140	5340		¿Qué coño hace esa blanca?
+5340	6780		Ajá. Stevie lo está enterrando.
+6780	7740		¡Eh!
+7740	10220		Ahora van a por tu culo, zorra.
+10220	11420		¡Shh!
+10780	12460		Venga. Venga.
+@d2d79735	phone	315	720x1280		Phone video: "CAUGHT THIS MF IN 4K" (package thief)
+2140	3260		Fue una auténtica locura.
+3260	4540		¡Hostia!
+4540	7100		Un viejo en pelotas con todo al aire.
+7100	10500		Hola, agentes, otro día en la oficina, ¿eh?
+@2f8b6e2b	phone	327	720x1280		Phone video: "DELIGHT-FUL LADIES"
+300	2940		Verás, las estríperes tienen un código.
+2940	6140		La verdad, sería contraproducente que nos metiéramos.
+8300	9500		¿Qué haces?
+9500	10900		Eh, más te vale borrar eso ahora mismo.
+@03036a53	phone	408	720x1280		Phone video: "Dream on, dreamers!"
+0	2060		No es nada del otro mundo.
+2060	3860		Para mí es más bien un coche práctico.
+3860	5340		También tengo uno en rojo y otro...
+5340	6780		¡Eh, gilipollas!
+6780	9420		¡Quita tus putos mocasines sucios de mi coche!
+9420	10780		Perdón por eso.
+10780	12220		Es un buen coche.
+12780	13600		Gracias.
+@e78d0882	phone	376	720x1280		Phone video: "Gator Parking" at the airport
+0	3740		Pues, eh, aparcando en el aeropuerto, en la zona Caimán.
+3740	5340		Miren esto.
+5340	6860		Llegó temprano, bro.
+8060	11420		Y este tío está cabreado porque el caimán le ocupa una plaza.
+@8035c70d	phone	480	720x1280		Phone video: "Greetings from Leonida" postcard
+60	3020		¿Me has clavado un arpón?
+3020	4300		¿Quién hace eso?
+4300	6860		Ponte hielo.
+6860	8300		Ven a Leonida.
+8300	10460		Relájate, disfruta de la cultura.
+10460	12780		¡Dios!
+@725a8522	phone	350			Phone video: "N'aww you're a cutie patootie"
+1740	4780		Ay, qué cosita más mona.
+4780	7180		Y tu papi va a la cárcel.
+7180	8780		Sí, señor.
+8780	11666		Me encanta cuando mi contenido sirve también de prueba judicial.
+@59537f92	phone	648	720x1280		Phone video: "NOTHING TO SEE HERE FOLKS"
+0	1878		¡Eh, mira a ese tío!
+1878	3387		Se lo voy a contar a mi madre.
+3387	4840		Me muero, bro. Me muero.
+4840	6220		Te lo advertí, ¿no?
+6220	7420		¿Qué coño?
+6780	9580		Joder, te han pillado.
+10700	11580		Espera, ¿estaba...?
+11580	12780		Muerto.
+12220	13660		¿Han visto eso?
+14356	15660		Más les vale tener cuidado.
+15660	17420		Eh, ¿qué demonios crees que haces?
+17420	19900		Esos polis van a subir tu ojete a internet.
+19900	21600		¿Me dejas en paz? Va en serio.
+@382dfe88	phone	443	720x1280		Phone video: "OH F*CK!" driver
+0	2540		¡Sí!
+3580	4746		¡Marchando un pedido, nena!
+4746	6048		¿Qué quieres?
+6048	8700		¡Uno de estos!
+8700	10300		¡Joder!
+10300	11340		¡Joder!
+11340	14766		A los hombres se les da fatal disparar desde el coche.
+@834d9cf5	phone	210			Phone video: "POV: most educated leonidian"
+3100	5660		Ven aquí, feo.
+@0ddf7ee6	phone	383	720x1280		Phone video: "THIS IS NOT AI - STAY AWAKE!!!"
+4540	5980		Joder.
+5980	7740		No, no, no.
+9660	11580		Joder.
+11580	12766		¡Ah!
+@a954247b	phone	488	720x1280		Phone video: "THIS LIVES IN MY HEAD RENT FREE" dashcam
+220	3020		Tres seis seis cero, junto a diez cuatro.
+7500	9100		Cero cuarenta y cuatro cuarenta y cinco.
+9740	10940		Probando.
+13500	15260		Desde, eh, la calle Tell Er.
+@b8261eeb	phone	720	720x1280		Phone video: "Turquoise Karen loses her sh*t at the airport"
+0	1757		¡El exceso de tamaño es un mito!
+1757	4886		¡Dios mío! Van a por mí.
+4886	6380		Pues sí.
+6380	8340		La Karen turquesa está enfadada.
+8340	10500		¡No me encuentro bien!
+10500	12700		¡Dios mío!
+12700	15820		Ah, seguro que esta maleta sí vale.
+17180	21100		Ustedes disfrutan sacándoles hasta el último centavo a los clientes.
+21740	24000		Vale, espero que me pasen a primera clase.
+@60adf1c5	phone	360			Phone video: "USA" bikini woman in flood water
+0	2940		¿Qué pasa, gente? Aquí estamos, en el parque de barro.
+2940	5580		Oh, sí, miren a esa nena.
+5580	7100		Eh, ¿esa es la hermana de Darren?
+7100	8940		¿Por cómo huele?
+9580	12000		Ay, nena, déjame olerlo.
+@d64b06fa	phone	452	720x1280		Phone video: "WAIT FOR IT..." neon club (@have.a.vice.day)
+1900	4780		Vale, un par de movimientos por aquí.
+5900	8140		¡Sí! ¡Salta!
+10540	11740		¡Para!
+@8ff3d396	phone	527	720x1280		Phone video: "WATCH TILL THE END..." woman in sunglasses
+1020	2540		¡Hola a todos!
+2540	3340		Gracias por conectarse.
+3340	6460		Les hablo en directo desde un día soleadísimo en Ocean Beach.
+7180	8780		Miren el conjunto.
+8780	10140		Miren las piernas.
+10140	11420		Ahora, los abdominales.
+11420	12700		¡Miren el culo!
+12700	13580		¡Y ahora, a bailar!
+13580	15265		Ahora mismo en Poppy Luca, gente.
+16700	17566		¡Síganme!
+@25a5e8e4	phone	552	720x1280		Phone video: "WHEN YOU LIED ON YOUR RESUME BUT STILL GOT THE JOB"
+0	3100		Sí, está claro que no tienes de qué preocuparte.
+3100	6220		Vale, quiero que apuntes al frente y le dispares a esa señal, ¿entendido?
+6220	7580		Vale.
+7580	8821		¡Para! ¡Para! ¡Para!
+8821	9952		¡Dios mío!
+9952	10989		No, no, no, no, no.
+10989	13420		No, no, no, ya lo tengo. Esta vez sí.
+14140	15580		¡Nos vas a matar!
+17340	18400		¿Lo hice?
+@4bb25f74	phone	484	720x1280		Phone video: "Well what the f*ck was that"
+60	1740		O sea, un tatuaje en la cara.
+1740	3580		¿Es mala señal o es que él...?
+3580	4940		¿Qué demonios?
+4940	7260		¡De esta no sales volando, zorra!
+9020	11260		¿La gente dice que los pájaros no existen?
+12220	14460		Entonces, ¿qué coño fue eso?
+@f1955f9e	phone	493	720x1280		Phone video: "YOU GOT TO BE SHITTING ME..." (@SKUNKAPE_IS_REAL)
+2400	3800		Mierda
+11900	14300		No, no, no, no, no
+@12e0722f	phone	229			Phone video: "You know what? I'll do it"
+220	2020		¿Sabes qué? Lo hago.
+2020	3260		No tengo miedo.
+3260	5180		Para de una puta vez, ¿vale?
+5180	7633		¡Mierda! ¿Qué cojones?
+@b7bbe9f8	phone	246	720x1280		Phone video: "everyone's going f*cking bat shit out here"
+380	2220		¡Esta mierda es mía! ¡Ah, mierda!
+2220	6380		¿Qué coño? ¡Aquí todos son unos cabrones!
+@28edcf33	phone	282			Phone video: "life's a beach" sign
+0	2380		¡Ocean Beach, nena!
+2940	4380		Mira qué mierda.
+7500	9100		Que les den a las tortugas.
+@c55ffe32	phone	499			Phone video: #LEGENDARY #EPIC smoking woman in lawn chair
+1740	3074		¡Eh!
+3074	4780		Pásame eso, bro.
+5580	6780		Eh, miren.
+8300	9420		Oh.
+9420	11017		¡Joder, tía!
+11017	13580		¡Soy una puta leyenda, zorra!
+14140	15655		¡Lo pilló!
+15655	16633		¿Has visto eso?
+@84adc894	phone	256			Phone video: #RUSHHOUR
+4100	6500		¡Yuju!
+@f4b9ad22	phone	707	720x1280		Phone video: #RevengeLawyer woman driving
+220	2140		Otro día en el paraíso.
+2140	3740		Aparcado justo encima de la puta línea.
+3740	4940		¿Eh?
+4940	6140		A ver si...
+7020	9500		Joder, esos puentes de glúteos me están matando.
+9500	11500		¿Tienes prisa o qué, gilipollas?
+11500	13260		Podías haber esperado dos segundos.
+13260	15180		¿Sabes que mi tío es agente de aparcamiento?
+15180	16460		Podría hacer que te arresten.
+16460	18220		¡La concha de tu madre!
+18220	19980		¡Aprende a aparcar, zorra!
+21660	22620		¡Cabrón!
+22620	23566		¡Para!
+@b6d2c8cb	phone	558			Phone video: KING GATOR location tag
+940	2540		¡Eh, idiota!
+2540	3660		Demuéstralo o cállate.
+3660	5660		¡Vamos! ¡Vamos!
+6220	7500		¡Venga!
+8380	9580		¡Venga!
+11260	13180		¡Hostia puta!
+17980	18600		Qué suerte.
+@9b87a36c	phone	390			Phone video: Wonder Whale location tag
+1100	2860		Buen día por aquí.
+3740	6380		Blancos haciendo cosas de blancos.
+8140	9500		En fin.
+11100	12860		¿Esa es la ballena de Harveys?
+@7025aeb2	phone	550	720x1280		Phone video: beach from behind with peach emoji (@MALEGAZEY)
+380	3020		Espera, espera, espera.
+4331	7180		Mmm, mira ese culo.
+7180	8860		¿Qué coño crees que haces?
+8860	10624		¡Eh, eh!
+10624	12700		Yo estaba... estaba...
+12700	14220		Borra esa mierda.
+@b52ca13f	phone	360			Phone video: club dancer (@have.a.vice.day)
+460	2460		¡Chico, echa ese culo para atrás!
+5900	7340		¡Vale!
+7340	9974		¡Uuu! ¡Sí!
+9974	12000		Te tengo grabada, zorra.
+@bb481c22	phone	532	720x1280		Phone video: couple in a grocery aisle
+0	2940		Eh, tengo que disimular, pero miren.
+2940	5740		¿Creen que el bro se los va a comer todos o se los va a restregar?
+5740	7740		Eres un puto vago, ¿lo sabes?
+7740	11340		O sea, Dios mío, literalmente me acabas de agredir.
+11340	13340		¿Sabes qué? Que te jodan, yo me largo.
+13340	15100		Mierda.
+15100	17733		El cabrón está enganchado, bro.
+@f8915965	phone	592	720x1280		Phone video: firefighters at a yellow slide (@have.a.vice.day)
+0	5020		Uh, mira lo que pasa aquí.
+5660	6540		No tires con la espalda.
+6540	8140		¿Empujas o tiras?
+8140	9340		Giro.
+8780	9980		¡Twister!
+13020	14700		Ya lo tienes, ya lo tienes.
+14700	17260		Madre mía.
+18440	19733		Necesitamos que se aparte.
+@4b78ff1c	phone	229			Phone video: fishing reel close-up
+0	1200		¡Eh, eh!
+700	2220		¡Hostia!
+2220	3820		¡Dios mío!
+@9cff1c41	phone	558			Phone video: forklift and blue cargo (@have.a.vice.day)
+2780	4940		Hazme caso, tío, no te drogues.
+5820	7580		Él no es el motivo de que estés en la calle.
+8460	9980		Mira toda esa mierda.
+15820	18600		Si antes no estaba despedido, ahora seguro que sí.
+@218f8cc1	phone	479			Phone video: horse statue and traffic cone, ATTEMPTS: 051
+140	1340		Engánchalo.
+3180	4380		Vamos.
+5180	6300		No, venga.
+6300	7500		Vamos.
+10300	11420		¡Eres una bestia!
+11420	13420		¡Dios mío!
+@c9183f7e	phone	343	720x1280		Phone video: man crawling in the road
+2060	3260		Voy a vomitar.
+2780	4780		¡Ay, ay, ay, maldito mamagüevo!
+4780	6380		Vas demasiado jodido.
+6380	8780		La próxima vez, bebe Pißwasser Nein.
+9740	11433		Sin alcohol, sin problemas.
+@3ceeea0c	phone	479			Phone video: man hanging out of a pickup by the bridge
+2540	4060		¡Joder, sí!
+4060	6540		¡Joder, sí!
+7900	10300		Se agarra bien.
+13180	15966		¡Uuu! ¡Todo fuera!
+@024ca779	phone	300	720x1280		Phone video: man in a shopping cart in a store
+0	4380		Mirando grabaciones para averiguar quién nos roba los caramelos de menta.
+4380	7100		Qué pareja más rara, bro.
+7779	10000		Y no creo que desinfecten los carritos después de esto.
+@b57401d2	phone	367	720x1280		Phone video: man in knit cardigan stares at camera
+0	2220		¡Qué pasada, tío!
+2220	3740		Dale caña, tío.
+6380	7740		¡Joder! ¡Tío!
+9100	11740		La próxima vez agárralo un poco más fuerte, tío.
+@06a5330b	phone	659	720x1280		Phone video: night street walk (@have.a.vice.day)
+6140	7340		¿Qué pasa?
+8060	9260		¡Eh!
+15820	17100		¡Ah, eh!
+17100	18780		¡Mi coche!
+18780	20700		¿Qué coño, tío? ¡Mierda!
+@a0172187	phone	265	720x1280		Phone video: peach emoji on a car
+220	1660		Bro.
+1660	3580		Eh, espera. Esto tengo que verlo.
+3580	5100		Mira qué cuerpo, zorra.
+5100	8220		Ajá, como lo ensayamos.
+8220	8833		Joder.
+@5cb9e2b9	phone	537	720x1280		Phone video: police car with laughing emojis
+0	2220		¡Qué puta cara!
+3900	5180		¡Vamos!
+5180	6940		¡Zorra estúpida!
+9820	11180		¡Sujétenlo!
+11180	13420		¡Corre! ¡Corre!
+14700	16140		Eh.
+16140	17900		Se fue, bro.
+@5b3a86d2	phone	400	720x1280		Phone video: seaplane at sunset (@have.a.vice.day)
+2540	5820		Si atrapas esta mierda, enseño el puto coño.
+5820	8700		¡Eh! ¡Maldita sea!
+11580	13333		Estás bien jodido, bro.
+@4ee97094	phone	997	720x1280		Phone video: sidewalk fight (@have.a.vice.day)
+3260	4620		Me encantan los tatuajes, guapo.
+4620	6164		Eh, eh, ¿qué coño haces, tío?
+6164	7180		Me has copiado todo el estilo.
+7180	7980		Eh, espera.
+7980	9757		Es mi madre, bro. Yo siempre he tenido esta pinta.
+9757	11180		¿De qué coño hablas?
+11180	14148		Que te jodan. Yo soy así desde que era un bebé, bro.
+14148	15644		Yo soy de verdad.
+15644	16844		¿En serio?
+16220	17020		Joder.
+17020	18140		¡Levántate!
+18140	19660		¡Cabrón!
+20540	22129		¿Quién es el de verdad ahora, zorra?
+22129	23500		Quítate esos tatuajes falsos.
+23500	24860		¡Eh! ¡Eh! ¿Qué coño?
+24860	26300		Espera, eh, eh, ¡cállate, tío!
+28700	30411		Joder. Empezó él.
+30411	32203		No es un bebé de verdad.
+32203	33233		Eso es IA.
+@26fca9ff	phone	435	720x1280		Phone video: taxi at night (@have.a.vice.day)
+1820	3020		¿Ven a esa zorra?
+3020	3900		Ahí está.
+3900	5100		Tía, sal de ahí.
+5100	5900		¡Uuup!
+5900	7260		Mierda.
+12198	14060		¡Bájate, cabrón!
+@c52269f5	phone	499			Phone video: two men scuffling outside a shop
+0	1820		El sospechoso huye.
+1820	3020		¡Para!
+2380	3580		¿Qué coño?
+3580	5020		¡Ahora mismo!
+5020	6780		Central, ¿dónde coño están esos refuerzos?
+6780	7980		¡No!
+9660	10780		Joder.
+10780	11740		¡Vete al infierno!
+11740	15420		¡Agente herido! ¡Central, agente herido!
+15420	16633		Ah, joder.
+@0c5a80ad	tv	1163	1920x1080		Leonida PSA: "1-999-VEHICLE"
+0	4420		Atención, este es un mensaje para todos los turistas de Leonida.
+4420	8380		Un grupo de ciberdelincuentes está colocando cámaras ocultas en hoteles de toda
+8380	10860		Leonida para conseguir pornografía amateur.
+10860	13166		Si sospecha que lo han grabado sin su consentimiento,
+13166	15700		busque vídeos suyos en los siguientes sitios.
+15700	21600		Bootybang.com, Indiejerk.xxx, la app de Peekhole, Sploogequeen.org.
+21600	25941		Por desgracia, la policía de Vice City no tiene tiempo de resolver este asunto.
+25941	29180		Si tiene alguna pregunta, llame al Departamento de Vehículos
+29180	31840		de Leonida al uno nueve-nueve-nueve Vehicle.
+31840	34000		Es decir, uno, triple nueve, Vehicle.
+34000	36340		Gracias, y disfrute de su estancia en Leonida.
+@51950f64	tv	824	1920x1080		Leonida PSA: "Any sign of hip movement..."
+0	4620		Atención, este es un mensaje para todos los turistas de Leonida.
+4620	7540		Para el águila de Leonida, la época de apareamiento dura todo el año.
+7540	13102		Si va a hacer parasailing, tenga cuidado: las águilas macho siempre buscan pareja.
+13102	17520		Cualquier movimiento de cadera o gemido de placer podría activar su agresivo instinto de apareamiento.
+17520	22587		Recuerde: por su seguridad, quédese totalmente quieto al sobrevolar nuestras aguas cristalinas.
+22587	25000		Gracias, y disfrute de su estancia en Leonida.
+@91e31252	tv	934	1920x1080		Leonida PSA: "Be prepared to flash your weapon to nearby police"
+0	4480		Atención, este es un mensaje para todos los turistas de Leonida.
+4480	7675		Cuando ejerza su derecho a la Segunda Enmienda en nuestro estado de porte abierto,
+7675	10040		asegúrese de manejar las armas con seguridad.
+10040	12864		Lleve siempre el arma en la mano y el dedo en el gatillo,
+12864	17140		con el seguro quitado y listo para defenderse en cualquier momento.
+17140	20173		Esté preparado para enseñarle el arma a la policía cercana, para que vean
+20173	23460		que va armado con seguridad y con ganas de ayudar en una emergencia.
+23460	26400		Mensaje pagado por la American Rifle Membership.
+26400	28700		Gracias, y disfrute de su estancia en Leonida.
+@890ce0f5	tv	878	1920x1080		Leonida PSA: "Beware of people posing like Drug Observation Agents"
+0	4420		Atención, este es un mensaje para todos los turistas de Leonida.
+4420	7260		Cuidado con quienes se hacen pasar por agentes de Observación de Drogas.
+7260	9480		Solo quieren robarle sus drogas y consumirlas.
+9480	14520		Hace décadas que la Agencia de Observación de Drogas no actúa en Leonida, casi nunca.
+14520	18710		Las drogas son parte importante de nuestra economía y hacen de Leonida el estado de la diversión.
+18710	21060		Así que recuerde protegerse, proteger sus drogas
+21060	24520		y, si lo para un agente de la DOA, llamar a las autoridades.
+24520	26840		Gracias, y disfrute de su estancia en Leonida.
+@514e5335	tv	987	1920x1080		Leonida PSA: "Furry-free Leonida"
+1180	4640		Atención, este es un mensaje para todos los turistas de Leonida.
+4640	8600		Nuestro estado sufre la plaga de una especie invasora conocida como furros.
+8600	13294		Estas criaturas no autóctonas han migrado de climas más progresistas y son una grave amenaza para
+13294	18192		el ecosistema. El estado pide a los visitantes que cumplan la ley antifurros y pisoteen,
+18192	22760		golpeen o disparen a cualquier furro que vean, por inofensivo que parezca.
+22760	28006		Con su ayuda podemos lograr una Leonida sin furros y cazar a estas criaturas hasta su extinción.
+28006	30440		Gracias, y disfrute de su estancia en Leonida.
+@63ee6ef3	tv	963	1920x1080		Leonida PSA: "Hunting season... the Furry"
+0	4300		Atención, este es un mensaje para todos los turistas de Leonida.
+4300	9291		Llegó la temporada de caza, y este año vamos a por la bestia más aterradora de todas: el furro.
+9291	12512		Toda actividad furra es ilegal en el estado de Leonida,
+12512	15880		y todos los ciudadanos deben denunciar cualquier actividad sospechosa.
+15880	20560		Actúe en consecuencia si oye a un animal decir cosas como "UwU", "Rawr" u
+20560	24400		"Howa". Los cazadores con licencia pueden disparar a cualquier furro que vean.
+24400	27340		Mensaje pagado por la Asociación Antifurros.
+27340	29660		Gracias, y disfrute de su estancia en Leonida.
+@5bf8bb3b	tv	875	1920x1080		Leonida PSA: "People with breast implants..."
+0	4640		Atención, este es un mensaje para todos los turistas de Leonida.
+4640	8362		Si va en velero, aerobote o yate, recuerde llevar puesto un chaleco salvavidas
+8362	12580		en todo momento para reducir el riesgo de muerte o lesiones por ahogamiento.
+12580	14910		Se exceptúan las personas con implantes de pecho,
+14910	18580		las personas con implantes de glúteos y las que lleven dos o más jeringas de relleno labial.
+18580	21161		Estas mejoras corporales actúan como flotadores
+21161	24420		naturales y pueden usarse en lugar de un chaleco salvavidas.
+24420	26740		Gracias, y disfrute de su estancia en Leonida.
+@4e55c07f	tv	884	1920x1080		Leonida PSA: "Please be cautious of passing cars"
+0	4460		Atención, este es un mensaje para todos los turistas de Leonida.
+4460	7640		Tenga cuidado con los coches que pasan al caminar por nuestras aceras.
+7640	11580		Las calles de Leonida están llenas de gente trabajadora que quizá escriba mensajes al volante.
+11580	16373		Es su responsabilidad como peatón adaptarse a nuestros conductores, que tienen la preferencia.
+16373	21171		Mire a ambos lados antes de cruzar una calle de un solo sentido, aunque el semáforo esté en verde.
+21171	24080		Mensaje pagado por el Departamento de Vehículos
+24080	27040		de Leonida. Gracias, y disfrute de su estancia en Leonida.
+@5a382147	tv	811	1920x1080		Leonida PSA: "She is my wife..."
+0	4500		Atención, este es un mensaje para todos los turistas de Leonida.
+4500	8800		Esté atento a una mujer rubia llamada Melissa que quizá encuentre en Peekhole.
+8800	11763		Es mi mujer, una fresca infiel que me cree demasiado tonto
+11763	14840		para descubrir que se acuesta con turistas en hoteles.
+14840	20100		Si encuentra su página, haga una captura y envíemela al 1-999-FIND-MEL.
+20100	22300		Mensaje pagado por el marido de Melissa.
+22300	24600		Gracias, y disfrute de su estancia en Leonida.
+@4def2c48	tv	1029	1920x1080		Leonida PSA: "butt glove" public restroom
+0	4580		Atención, este es un mensaje para todos los turistas de Leonida.
+4580	7980		Se ha descubierto en Leonida una nueva ETS muy contagiosa.
+7980	11900		Conocida por ahora como Piel de Maíz, suele transmitirse cuando el agua del
+11900	15680		inodoro salpica la zona anal al hacer de vientre en baños públicos.
+15680	19112		La Organización de la Salud de Leonida ha creado un guante de culo oficial
+19112	22960		que actúa como barrera y protege el ano del agua de inodoro contaminada.
+22960	29468		Visite www.wipeoutcornskin.com/buttgloves para saber más sobre esta medida que salva vidas.
+29468	31820		Gracias, y disfrute de su estancia en Leonida.
+@f7b0f155	tv	1087	1920x1080		Leonida PSA: "they smell so good"
+0	4260		Atención, este es un mensaje para todos los turistas de Leonida.
+4260	9541		Las autoridades piden a los residentes que estén atentos a un hombre que secuestra ropa interior femenina.
+9541	14192		Las víctimas lo vieron salir corriendo de casas con los brazos llenos de bragas y gritando:
+14192	19080		"¡Qué bien huelen!". El sospechoso oculta su identidad con unas bragas de encaje negro.
+19080	24006		Si tiene información, escriba a crime@LeonidaGov.org con el asunto:
+24006	28660		"He visto al bandido de las bragas". Hasta entonces, hay toque de queda a las 19:00.
+28660	31480		Los infractores serán castigados con todo el peso de la ley.
+31480	33780		Gracias, y disfrute de su estancia en Leonida.
+@a49958e1	tv	895	1920x1080		Leonida PSA: "visited by three large men"
+0	4460		Atención, este es un mensaje para todos los turistas de Leonida.
+4460	10240		No contrate servicios de acompañantes en la web www.hookers-galore.com.
+10240	12340		Le robarán los datos de la tarjeta de crédito.
+12340	15171		Además, recibirá la visita de tres hombres corpulentos
+15171	18380		dispuestos a atracarlo y a abusar de usted como les plazca.
+18380	20376		Para obtener una lista de servicios de acompañantes legítimos,
+20376	25060		consulte en la recepción del hotel, donde el conserje lo ayudará encantado.
+25060	27380		Gracias, y disfrute de su estancia en Leonida.
+@9cb3d911	tv	1156	1920x1080		Leonida PSA: hurricane season
+0	4400		Atención, este es un mensaje para todos los turistas de Leonida.
+4400	7479		Esta temporada de huracanes será una de las peores en décadas,
+7479	11780		y las autoridades prevén un aumento del 300 % de la actividad ilegal.
+11780	14405		Si llega un huracán mientras visita nuestro hermoso estado,
+14405	18423		estas son algunas cosas que debe evitar: surf, tomar el sol, Marco Polo,
+18423	24960		largos paseos por la playa, castillos de arena, juegos con perros, detectores de metales, hacer el tonto fuera.
+24960	27340		Los siguientes deben evitar la playa en todo momento:
+27340	31260		vagos, malnacidos, descarriados y trotamundos.
+31260	33780		Mensaje pagado por el Departamento de Policía de Vice City.
+33780	36100		Gracias, y disfrute de su estancia en Leonida.
+@57eb0def	tv	900			"I Need a Bitch" prison dating show — promo
+0	4900		En la cárcel, todo hombre quiere una cosa.
+4900	11860		Bienvenidos a la prisión estatal de Leonida, donde el fuerte y el débil se juntan
+11860	14380		para encontrar con quién cumplir condena.
+14380	19060		Porque que tú estés encerrado no significa que tu corazón deba estarlo.
+19060	30000		Hasta el más depravado merece lealtad, conexión, compañía, una perra. Necesito una perra, próximamente
+@80f1e8a1	tv	900			Harper Crematorium ad
+0	1560		Pero ¿adónde vas cuando te mueres?
+1560	6460		¿Al cielo? ¿Al infierno? Eh, de eso no sé, pero tu primera parada debería ser Harper.
+6460	10280		Harper hace más cremaciones con éxito que nadie en los Estados.
+10280	17380		Nuestros hornos abren 24/7, y estos, eh, archivadores siempre están a tope de, eh, clientes.
+17380	19440		O sea, miren a este tío.
+19440	20780		Otro cliente satisfecho.
+20780	22540		Va flotando directo al cielo.
+22540	27400		Ah, da gusto verlo. Así que, si piensas morirte, sigue la luz hasta, eh,
+27400	29960		el Crematorio Harper. Sí, ese soy yo.
+@1fd21707	tv	866	1920x1080		Pendejo beer ad: "It's who you are"
+20	5500		Él es Pendejo.
+9040	10380		Ella
+10380	11700		es Pendejo.
+11700	13920		¡No sé nadar!
+16400	22820		Porque Pendejo es más que una cerveza, es tu identidad.
+23660	28866		¿Todo listo para ser Pendejo?
+@696b4e18	tv	942	1920x1080		Pfister car ad: "Feel her. Want her. Drive her."
+6540	12720		Tócala.
+12720	17940		Quiérela.
+17940	23940		Manéjala.
+23940	30280		Pfister.
+@f56389e3	tv	605	1920x1080		RideMe ad: "Get out fast"
+14740	17920		Vete de ahí rápido con RideMe.
+@0f2e497b	tv	982	1920x1080		Status Auto ad: "Live life beyond"
+40	8640		En Status Auto hacemos realidad el coche de tus sueños, sin entrada y sin historial de crédito.
+9180	11660		Así no tienes que ser rico
+12280	14020		para sentirte rico.
+14900	18580		Y sentir es lo que cuenta.
+28680	32459		Status Auto, vive más allá.
+@5ed64283	tv	899	1920x1080		Swampy Sal's Airboat Tours ad
+0	3640		¿Te has tomado hoy tus pastillas de pantano?
+3640	8660		Pues es hora de medicarte con aventura en los Swampy Sal's Airboat Tours.
+8660	11060		Parece que sufres de interioritis.
+11060	14076		Nuestros guías te recetarán una cucharadita de pelícano,
+14076	17980		dos dosis de caimán, una lobotomía de diversión y quién sabe qué más.
+17980	22522		Ven a sondear el pantano y verás cómo se curan tus males por falta de aventura.
+22522	26580		Swampy Sal's Airboat Tours, la cura para el aburrimiento común.
+@a484af53	tv	2177	2560x1440		Tenebrae Lux: opening narration ("Promethean wanderers")
+11380	14960		No somos sino errantes prometeicos al borde del olvido,
+15600	21660		aferrados a una sombra de luz en el vasto abismo de nuestra propia ignorancia.
+21660	25305		Surcar aguas inexploradas puede parecer necio a algunos,
+25305	30800		mas la locura y el heroísmo suelen parecer iguales al ojo inexperto.
+31340	39600		Vueltas y giros, desviado del rumbo una y otra vez, afligido en alta mar en la más honda soledad.
+40520	43480		Mas ¿qué cruel giro del destino es este?
+43480	49800		Una tormenta poderosa; herido por el rayo y casi devorado por los torrentes del abismo.
+50420	55736		Y ahora, en esta isla traicionera, envuelta en tinieblas casi perpetuas,
+55736	59140		un faro solitario atraviesa las sombras.
+59720	64228		El faro, siempre esquivo y lejano, me llama no obstante
+64228	69340		y no deja sino un camino por delante. Perseguir la luz.
+@147051f0	tv	8629	1920x1080		Destiny Spread Your Wings (El destino extiende sus alas) — episode A
+0	3000		Hola.
+3000	10840		¿Por qué andan tan flojos hoy?
+17100	18500		¿Qué diablos crees que haces?
+18500	23600		¿Acaso no te resulta evidente, madre, que busco deshacerme de mi padre?
+23600	30360		Ya lo intenté una vez, pero la flecha erró en su destino.
+30360	34520		Nunca heredarás nada si parece que mataste a tu padre.
+35580	40700		¿Ya olvidaste que él y el jefe de policía son grandes amigos?
+41940	43520		Ese hombre nunca te soportó.
+43520	47780		Dice que tienes ojos de serpiente.
+48380	50740		Ya deja de ser un mocoso impetuoso.
+50740	52400		Él no es mi verdadero padre.
+52400	58580		¿Y qué importa? Si los gemelos son copias al carbón, malditos hasta en la manera de respirar.
+58580	63380		Al menos déjame matar a Marisol, así yo seré el único heredero.
+63380	65380		Ya oíste a tu padre.
+66420	70560		Si Marisol muere, lo donará todo al orfanato de vacas.
+70560	72760		Burros, madre, ¡dijo burros!
+72760	76320		Escúchame bien. No habrán asesinatos hoy.
+76900	87100		Deja que yo, la reina de las arañas, con el poder de la sugestión y la manipulación.
+87100	94780		Está bien, lo haremos a tu modo, por ahora.
+95880	98400		Pero comienzo a odiar a Marisol.
+99040	107500		Hace que hierva la sangre y despierte fuegos impuros en mis entrañas.
+107500	109200		No te exaltes tanto.
+109200	110200		Tengo un plan.
+110200	111400		Oh.
+110780	116700		Un plan que involucra este misterioso polvo y este vestido infantil.
+116700	122080		Shh.
+126400	131540		Señora doña Lucrecia, gracias por permitirme quedarme en esta casa.
+131540	137140		Nunca pensé tener un techo, o un vestido que no oliera a establo.
+137140	141800		Veo que construyes tu nido muy rápido, pajarita.
+141800	149900		Esta foto de este ferrocarril
+150620	153980		me recuerda algo que no puedo evocar del todo.
+153980	158500		Debe vendernos sus tierras para abrir camino al ferrocarril.
+158500	161040		Jamás. No puedo.
+161040	163340		Vivimos de estas tierras.
+163340	165380		No, por favor, mi esposa no.
+165380	169940		No, por favor, mi hermano no.
+171800	173400		Mi primo tampoco.
+173400	176820		Ni yo.
+178340	181820		Silencio, silencio, mi periquillo, silencio.
+181820	182940		¿De dónde viene ese sonido?
+182940	185000		Shh.
+185000	186200		¿Será del desván?
+191920	193740		Shh.
+193740	194940		Quizás debo ir
+195560	199180		a ver que nadie más se va a resistir el nuevo ferrocarril.
+199180	205820		Shh.
+205820	207900		Habrá sido el viento.
+207900	213840		Jamás te olvidaré, mi periquillo, ni a tu hermosa canción.
+214840	219320		Y que la tía Pancha guíe también a mi Sumisu y a Nacho.
+219320	220520		Me voy de aquí.
+221300	226000		Esta gente no se va a interponer en el camino del nuevo ferrocarril.
+226000	228620		Ferrocarril, ferrocarril.
+228620	234140		Ferrocarril,
+234740	236060		ferrocarril.
+236060	237360		¿Qué viste?
+237360	246060		Nada. Ah, es solo que siento que he sido muy desafortunada en el pasado, pero al fin mi suerte está cambiando.
+246660	253020		Hablando de cambios, eh, ¿podrías ponerte este vestido para el banquete de bienvenida de esta noche?
+253020	256840		Ay, ¿no es un poco pequeño?
+256840	263060		Tonterías. Sí, era de la hija de don Antonio, que desapareció misteriosamente.
+263060	264260		Ah.
+263760	269260		Pero como les dije a mis amigos, yo no me encontraba cerca de ahí.
+269260	270320		Oh.
+270320	272860		Ponte el vestido para don Antonio.
+272860	273840		Le encantará.
+273840	276000		Ay, está bien.
+276000	279160		Si este es mi destino, extenderé mis alas.
+279160	283360		Ay, gracias por ser tan amable, doña Lucrecia.
+@07633452	tv	10983	1920x1080		Destiny Spread Your Wings (El destino extiende sus alas) — episode B
+7920	10160		¡José Luis! Basta.
+10760	15820		Tu pecho sudado me está causando una migraña insoportable.
+15820	21120		Padre, ¿acaso no te agrada mi paso?
+21120	22320		Uh-uh.
+21900	25400		Las muchachas del pueblo pierden la razón con solo mirarme sin camisa.
+25400	26600		Uf.
+29900	30960		Don Antonio.
+30960	32160		Mmm.
+31340	34120		Tengo listos los papeles para cambiar su testamento.
+34120	35920		Espléndido.
+37160	38360		Ah,
+38800	44900		debo ver de inmediato a la persona que heredará mi fortuna.
+44900	46580		¡José Luis!
+47320	48520		Padre.
+47980	49520		Ve a buscar a Marisol.
+50720	51920		Enseguida.
+53480	56320		Mantén la compostura, hijo.
+56320	58340		Pronto lo tendrás todo.
+58340	64319		Sigue el plan. Entretén a Marisol mientras yo le sirvo esto a tu padre.
+73160	74540		Tranquilo, mi amor.
+74540	77220		Toma, bebe otro trago.
+82240	85100		¿Dónde está Marisol?
+94480	96540		¡Ah, Marisol!
+96540	97740		Oh.
+98140	101080		Semejas una concha recién salida del horno,
+101580	103180		tibia y fragante.
+104240	105560		Acércate...
+105560	108800		Que tu hermano desea probar el primer bocado.
+108800	114840		Ay, José Luis, basta.
+114840	117160		Tu fuerza me consume.
+117160	129900		Tu pasión me arrastra como un río desbordado y yo no sé si podré contenerme.
+129900	132880		Ay, qué delicia, Marisol.
+132880	136700		Tus labios parecen una gelatina de fresa.
+136700	138700		Tiemblan y me llaman.
+138700	143360		Tu maldad me enciende y me destruye.
+143360	151860		¡Aléjate! Mi alma no podrá contener otra tentación tan impura.
+160180	161380		Bueno,
+161580	167680		ya le di a mi madre el tiempo que ocupa para que teja sus telarañas venenosas.
+169120	172480		Don Antonio, me he puesto el vestido de su hija.
+172480	173560		¿Le gusta?
+173560	178460		¿Qué demonios es esto?
+178460	183400		Padre, yo digo que se está burlando de su hija perdida.
+183400	186000		Yo jamás haría cochinadas así.
+186000	187060		No como otros.
+187060	191020		¿Cómo te atreves?
+191700	196800		Pagarás por esto, ramera campesina.
+196800	198480		Don Antonio, no.
+198480	201780		No, no.
+233580	235940		Don Antonio, no.
+235940	239300		Marisol, me das asco.
+239300	244280		Estás bailando sobre la tumba de mi hija, pero no con respeto.
+244280	247520		Considérate desheredada.
+254460	255740		Ven acá,
+256380	260460		pa que te reviente la cara de un bofetón.
+261760	264060		Ay, padre, te lo dije.
+276680	279020		Ven, hermanita, toma mi mano.
+294480	299060		Parece que le cortamos las alas a la pajarita.
+321800	325900		¿Sobrevivirá Marisol a la traición de su nueva familia?
+328680	333360		Don Antonio, ¿recordará dónde puso sus llaves?
+336500	344116		¿Descubrirá José Luis que su verdadero padre no es un gemelo, sino un trillizo?
+344116	352320		¿Logrará doña Lucrecia esconder sus oscuros secretos y sus cuentas en Suiza?
+353220	359960		Y prepárense para la revelación más impactante de todas: el regreso del primo perdido,
+359960	362300		Kevin.
+362300	364780		El destino extiende sus alas.
+364780	366100		Solo por Megamundo.
+@864949f8	tv	11634	1920x1080		Destiny Spread Your Wings (El destino extiende sus alas) — episode C
+1420	7000		¿Qué hiciste?
+7000	8840		Abusadora. ¿Qué hiciste?
+15200	16900		Abusadora.
+16900	19980		¿Qué hiciste? Abusadora.
+19980	22960		¿Qué hiciste?
+22960	25960		Abusadora. Abusadora, abusadora, abusadora, abusadora, abusadora.
+25960	27160		¿Qué hiciste? Abusadora. ¿Qué hiciste? Abusadora. ¿Qué hiciste?
+25960	28640		Abusadora. ¿Qué hiciste? Abusadora. Abusadora, abusadora, abusadora, abusadora, abusadora.
+28640	32019		La mujer que quise me dejó y se fue.
+32019	34780		La mujer que quise me dejó y se fue.
+34780	37960		¿Qué hiciste?
+37960	39540		Abusadora. ¿Qué hiciste? Abusadora. ¿Qué hiciste?
+39540	40740		Abusadora. ¿Qué hiciste? Abusadora.
+55940	60900		Marisol, una mujer que reparte tantos placeres como tú,
+61600	63740		merece solo lo mejor.
+65480	74240		El elixir de la tía Patria de la Salvación cura la fiebre, espanta la tos, fortalece el alma y con fe
+75160	76540		resucita esperanzas.
+76540	80383		La última vez trajo el ungüento del tío Roberto Ángel de la Sanación,
+80383	84840		y no era más que té de hojas viejas.
+84840	91160		Mi abuelita Tomasa no necesita oraciones enfrascadas, ¡necesita medicina!
+91160	94060		Tiene sello del boticario y firma del alcalde.
+94060	96760		La ciencia avanza, pajarita.
+96760	97720		Ingredientes.
+97720	98920		Mmm.
+99700	100900		Agua pura,
+101400	103540		espíritu de sanación y...
+103540	106620		¿el secreto del doctor?
+107340	109420		¡Esto es agua del arroyo!
+109420	111660		Agua dinamizada.
+112260	118720		El río es generoso con los enfermos y con quien sabe embotellarlo.
+119620	121160		Cuatro reales.
+121160	128000		Pagaría el cielo por curar a mi abuelita Tomasa, pero no daré de mi pan a un cuervo.
+129000	130200		Hay
+130599	136221		arreglos para los pobres infortun... En esta casa se agradece
+136221	143880		con oración y agradecimiento a la tía Paula de los Milagros, no con deshonra.
+145460	148620		La moral no quita la fiebre.
+158560	161080		Terquedad enterrará a la vieja.
+162260	164500		Y a ti, pajarita...
+173020	175880		Tía Pancha de la Misericordia,
+176460	179800		ampárame, por favor.
+179800	184440		Soy una pobre alma atrapada en este pueblo maldito.
+185340	189520		Dame fuerzas para proteger a mi abuelita Tomasa.
+190460	195780		Ayúdame a salvarla de los engaños de estos hombres sin corazón.
+195780	203900		Tía Pancha, ¿es verdad que mi destino es sufrir?
+204760	207580		Si esa es la verdad, dame alas.
+207580	212220		Dame alas para sobrevolar este dolor aunque me cueste la vida.
+212220	219060		Y si la tía
+219060	225340		Cuca de la Luz Eterna está ya contigo, hazle llegar este mensaje también.
+225340	234020		Abuelita, ¿ya puedes salir?
+234020	239600		¿Más vino?
+239600	240800		Por favor.
+242240	243560		Ah,
+243560	244840		perdón, Teresa.
+245560	247940		Parece que el vino me obliga a tocarte.
+248480	251080		José Luis, las cosas que dice.
+251080	255120		Ay, Teresita,
+256359	257559		algún día
+258679	262920		todo esto, ¡todo esto será mío!
+263560	265400		Enteramente todo.
+270160	275560		Y tú, Teresa, ¿serás parte de mis dominios también?
+275560	282120		Eres un peligro, José Luis Antonio, hijo de don Antonio.
+282120	286080		¿Por qué me resultas tan atractivo?
+286080	288500		¿Será porque soy muy guapo?
+288500	291080		¿O será porque algún día
+291680	293600		todo esto será mío?
+293600	303880		Tu risa, Teresa, es la de una cotorra borracha. ¿Te atreves a burlarte de José Luis?
+303880	305080		Vamos.
+304400	311440		Ay, José Luis, faltan todavía muchas lunas hasta que esta hacienda sea tuya.
+311440	318400		Eres... qué ingenuo eres, creer que ya puedes llamarte amo y señor de esta casa.
+322060	324340		¡Basta de risas! ¿No entiendes?
+324340	325540		No bromeo.
+325900	330680		Me río del mismo destino porque cree que puede encadenarme.
+330680	336120		Pero yo arrancaré sus grilletes con el fuego
+336120	337920		¡que arde en mis venas!
+340300	347000		Y tú, ¿te atreverías a desafiar el destino a mi lado?
+348760	354060		Creo que me resultarías aún más irresistible si fueras patrón
+354700	356220		de esta hacienda.
+357660	358860		Mmm.
+362560	366300		Esta charla me ha dado mucho en qué pensar.
+369740	371760		Ahora ven, déjame hacerte mía.
+371760	375020		José Luis, qué atrevido eres.
+375020	376520		Atrevido.
+378140	384960		En Viejo Viento, tu querido pueblo natal, abundan muchos hombres mucho más atrevidos que yo.
+@18257e9d	tv	11974	1920x1080		Destiny Spread Your Wings (El destino extiende sus alas) — episode D
+1460	7020		¿Qué hiciste?
+7020	8480		Abusadora. ¿Qué hiciste?
+8480	10600		Abusadora. ¿Qué hiciste? Abusadora. ¿Qué hiciste?
+10600	16940		Abusadora. Abusadora, abusadora, abusadora, abusadora, abusadora.
+16940	20000		¿Qué hiciste? Abusadora.
+20000	21560		¿Qué hiciste? Abusadora. ¿Qué hiciste? Abusadora.
+21560	24540		¿Qué hiciste? Abusadora.
+24540	28680		Abusadora, abusadora, abusadora, abusadora, abusadora.
+28680	32019		La mujer que quise me dejó y se fue.
+32019	35020		La mujer que quise me dejó y se fue.
+35020	38020		¿Qué hiciste?
+38020	39560		Abusadora. ¿Qué hiciste?
+39560	40840		Abusadora. ¿Qué hiciste? Abusadora. ¿Qué hiciste?
+40840	42040		Abusadora.
+65960	67160		Marisol.
+68700	74440		Dejemos atrás la flecha que mi propio hijo te clavó en el pecho.
+74440	78580		En esta casa, hasta las heridas sangran con honor.
+78580	82000		Eh, sí, Marisol, me disculpo una vez más.
+82000	84300		Creí que eras un lobo de la sierra.
+84300	89180		Un lobo con un cuerpo tan tentador que hasta un sacerdote perdería la sotana.
+89180	92380		José Luis Eduardo, respeta a tu hermana.
+93140	95780		Bueno, hermanastra.
+95780	99320		No comparten la sangre, pero comparten mi apellido y eso basta.
+99320	102420		¡Así que compórtate, cabrón!
+103500	104700		Marisol,
+105120	107860		bienvenida a tu nuevo hogar.
+107860	110820		Gracias, don Antonio, gracias.
+113240	114440		Mami.
+115140	122500		Usted debe ser doña Lucrecia, su segunda esposa tras la misteriosa muerte de la primera.
+122500	126152		Ya conocía a José Luis, su hijo, eh,
+126152	132500		que es medio hermano de la hija que desapareció cuando tenía cinco años.
+132500	137020		He escuchado muchísimo acerca de ustedes en el camino hacia acá.
+137020	138780		Escúchenme todos.
+139680	143140		Adopté a Marisol Destino en el mercado.
+143140	148860		Una simple pordiosera que me miró con los ojos de un ángel caído.
+148860	156240		Desde hoy es mi nueva hija, un alma pura que canta como un pajarito que anuncia la aurora.
+157100	158740		¿Adoptaste a una extraña?
+158740	159940		Eh...
+159320	160520		¿Aquí?
+159980	160780		Eh...
+160780	161580		¿En mi casa?
+161540	162520		Eh...
+161580	162520		¿Bajo mi techo?
+162520	163720		Mmm-hmm.
+162760	169140		¿Acaso crees que tu pajarito aparenta ser más que una pordiosera?
+169140	173260		Una escuincla babosa.
+174400	176900		Una mocosa insolente.
+177800	181980		Una paloma sucia que se atrevió a colarse en mi nido.
+189520	192440		Me avergüenza confesarlo.
+192440	193720		Sí,
+193720	195140		fui ramera.
+196540	201220		Pero era solamente para pagar la medicina de mi abuela Tomasa.
+201220	203460		Perdóname, Diosito.
+203460	205860		Perdóname, Diosito.
+205860	207580		Esto es una locura, padre.
+207580	213580		¿Una hermana nueva traída de la nada como si fuera mercancía barata del mercado?
+213580	214900		¿Qué sigue?
+214900	218320		¿Que me cases con una cabra del rancho?
+218320	220880		¡No! Mírenla.
+220880	225700		Hecha un trapo, oliendo a cuadra, vestida con un saco de papas.
+225700	229300		Y aun así la deseo en mi cama.
+229300	232280		Cállate, degenerado.
+232280	236160		Te dije que respetaras a tu hermana.
+237160	241980		Siempre supe que algo estaría mal contigo.
+241980	247740		Desde que tu madre cayó dramáticamente por las escaleras embarazada de ti.
+247740	249700		No lo culpes a él, Antonio.
+250260	255860		José Luis salió torcido porque tú lo metiste a ese internado de puros varones.
+255860	259991		Y después de años sin ver a una mujer,
+259991	269420		salió loco por cualquiera que se le cruce. Y ahora, traes a esta
+269920	271780		zarapastrosa
+272740	278960		rebañasandías y desgarracasas a vivir bajo nuestro techo.
+278960	283020		Estás tentando al destino.
+283020	285080		Bueno, mi nombre sí es Destino.
+285080	286900		Cállate, escuincla babosa.
+288960	292760		Eres una maldición con patas.
+294040	296060		Una plaga con dientes.
+296900	300480		Juro que no volveré a ponerle las manos encima.
+300480	301860		Hasta la próxima vez que lo haga.
+301860	306360		¿Sabes qué?
+308780	311440		Siempre supe que no eras mi hijo.
+312000	313300		Tu madre...
+314200	318240		tu madre se revolcó con mi hermano gemelo.
+318240	324200		Eh, el mismo que todos creíamos muerto en aquel trágico accidente a caballo.
+324700	326060		Sí,
+326060	330593		aquel día, cuando un coyote se cruzó en el camino y él
+330593	335280		giró el volante y cayó por la montaña en una bola de fuego.
+336160	337480		Pero sobrevivió.
+338020	340160		Y tú, José Luis,
+341040	342240		no eres mío,
+342660	343860		sino suyo.
+345160	353760		Y por eso declaro que M-Marisol será la heredera de mis tierras y de toda mi fortuna.
+353760	358400		Traigan de inmediato a mi abogado para cambiar el testamento.
+361500	362780		No puedo creer
+364240	366080		que casi te pierdo
+366740	370560		cuando apenas te encontré, Marisol.
+372880	374080		Si te perdiera,
+375440	377460		sabré que estoy maldito.
+379680	381220		No puedo perder
+381900	383220		a otra hija.
+384380	389860		Y donaré todas mis posesiones al orfanato de burros.
+390600	398640		Y luego iré a las montañas a fabricar cerveza con mi propia orina.
+@6c76c7a3	tv	13692	1920x1080		Destiny Spread Your Wings (El destino extiende sus alas) — episode E
+30120	32940		Los bandidos nunca aprenden.
+44900	49720		Maldita bestia.
+75880	81720		Al final, no es más que un gatito juguetón.
+90540	92880		¿Tomamos el camino equivocado?
+92880	95840		No, es un atajo.
+95840	97040		Oh.
+96360	97860		Mi hacienda está cerca.
+97860	99060		Oh.
+98380	100600		Solo temo que aparezcan los perros lobo.
+100600	101800		Oh, no.
+101180	102960		Inquietan demasiado a mis caballos.
+102960	104160		Oh.
+113380	119540		¡Ja! Fuiste veloz, bestia salvaje, ¡pero José Luis es más veloz!
+119540	128100		Ah, he jugado bastante con fieras de cuatro piernas,
+128840	133520		pero ahora ansío el calor de una fiera de dos piernas
+134040	136160		y labios ardientes.
+145980	150440		Qué noche llena de presagios.
+150440	155040		Un momento, ¿qué es aquello?
+155040	160240		¿Es mi padre?
+161400	164580		No alcanzo a ver si cabalga solo o tiene compañía,
+165160	171920		pero qué importa. Madre, me llamaste mocoso impetuoso.
+171920	174560		Y tú, Teresa, ingenuo soñador.
+174560	181700		¡Ja! Pues miren lo que ocurre cuando un mocoso impetuoso e ingenuo soñador
+181700	188520		se atreve a desafiar al mismísimo destino y reclama el título de patrón.
+198040	199540		Este es
+200300	201720		tu nuevo hogar.
+201720	204000		Ah, no alcanzo a verlo todo.
+204000	210100		¿Eh? Discúlpame, hija mía.
+210100	211040		Déjame ayudarte.
+211040	213540		¡Guau!
+214440	216840		Qué casa tan hermosa.
+217380	220100		Por fin mi suerte empieza...
+226960	230860		No, no, no.
+232980	236880		Fuiste como un padre para mí.
+237860	239700		No, Marisol.
+240400	243560		Tenía tanto aún por mostrarte,
+244140	246240		tanto por vivir juntos.
+248640	250700		Vengaré tu muerte.
+252560	253760		Pero primero
+254040	256799		debo recuperar mi rifle del maldito caballo.
+256799	259220		¿A dónde diablos se habrá ido?
+259220	265780		Ya no eres tan listo, vejestorio.
+265780	268460		Ahora bailaré sobre tu tumba, padre.
+271000	276140		Bailarás sobre mi tumba.
+276140	277340		Padre.
+278720	281640		Sigues con vida. ¡Sigues con vida, padre!
+281640	286260		No gracias a ti. ¿Y qué haces con ese arco?
+286260	289420		Eh, estaba cazando perros lobo.
+289420	292100		Creí que era uno, que eras uno de ellos.
+292100	294080		El... me engañó la luz.
+294740	299520		Y cuando vi tu caballo, pensé que te había herido y me alteré muchísimo, comprenderás.
+299520	303180		¿Y lo de bailar sobre mi tumba?
+303180	307620		Era un baile solemne, muy respetuoso, entre lágrimas.
+307620	310220		Eh, tal vez una polca fúnebre.
+311760	312960		Te creo.
+313340	318443		Pero lamento informarte que lo que heriste no fue un perro lobo, sino mi
+318443	319643		Marisol.
+319100	323220		Le has robado al mundo su criatura más hermosa.
+324200	325360		Ven,
+325360	329860		hagamos juntos ese baile fúnebre junto a su cadáver.
+336220	340160		Estoy bien.
+341140	344380		La flecha dio contra el brazalete de mi abuelita Tomasa.
+344380	350360		Me cuida incluso desde la tumba.
+350360	354800		¡Marisol vive!
+354800	360620		Es un milagro.
+360620	363840		José Luis, saluda a tu nueva hermana.
+363840	366980		Un milagro, sí, y de gran belleza.
+369460	370840		Bienvenida, hermana.
+373420	375060		Estoy deseando cuidarte.
+375060	381900		Y también deshacerme de ti, padre.
+382640	384760		Ven, hermanita.
+394620	398320		Veo que mi esposo encontró un pajarito nuevo,
+399280	403640		pero no sabe que yo soy la reina de las arañas.
+403640	410700		Bienvenida a mi telaraña, avecilla.
+418640	422740		¿Podrá Marisol huir de la maldición de su linaje?
+422740	425360		No quemé los frijoles, abuelita,
+426140	427880		así como te lo prometí.
+427880	433440		¿Se atreverá José Luis a desafiar su propio destino y a su padre?
+433440	440780		¿Revelará doña Lucrecia el secreto que esconde bajo el suelo de la hacienda?
+441340	446700		Y prepárense para una sorpresa inesperada.
+446700	449820		Abusadora, abusadora.
+449820	453800		El destino extiende sus alas, solo por Megamundo.
+@a839e866	tv	16015	1920x1080		Destiny Spread Your Wings (El destino extiende sus alas) — episode F
+980	2480		Ya puede salir, abuelita.
+2480	20480		Pensé que me quedaría en los huesos en ese cofre, como reliquias del tío Daniel de los Tormentos.
+20480	21680		Siéntate.
+22420	25660		El mundo es menos pesado cuando se comparte.
+28780	34120		Toma. Aunque es mentira embotellada, mi cariño lo endulza un poco.
+34120	41540		Ay, Marisol, ese médico
+41540	44760		es un charlatán de carnaval.
+44760	47360		Me temo que abusa de tu caridad.
+47360	50920		No temas, abuelita.
+50920	59280		Estoy ahorrando cada real y muy pronto nos podremos ir de este maldito pueblo y comenzar de nuevo.
+59280	61600		Ese es mi sueño, abuelita.
+61600	67620		Entonces prométame algo.
+68360	69940		Prométame algo.
+72500	75460		Cuando te entierren en la tierra,
+77060	83500		canta al cielo como cuando era niña.
+93760	97160		Abuelita, abuelita Tomasa, no.
+97160	99500		Yo misma te di la medicina.
+99500	107240		Si el río no pudo salvarte, que mi canto te lleve en volandas.
+115840	118980		Todavía no me he ido, niña.
+118980	120180		Milagro.
+120860	125000		Milagro. La tía Pancha me la devuelve.
+135160	138520		Y no olvides que no se te quemen los frijoles.
+138520	141520		No.
+141520	148980		No.
+148980	155440		No.
+156260	163800		José Luis, ¿te he complacido?
+165280	167920		He conocido caricias más ardientes.
+168620	171520		Pero no temas. La tuya, aunque torpe,
+172080	173820		tiene el encanto de la inocencia.
+173820	177280		Rápido, escóndete.
+177280	180520		Mi madre, doña Lucrecia, no soporta verme con mujeres del pueblo.
+180520	191160		Sé que guardas aquí a una de tus campesinas apestosas.
+191920	194980		¿Dónde está? ¿Debajo de la cama?
+194980	197520		¿En el armario?
+199060	202680		Ya he perdido la cuenta de cuántas son esta semana.
+202680	205960		Qué dicha tener tu visita, madre.
+206480	211280		Creo que van diecisiete conquistas en estos días, sin contar a las sirvientas.
+211280	215620		¡Basta! Eres hijo de don Antonio.
+216200	221720		Algún día esta hacienda y estas tierras serán tuyas.
+221720	223060		Pero hasta entonces
+223780	226780		no debes traer vergüenza a nuestra familia.
+227360	229440		Y ese día se acerca, ¿no es verdad, madre?
+229440	231840		Muchacho impetuoso.
+231840	234200		¿Qué insinúas?
+234200	236880		Las cosas grandes requieren tiempo.
+236880	240720		¿Y si José Luis de Ramos está cansado de esperar?
+240720	244100		¡Eres un muchacho impetuoso!
+244720	247300		Haz algo útil mientras tu padre no está.
+247300	253120		Una manada de perros lobo ronda los establos.
+253120	254780		¡No soy un niño!
+255860	260040		Cazaré a esas bestias y demostraré que soy un digno heredero.
+265060	266260		Pero primero
+266620	269720		debo atender una fiera que me aguarda en el armario.
+269720	272940		Ven, mi dulce tentación.
+272940	274880		La noche apenas comienza.
+292700	296580		Jamás había contemplado tal hermosura.
+297880	299080		Sin embargo,
+299640	303220		siento como si la conociera desde siempre.
+310420	312844		Yo le digo a la pajarita que es medicina,
+312844	318000		pero en verdad es solamente agua del arroyo donde los caballos vacían su vejiga.
+319240	323720		Y yo le cuento que debe pagar impuestos por el aire que respira.
+324280	326380		A menos que se acueste conmigo.
+327340	334740		Y yo le hago creer que soy un rey desterrado, cuando en realidad no soy más que un miserable pastor de cabras.
+334740	335620		Ay, su alteza.
+335620	337780		¡Debería darles vergüenza!
+340400	341600		Y usted,
+342180	343220		doctorcito.
+343220	344420		Oh.
+344820	349380		Envenenando a mi abuelita Tomasa con sus aguas inmundas.
+349380	352620		Ay, le he erizado las plumas a la pajarita.
+353980	355760		Pajarita sucia.
+355760	360940		Pajarita sucia, pajarita sucia, pajarita sucia.
+369750	375090		¡Me pudre! ¡Me agarraron!
+413590	415170		¿Quién es usted?
+416130	417490		Soy
+417490	421230		Don Antonio de Ramos, señor de estas tierras.
+422170	428390		He oído de tu belleza y de tu canto, capaz de embrujar hasta a los hombres más duros.
+429290	433810		Y confieso que he venido a escuchar ese canto con mis propios oídos.
+439690	440890		Tu risa
+441670	443410		es un eco del pasado.
+444430	451990		Es... así reía mi hija antes de desvanecerse en la niebla de la infancia perdida.
+452950	458244		Mi esposa, doña Lucrecia, siempre me decía que olvidara esos sueños imposibles,
+458244	462050		pero al mirarte siento que el cielo me habla.
+463210	466430		Nunca olvide sus sueños, don Antonio.
+466430	471750		A veces, hasta las alas más rotas tienen el poder de volver a volar.
+471750	472950		Entonces,
+473370	476430		ven conmigo. Serás mi hija.
+476430	478590		¡Papá!
+481990	484250		Ay, José Luis, ya me tengo que ir.
+485610	486810		Muy bien.
+489210	492090		Ahí tienes un recuerdo marcado en tu piel, Teresa.
+492090	493950		Un pequeño moratón que llevará mi nombre.
+493950	502730		¿Me volverás a buscar?
+502730	504410		Oh, me verás.
+505110	507190		Desde tu casucha en el pueblo,
+508370	509570		me verás.
+509910	515610		Seré la sombra en el balcón, poseyendo a otra joven ingenua,
+516110	517750		tal vez más diestra que tú.
+518490	521090		Ahora vete. Los lobos me esperan.
+522590	528750		Y la próxima vez que me veas, Teresa, esta hacienda y sus tierras serán mías.
+528750	530110		Todas,
+530110	531450		todas mías.
+@ad14ce31	tv	8465	1920x1080		The Doctor Will See You Now — episode 1: "Welcome damn back"
+200	7540		El doctor, el doctor, el doctor te atenderá.
+8480	11680		El doctor, el doctor... ¡Uuu! Eh,
+12220	13620		mira cuánta gente ahí arriba.
+13620	14820		El doctor.
+14400	16660		Los quiero por haber venido. Muy bien.
+16660	18040		Eh,
+18040	19780		mírense. ¿Qué pasa? ¿Qué pasa?
+19780	21520		Eh, los veo a ustedes, los de arriba.
+21520	23480		Oh, hay una embarazada. Vale.
+23480	28120		Eh, ese bebé no es mío. Ya hemos vuelto, nena.
+28120	31680		El Dr. Ray DeAngelo Harris está de vuelta, joder.
+31680	32880		Vamos.
+33400	35060		Bienvenidos de una maldita vez. Soy el Dr.
+35060	37840		Ray DeAngelo Harris, ¿y qué, señoras?
+37840	39860		El doctor los atenderá ahora.
+39860	42460		Ya te digo que sí. Vamos allá, nena.
+42460	43660		Vamos.
+44140	48940		Ah. Vale, que todo el mundo se calme.
+48940	53464		Ya lo creo que he vuelto, joder, y el buen doctor y sus enfermeras están mejor que nunca.
+53464	55820		Miren qué guapas están ahí.
+55820	62500		Se acabaron los jefes opresores de WCTR Radio, que querían controlarme a mí y mi mensaje. Sí.
+62500	67660		Ustedes saben quiénes son, WCTR. Sí, se acabaron los grilletes, y estoy sin ataduras.
+67660	69720		Estoy sin ataduras para...
+69720	72200		... entregarles libremente mi verdad personal.
+73200	74700		Saquen las malditas manos de los malditos pantalones.
+74700	77195		Métanse la camisa y pónganse presentables,
+77195	80560		que tenemos trabajo que hacer, trabajo en su culo.
+80560	81380		¿Sabes a qué me refiero, Cheryl?
+81380	83020		A mí no me hables de ojetes.
+83020	84660		Sí, sí, tienes razón.
+84660	86860		Voy a, eh, voy a, voy a volver al tema.
+86860	88520		Uuu, ah.
+88520	92080		Para pasar por la raja del culo de alguien, hace falta permiso.
+92640	95340		Hace falta... Kenny, hace falta permiso para pasar por la...
+95340	96540		Sí
+95340	97280		... raja del culo de alguien.
+97280	98880		Sí, debería ser consentido.
+98880	99800		Debería ser consentido.
+99800	101000		Sí.
+100400	102720		Hace falta permiso para preguntarle a alguien...
+102720	107840		... "¿Te importa si paso por la raja de tu culo?".
+107840	109040		Sí.
+108520	109720		¿Hola?
+109260	111040		Sí. Ya, ya hemos hablado de lo del culo.
+111040	112200		Siga, por favor, señor.
+112200	115040		Sí, sí, sí. Por eso, a-a veces necesito claridad, Kenny.
+115040	116020		Es todo, es todo lo que digo.
+116020	117220		Muy bien.
+116380	118140		Tú, tú sígueme, Kenny.
+118140	120340		Sígueme, Kenny. ¿Vale?
+120340	121694		Hoy tenemos mucho que tratar,
+121694	125460		así que necesito que presten atención y no se pierdan. Escuchen esto.
+125460	127940		Mi mensaje de hoy es:
+128720	129939		si tú no me sientes,
+130819	132019		¿adivina qué?
+133120	134500		Yo no puedo sentirte.
+135840	137060		Hmm.
+137060	138780		Kenny, ¿oíste lo que dije?
+140120	141460		¿Qué ha sido eso?
+141460	144720		Uuu, ¿han visto? De eso hablo, joder, gente.
+144720	147360		Pero es que estoy preparando la siguiente sección.
+147360	151360		Ves, estás demasiado ocupado produciendo el puto programa para oír el maldito programa, listillo.
+151940	154540		¿Sabes lo que eres, Kenny? Un conductor distraído.
+154540	156619		Vas por la vida creyendo que haces una cosa,
+156619	161340		pero estás ocupado con otra, Kenny. Yo intento ayudar a esta gente, Kenny.
+161340	164820		Y tú ahí mirando vídeos de gente que se cae de malditos patinetes.
+164820	167040		Perdón, es que estoy pasando por un divorcio horrible.
+167040	168240		Ooh.
+167680	170240		Maldita sea, Kenny. Joder.
+170240	171380		¿Soy yo, Cheryl?
+171380	173880		Mejor no me preguntes.
+173880	175080		Oh.
+173920	175080		Ah, ¿así estamos?
+175080	176280		Sí.
+175400	177100		Ah, ah, ¿así estamos, Cheryl? Vale.
+177100	181380		Mis disculpas. Ya saben que Cheryl y yo estamos superando una pelea muy pública
+181380	186840		por unas galletas y una hamaca, y estamos en proceso de reconciliarnos.
+186840	189600		Estamos... Ahora mismo necesito que te apartes de una puta vez.
+189600	190820		Tú me suplicaste esas galletas.
+190820	192020		Oh.
+190940	192040		Oh.
+192040	196126		No quiero ponerme litigioso, pero ahora mismo estás violando la orden judicial, Cheryl.
+196126	198480		Si te mido ahora, estás demasiado cerca de...
+198480	199680		Sí.
+199000	201060		Maldita sea. Primero Kenny, y ahora tú.
+201060	202960		Nadie, nadie me escucha.
+202960	205200		Señoras, ¿me oyen? ¿Soy yo?
+205760	207560		No, ese doctor.
+207560	210180		Ah, déjenme empaparme de todo, señoras.
+210180	216020		¿Saben cuando a veces miras alrededor y te preguntas: "¿Soy yo?"?
+216020	220260		La verdad, si te lo preguntas, seguramente crees que no.
+220780	221980		Y yo vengo a decirte
+222460	224260		que ese mal rollo tan raro,
+224800	228260		ese olor fuerte y apestoso, a veces viene de ti.
+228260	230640		Viene de tu culo. Mírate al espejo.
+230640	231840		Eres tú.
+232800	234000		Oh.
+232840	235860		Tienen sordera de nariz, ¿saben?
+235860	237640		Cuando no te hueles a ti mismo.
+238240	240720		Acéptate tal como eres.
+241300	243180		Eres, eres tú.
+243940	245140		Eres tú.
+246520	248580		¿Oíste lo que dije, Kenny? Esta vez fui profundo, Kenny.
+248580	250500		Muy profundo, joder. Cavé un hoyo.
+251060	253120		Cavé un hoyo enorme.
+253120	256506		Y mientras saco la tierra, alguien la va echando otra vez dentro del hoyo.
+256506	259780		Y miro arriba: "¿Qué coño haces?".
+260419	261400		¿Y sabes quién es?
+261400	262600		¿Quién?
+261900	263100		Soy yo.
+263680	264880		Eh.
+263720	267100		Echándome tierra a mí mismo, joder.
+267100	267980		Ah, no, ni hablar.
+267980	269840		¿Oíste lo que dije, Kenny? Fui profundo.
+269840	274740		Sí. Algo de tierra encima de ti y de gente asquerosa.
+274740	276120		Creo que pasamos a la dos.
+276120	278280		Sí. Tú sigue jugando y verás, Kenny.
+278280	281480		El doctor te atenderá
+@888b6cf1	tv	10391	1920x1080		The Doctor Will See You Now — episode 2: the feng shui set
+0	3720		El doctor, doctor, oh-oh
+3720	6500		Míranos. Oh, sí.
+8080	10720		Oh. Va a ser fabuloso.
+11900	13100		Y, por cierto,
+13560	16800		la última sección estuvo patrocinada por el desodorante Horn.
+16800	22133		¿Tienes sordera de nariz? Con Horn, tranquilo: de todos modos no te vas a oler.
+22133	25280		Y, por suerte, nadie más tampoco.
+25280	29440		Bueno, este plató que ven, señores, tiene feng shui.
+29440	30640		Vaya.
+29700	31500		Y es ecléctico de cojones.
+31500	34060		La gente no entiende el poder del feng shui.
+34060	36220		Entras en una habitación, y es el centro de atención.
+36220	40680		El centro de atención. Lo primero que ves, lo que te llama la vista: eso es el feng shui.
+41440	44600		Oh, sí. Miren, aquí tengo mi, mi elefante, un bebé elefante.
+44600	45800		Ooh.
+44640	46680		Podía haber traído uno grande. Pero me dije: "¿Sabes qué?
+46680	51120		Si traigo el elefante enorme, va a estorbar, y la gente no me verá
+51120	52520		a través del elefante". ¿Saben?
+52520	58380		Así que... Lo que hice fue adoptar un elefantito de una gran familia de elefantes.
+58380	60420		¿Esto... esto estuvo vivo alguna vez?
+60420	62960		Sí, es-está vivo. ¿Qué quieres decir?
+62960	65080		Ah, está bastante quieto.
+65080	66440		Cheryl, no hagas eso.
+66440	67340		Ooh.
+67340	69020		Dr. Ray, iba a hablar del plató.
+69020	72680		Se ve increíble, y parece que ha viajado mucho.
+72680	75200		Sí, he viajado.
+75200	78040		Viajar es una de las mejores formas de abrir la mente.
+78040	81280		Vete a algún sitio. Unas vacaciones mentales son geniales.
+81280	83240		Aprendí a hablar guyanés.
+83240	84240		Ay, madre.
+84240	85440		¿En serio?
+84280	86120		Pero ¿no dijiste que estuviste en Ghana?
+86120	87400		Sé lo que dije.
+87400	90060		Ya, pero el guyanés se habla en Guyana.
+91420	92360		¿Y yo qué dije?
+92360	93520		Dijiste Ghana.
+93520	94680		Ja.
+94680	95720		¿Y tú qué dijiste?
+95720	96920		Guyana.
+97120	98140		¿Y qué respondí yo?
+98140	99220		Ghana.
+99220	101480		Kenny, ¿adónde coño fui? Kenny.
+101480	102820		¿Adónde coño fui?
+102820	103840		A Kenia.
+103840	106740		¿Y entonces por qué coño hablo guyanés con fluidez?
+106740	108240		No es un idioma.
+108240	109120		Hmm.
+109120	111080		Dr. Ray, hay... Estaba hablando del plató.
+111080	112740		Íbamos muy bien.
+112740	116340		Ah, cierto. Sí. Todo lo que ven aquí lo conseguí yo.
+116340	117540		Ooh.
+116360	121420		Y diseñé yo mismo la distribución para venderles el programa a los espectadores.
+121420	122620		Ooh.
+121440	123880		En las inmobiliarias lo llaman "home staging".
+123880	127372		Como cuando nuestro gran patrocinador, Dynasty 8 Real Estate,
+127372	130640		quiere vender una casa: la recorren enterita y la decoran.
+130640	134520		Van ahuecando almohadas y marcándoles el pliegue de arriba.
+134520	138440		Luego cuelgan arte alegre, colorido y sin personalidad por todas partes.
+138440	141260		Oh, es, es, es un, es un proceso increíble.
+141260	144860		Y luego te hacen quitar las fotos de tu maldita prima Phyllis.
+144860	146360		Siéntate de una vez, Phyllis.
+146940	149080		Lo que me lleva a la siguiente sección.
+149080	151380		Tasar tu propio valor no es fácil,
+152120	156600		sobre todo si creciste oyendo que eres especial o que no tienes precio.
+157580	160580		Para empezar, no eres nada de eso.
+161260	163020		Tienes un puto valor de mercado.
+163760	165180		¿Quieres saber cómo se calcula?
+165720	169940		Tienes que ser como un agente inmobiliario y tasarte.
+170520	174900		¿Eres viejo, joven, bajo y gordo, alto y flaco, culto o un idiota?
+175940	177140		Sí.
+176000	179140		Todo eso cuenta para calcular cuánto coño vales.
+179140	180340		Sí.
+179700	183340		No te conviene infravalorarte.
+183340	184540		Deja de hacerlo.
+184040	185960		No te infravalores.
+186880	191300		¿Estás en una pareja donde la gente dice: "Joder, qué bien te has casado"?
+191800	199480		Pues hay gente que le dice a tu pareja: "Tía, podías haber encontrado algo mucho mejor".
+200140	201340		Sí.
+200160	202820		Siempre es un cabrón llamado Ronald o alguna mierda así.
+202820	204620		Algo mucho mejor que el puto Ronald.
+204620	209700		Miren, en la vida a todos nos gustaría encontrar la pareja perfecta, nuestro cachorrito.
+209700	210900		Sí.
+210160	213710		Pero en las inmobiliarias, como en la vida, a fin de cuentas
+213710	217780		es mejor sacar beneficio que ahogarse en deudas.
+217780	219280		Uh. Qué verdad.
+219280	220820		Miren a Sunny.
+221980	228220		Increíble. Ah, ah, tachán.
+228220	231080		Aquí estoy, en mi lugar favorito del plató.
+231080	234260		Aquí abro el programa, y aquí también lo cierro.
+234260	238720		Tengo una marca aquí en el suelo que me dice dónde ponerme.
+238720	245200		No necesito indicaciones paso a paso para encontrarla, pero, si las necesitara, usaría Poozle.
+245200	247440		Poozle, para todo lo que necesites de GPS.
+247440	250580		Y hablando de Poozle, tengo una idea para esa app.
+250580	252380		Esta, esta es mi gran idea.
+252380	253660		¿Eh? ¿Eh, Kenny? ¿Eh, Cheryl?
+253660	255640		No, no me odien. No me odien. No me odien.
+256640	258560		No me odies, Cheryl. Cambia esa cara.
+260179	268980		A veces todos cargamos con gente idiota, despistada, desconsiderada y negativa en nuestra vida.
+269500	276200		Y, y seguro que alguna vez a uno o dos les has dicho: "Quítate de mi puta vista".
+276200	277540		Sí.
+277540	279860		Siempre me encantó ese "quítate de mi puta vista".
+280460	282560		Ves claro que solo dicen chorradas.
+283200	287840		Sientes que te chupan la energía, joder, y que pierdes la puta paciencia.
+287840	290000		Eso es. Sí. Amén.
+290000	291740		Les has dado demasiado tiempo, joder.
+291740	296940		¿Basta con eso? A veces hay que indicarles a esos idiotas cómo salir de dicha vista.
+296940	298140		Sí.
+297280	300260		Me encanta lo de "dicha vista". ¿Sabes qué significa, Kenny?
+300260	301240		La verdad es que no.
+301240	304100		Hmm. Gire a la izquierda pasado No me llames más.
+304100	305300		Sí.
+304140	308540		Siga tres millas pasado No vengas a mi puto trabajo.
+308540	309740		Sí.
+309140	315240		Gire a la izquierda. Gire, gire cerrado a la izquierda en Ni mires ni des me gusta a mis malditos posts.
+315240	316440		Vale.
+316440	317640		Sí.
+316480	322000		Y mira por dónde: acaba de llegar a Quítate de mi puta vista.
+322000	323960		Vamos, hombre.
+323960	327333		Es todo por hoy. Hasta la próxima, descansen mucho,
+327333	330320		beban mucho líquido y cúbranse las malditas espaldas.
+330320	331840		Porque recuerden...
+331840	333820		El doctor te atenderá ahora
+333820	335380		Ya te digo que sí, joder.
+339920	344060		El doctor, doctor, oh-oh.
+344060	346366		El di-di-doctor
+@d2c2457c	tv	6061	1920x1080		The Tyrone Show — episode 1, part 1: the snow bunny
+20	3280		Tyrone, Tyrone.
+3280	5000		Llámame Tyrone.
+5000	6200		Tyrone, Tyrone.
+5780	7220		Así me gusta.
+15040	17440		Mmm. Este año el invierno se ha adelantado.
+17440	19680		Mira esa conejita de nieve. Joder, qué buena está.
+21540	22740		Eh.
+23460	26180		Eh, perdona. Perdona.
+26180	27920		Eh, ¿te puedo hacer una pregunta?
+27920	32580		Eh, me estás fastidiando el entrenamiento, así que más vale que merezca la pena.
+32580	35434		Ah, culpa mía. Estaba haciendo mis cinco millas
+35434	37860		de carrera y nunca te había visto correr por aquí.
+37860	39060		Mmm.
+38180	40000		Quería conocer a otra fanática del deporte.
+40000	40940		¿Estás de vacaciones?
+40940	42940		Ajá. Algo así.
+42940	45700		Viendo la ciudad e intentando no meterme en líos.
+45700	47220		¿Ah, sí? Bueno, ¿qué tal?
+47220	48180		Me llamo Tyrone.
+48180	49380		Mmm.
+48220	50260		Puedo hacerte de guía por aquí, ¿sabes?
+50260	53500		Enseñarte cómo va todo, porque por aquí la cosa se pone loca.
+53500	55980		Ya sabes, un poco movida. Yo te puedo ayudar.
+55980	56940		¿Qué te parece?
+56940	60160		Me parece que deberías tener cuidado con lo que deseas, Tyrone.
+60160	61120		¿Ah, sí?
+61120	63480		Vale, está bien. Soy Lori.
+63480	64560		Enséñame la ciudad.
+64560	67300		Vamos allá. Ah, pero no tengo aquí el coche.
+67300	68340		Vine corriendo.
+68340	70800		No importa. Aparqué ahí abajo, señor
+70800	71700		fanático del deporte.
+71700	75042		Vaya. Qué fácil. N-no digo que tú seas fácil ni nada,
+75042	78260		pero oye, oye, no estarás loca ni nada, ¿no?
+78260	80960		Solo si dejo las pastillas.
+80960	82900		Ah, y además eres graciosa.
+82900	84100		Me gustas.
+84520	86060		El mío es ese de ahí.
+86060	88400		Un deportivo. Vale, vale.
+88400	89840		¿Cómo metes ahí a tus hijos?
+89840	93840		Dios mío, si es tu forma de preguntar si tengo hijos, no.
+93840	95180		No, no, claro que no.
+95180	97680		¿En qué estaba pensando? No tienes pinta de madre soltera.
+97680	98780		Estás en forma.
+98780	100620		¿Y eso qué tiene que ver?
+100620	102480		No, digo que pareces de buena familia.
+102480	104880		Seguro que te estás reservando, en plan célibe y eso.
+104880	106200		Ya, claro.
+106760	107940		Sube.
+107940	110680		Uh. No tiene hijos.
+110680	112700		Dios mío, sube.
+112700	119360		Qué buen coche.
+119360	120560		¡Maldita sea!
+120020	121940		Bueno, ¿qué? ¿Qué quieres ver primero?
+121940	125540		Me han hablado mucho de un bar en una azotea con unas vistas increíbles de la ciudad.
+126380	127680		Sí, es el Fluvia.
+127680	129120		¡Sí! Ese es.
+129120	130140		Vamos ahí.
+130140	133060		Vale. Claro. O sea, claro.
+133060	134220		Gira por aquí a la derecha.
+134220	135720		Hecho.
+135720	140020		¡Oh! Oh, qué va. Espera, espera.
+140020	142080		Mierda. ¿Estás bien?
+142080	144080		Le pegas unos pisotones al freno, joder.
+148420	150760		Me estoy agarrando al asiento con las nalgas, tía.
+151380	152780		Oh my God.
+152780	154380		Sí, hay mucho tráfico.
+154920	156160		Uf, a la mierda.
+156160	158200		Oh, oh, mierda. Vale.
+158200	160280		Eh, oh, espera, espera.
+160280	161900		Eh, zorra de mierda, mueve el coche.
+161900	163920		Oh, ¿qué coño hace esa? Ah, me has dado.
+163920	167660		¿Eso es todo? ¿Ahora sí quieres mover ese pedazo de mierda?
+167660	169400		Debería pegarte un tiro en la cara, zorra.
+169400	171160		¿En qué me he metido?
+171160	172360		Genial, vamos.
+171920	175640		Eh, más vale que frenes, que ese coche está saliendo.
+175640	177820		Eh, eh, eh, que ese coche está saliendo.
+177820	181320		Que ese coche está saliendo. Dios, ¿eres idiota o qué?
+181320	182520		Oh.
+181340	183360		¿Qué coño haces?
+183360	184340		Eh. Joder.
+184340	185540		Oh.
+186040	187240		Eh.
+186420	190040		Puta zorra de mierda, la próxima vez mira por dónde vas.
+190040	190900		Mi cadera, tía.
+190900	192100		Dios mío.
+191500	192800		Espera.
+192800	194000		Uy.
+193460	196520		Oye, ¿q-q-qué pastillas dijiste que tomabas?
+196520	200940		Oh my God.
+@a1215420	tv	9151	1920x1080		The Tyrone Show — episode 1, part 2: the stolen car and the Effluvia
+0	3820		Eh, eh, el sitio está aquí a la izquierda.
+3820	5840		Sí, aquí. Para.
+5840	7040		Joder.
+6240	7720		Ay, qué divertido.
+7720	9100		Para este puto coche.
+9100	11880		Sáquenme de aquí.
+12640	13520		Mmm.
+13520	14320		Ay, Dios.
+14320	16500		Qué emoción.
+17480	20360		M-mira tu coche. Lo has dejado hecho mierda, tía.
+20360	21920		Ah, no es mío. Es de mi médico.
+21920	23120		¿De tu médico?
+22640	24540		Sí. Venga, enséñame el sitio.
+24540	25660		Eres mi guía, ¿no?
+25660	29040		Sí, sí. Lo que sea. ¿Cómo conseguiste el coche de tu médico?
+29040	29860		Lo robé.
+29860	36060		¿Qué? Eh, vale.
+36060	38340		Allí. Sí, ahí mismo. Ese es el Effluvia.
+38340	39880		Genial. Vamos.
+39880	41740		Ah, creía que solo querías verlo.
+41740	42600		No podemos, o sea, entrar.
+42600	43800		¿Eh?
+43100	46340		Son muy suyos con quién dejan pasar, y hay código de vestimenta.
+46340	48924		Estamos sudados, pero desde aquí las vistas son iguales,
+48924	52620		así que mira por ahí y eso. Joder.
+52620	54360		Vale. ¿Q-qué te pasa?
+54360	55960		Es como si te hubiera cambiado el humor.
+55960	58120		Sigo temblando, joder. Eso me pasa.
+58120	59780		Ibas conduciendo como una loca.
+59780	61780		Daba miedo, no te voy a mentir.
+61780	62980		¿Qué has dicho?
+63620	65880		¿Me acabas de llamar loca?
+65880	68221		¿Eh? No, no te llamaba loca, es que, no sé,
+68221	71860		conducías así y sacabas armas y amenazabas con matar a la gente.
+71860	74220		Es que odio que me llamen loca.
+74220	76260		Así me llamaban en el hospital.
+76260	79020		¿Hospital? Oh, eres... ¿sabes qué?
+79020	81460		E-espera. Es el teléfono. Lo tengo en vibración.
+81460	83540		Me ha llegado un mensaje. Lleno de emojis enormes.
+83540	85220		Ah, ah, y un correo. Mierda.
+85220	86580		A ver, a ver esta llamada perdida también.
+86580	88360		A ver. Un momentito.
+89320	90780		Ay, tía, no te lo vas a creer.
+90780	92600		El piso de mi abuela se acaba de incendiar.
+92600	94520		Está pasando una mierda en plan Suddenly Tragic.
+94520	95920		Tengo que ir a... Pero ¿qué...?
+95920	96920		Eh, eh, tranquila.
+96920	99140		¿Alguna vez has pensado en acabar con todo?
+99140	101320		¿En hacer que desaparezca todo el dolor?
+101320	103640		Eh, joder, no. ¿T-te puedes bajar de ahí?
+103640	104700		¿Qué te pasa, tía?
+104700	107920		No, no me bajo hasta que me digas que me quieres.
+107920	109820		Estás flipando. No voy a decir eso, tía.
+109820	110760		Bájate ya.
+110760	112280		Entonces salto.
+112280	114020		Vale, vale. Espera, espera. No saltes.
+114020	115820		Solo... Vale, te quiero.
+115820	117700		Más o menos. Te quiero más o menos.
+117700	120540		Un poquito. Supongo. Ahora b-bájate ya.
+120540	121460		Déjate de locuras.
+121460	124260		¿Así que me quieres? Eso me gusta.
+124840	129580		Ahora soy tu mujer. No vuelvas a hablar con otra tía en tu vida.
+129580	130640		¿Y cuándo me mudo contigo?
+130640	132880		Eh, nunca. Joder, ¿qué te pasa?
+132880	134080		Tía, yo me largo.
+134880	136800		El colega Tyrone.
+138280	140340		A mí no me dejes plantada.
+140340	142660		Fuiste tú quien habló de boda e hijos en la playa.
+142660	144640		¿Por qué sacas cosas viejas? Eso fue hace mucho.
+144640	145820		Eh, ¿cómo están?
+145820	147020		Eh, estamos bien.
+147740	149760		Oh. Oh, no, esa zorra no ha hecho eso.
+149760	150960		¿Qué?
+150080	151480		¿Estás hablando con mi hombre, perra?
+151480	152600		So-solo está siendo educada, tía.
+152600	153720		¿En serio?
+152980	154180		Tía, más te vale largarte, joder.
+153720	155320		No hagas como que no me oyes.
+155320	156320		Eh.
+155320	156320		Zorra de mierda.
+156320	157340		No, eh.
+156740	157940		Ah.
+157340	159240		Tía, ¿qué haces?
+159240	160740		Tú eres mi hombre.
+160740	163300		¿Qué? No soy tu hombre, y ella solo ha dicho hola.
+163300	164240		Así es como empieza.
+164240	165440		¿Qué? ¿Qué?
+164520	167520		Primero es un hola, y luego va y te folla.
+167520	169140		Dios mío, igual te la has cargado.
+169140	170260		Tío, tío, a la mierda.
+170260	171700		Pero me dijiste que me querías.
+171700	174280		Porque estabas subida a la puta cornisa.
+174280	175800		Ah, o sea que mentías.
+175800	178460		Tienes que volver al manicomio del que te escapaste.
+178460	179660		Oh.
+179200	180760		Loca. Sí, te he llamado loca.
+180760	181960		No.
+180800	182760		Estás loca. Que te jodan.
+182760	184640		¿A quién llamas loca, perra?
+184640	186040		Mierda. Eh.
+186040	187040		Ah.
+186420	187620		Oh.
+187040	188240		Ah.
+187700	188780		Eh, que alguien me salve.
+188780	189980		Ah.
+188940	190900		Mierda. Me está dando una paliza.
+190900	192860		Eh, me está dando... Eh, no estás tan loca.
+192860	194840		Te pido perdón. Venga, quito un poco de loca.
+194840	197020		Solo estás un poquito loca. Dios mío.
+197020	198220		Que alguien me salve...
+198220	200480		¿Quieres loca? Yo te enseño lo que es una loca.
+202060	204260		Mierda. Eh, bombero. Ayúdame, bombero.
+204260	205400		Por favor.
+204520	205400		No te puedo salvar.
+205400	206400		Eh, eh, ¿qué pasa aquí?
+206400	207480		Eh, agáchate, tío.
+207480	208680		Cabezazo.
+208140	209820		Dios mío. ¿Qué te pasa?
+209820	211440		¿Qué? ¿Quieres pelea?
+211440	212680		Te vas a llevar unas buenas, zorra.
+212680	214200		Sí, sí, vamos allá.
+214200	216160		Mierda. Joder.
+216160	217380		Oh. Eh, espera. Un momento.
+217380	219680		Venga, viejo. ¿En serio?
+219680	221580		Oh, te está dando una paliza.
+221580	223520		Dios mío, cómo se mueve ese culo.
+223520	227400		No, no, T, concéntrate. ¿Qué importan esas nalgas grandes y temblonas?
+227400	229040		Hay que alejarse de esta tía.
+229040	230240		Hay que correr.
+229800	231160		Au. Ay, Dios.
+231160	232360		Au.
+231480	233060		Eh, eh, la tienes justo donde querías, bro.
+233060	234260		¿Estás bien?
+233580	235360		Ay, no. Eso sí que ha dolido.
+235360	235840		Espera.
+235640	236840		Oh.
+235840	237860		Para la valla.
+237860	241200		Sube esas manos, tío. Haz algo... Tío, ella... Mierda, va muy en serio, bro.
+241780	242980		Oh, no. Oh.
+242560	244400		Bam. Oh, bam.
+244400	245600		Bam.
+244640	246660		Esto no pinta nada bien para ti, viejo.
+246660	247740		Oh, bam.
+247740	248760		Corre, bro.
+248760	249640		Joder, qué bien pega la zorra.
+249640	251020		Tío, tienes que correr, tío. Espera.
+251020	252740		Espera. Eh, tía, quítate de encima.
+252740	254960		Dios mío, qué culo más blandito. Dios mío.
+254960	255760		Ven aquí.
+255760	257580		Eh, quita... Mierda.
+257580	258640		Sí, venga, tío. Aguanta.
+258640	260040		Eh, bro, ¿qué haces, tío?
+260040	261600		Ayúdame. Joder, yo te he ayudado.
+261600	262800		Lo siento, tío.
+262260	263600		Tú... Oh.
+263600	264800		¿Quieres más?
+264080	265640		Eh, bro, date prisa. Eso...
+265640	267180		Oh, no. Joder, eso...
+267180	267840		Eh.
+267200	268380		Levántate, tío. Date prisa.
+267840	269040		Quítate de encima, joder.
+268380	269580		Venga. Largo de aquí.
+269160	270360		No vales una mierda, tío.
+269920	271100		Fuera.
+271100	273340		Dios, por favor. Lo siento.
+273340	275900		No volveré a intentar ligarme a otra blanca en mi vida.
+275900	278220		Pero sálvame de esta loca...
+280840	282040		Ah.
+280900	282620		Oh. Mierda.
+282620	284480		Eh, que alguien, que alguien llame a una ambulancia.
+284480	285680		Oh my God.
+284940	286120		¿Está bien? ¿Se encuentra bien?
+286120	287420		¿Viste lo que pasó?
+287420	289460		Qué va. No he visto una mierda.
+289460	291720		Qué triste.
+291720	294320		Sí. ¿Y qué, corriendo?
+294320	296040		¿Eres de por aquí o estás de vacaciones?
+296040	297120		Oh.
+297120	298860		No te había visto nunca. ¿Qué tal?
+298860	301700		Me llamo Tyrone. Puedo ser tu guía.
+302320	303580		¿Estás de vacaciones?
+303580	304880		Tyrone.
+@691a58f1	tv	7520	1920x1080		The Tyrone Show — episode 2, part 1: the baddie from the airport
+0	3260		Tyrone, Tyrone.
+3260	5440		No me quieres, Tyrone.
+5440	6640		Tyrone.
+5760	12020		Así me gusta. ¿Qué pasa, Mo?
+12020	13180		¿Dónde estás?
+13180	16220		Tío, ya sabes que tu colega va a recoger a un pibón.
+16220	18180		Estoy llegando al aeropuerto.
+18180	19600		¿Le has pagado el vuelo a un pibón?
+19600	22740		Bro, está buenísima. Es un 10.
+22740	27360		Mira, no quiero exagerar, pero puede que sea la tía más buena con la que he hablado.
+27360	29660		¿Ah, sí? ¿Y entonces qué hace contigo?
+29660	32300		Oye, feo de mierda. No me vaciles así.
+32300	33540		Ya sabes cómo soy.
+33540	37433		No, solo digo que a esas tías les suelen ir los que tienen pasta,
+37433	39540		y tú eres más bien lo contrario.
+39540	42440		Eh, si eres auténtico, no necesitas dinero para ligar.
+42440	46880		Cuando Dios te hizo, con lo feo que eres, inventó el dinero justo después, porque sabía que te haría falta.
+46880	49720		Tío, o es un perfil falso o es una estafa.
+49720	53180		Sea lo que sea, te apuesto 100 dólares a que no te la tiras.
+53180	54940		Apostado, envidioso de mierda.
+54940	56640		Pues voy a necesitar pruebas, T.
+56640	58300		No me voy a fiar de tu palabra.
+58300	60340		Joder, qué cochino. ¿También quieres fotos?
+60340	63020		Lo que sea. Vale. Tú ten mi dinero listo esta noche.
+63680	66380		Joder, estos billetes me costaron 481 dólares.
+66380	70360		Seguro que follo. Dios mío.
+70360	72980		Mo no se lo va a creer. Joder, no me lo creo ni yo.
+72980	75140		Nadie se lo va a creer.
+75140	78440		Perdona. Stacy. Más me vale no cagarla.
+78440	79380		Eh, ¿qué tal, guapa?
+79380	81900		Soy Tyrone. Joder, qué buena estás.
+81900	83100		Gracias.
+82680	88280		Eres igual que en las fotos. No te voy a mentir, estás incluso más buena que en las fotos.
+88280	89960		¿Qué tal el vuelo? ¿Bien?
+89960	91160		Bienvenida a Vice City.
+90680	91880		Mmm.
+92200	93240		Ah, genial.
+93240	94440		¿Eh? ¿Qué?
+94000	95780		Otro tío sin un duro.
+95780	96620		Uf.
+96620	97600		¿Eh? ¿Cómo?
+97600	99900		Nada.
+99900	101860		Vámonos.
+101860	108600		Dios mío, chicos.
+108600	111800		Odio que me vean en coches de menos de 100 mil.
+111800	114100		No consigo ni una buena toma.
+114100	115300		Uf.
+114440	117220		Pues, para tu información, mi Pfister está en el taller.
+117220	119220		El concesionario me prestó esta mierda.
+119220	120500		Eh, eh, oye, ¿eso está grabando?
+120500	122560		Porque la, la verdad, no quiero salir en tu directo.
+122560	126280		Eh, tranquilo, nunca vas a salir en el plano, jamás.
+126280	128720		Hazme caso. ¿Qué hotel reservaste?
+128720	131500		El Seahorse. Sí, ese sitio mola mucho.
+131500	133840		Tienen el... Ese sitio es asqueroso.
+133840	137900		Nn-nn. Una mujer de mi nivel merece el Dua Door.
+137900	141160		Ya reservé la habitación, así que hazme un Buckme de 537 dólares.
+142480	144560		¿Por una noche? ¿Va en serio?
+144560	147985		Dios mío, odio cuando un tío sin un duro le paga el vuelo a una tía
+147985	152040		y luego monta un drama al ver lo que cuestan las cosas.
+152040	155877		Mira, creía que querías follar, pero si te vas a agobiar así,
+155877	158980		llévame otra vez al aeropuerto y esta noche te la meneas.
+158980	161300		Tú mismo. ¿Qué eliges?
+161300	165180		Hola, chicos.
+165180	169500		Miren esta habitación. Se lo juro, es uno de mis hoteles favoritos de la ciudad.
+169500	171800		Vengo todo el tiempo.
+171800	174580		Vaya, conoces muy bien la ciudad para ser de fuera.
+176380	178944		Oye, pensaba que podríamos aprovechar bien la habitación,
+178944	181580		saltarnos la cena e ir directos al aplauso de nalgas.
+181580	183900		Qué asco. ¿Crees que soy prostituta?
+183900	185040		Eh,
+185040	187040		¿tú crees que eres prostituta?
+187040	189720		Te lo pregunto a ti. ¿Me estás llamando puta?
+189720	192320		No sé. Eh, puede.
+192320	193520		Ooh.
+192460	195400		¿Me llamas fulana? ¿Es una pregunta trampa?
+195940	199880		Pues le pregunté a este tío si creía que soy una puta, y me dijo: "No sé.
+199880	202200		Puede". O sea, ¿esto está pasando?
+202960	207600		Publicar. Para tu información, no soy una puta, ¿vale?
+207600	209420		Soy influencer.
+209420	210940		Soy creadora de contenido.
+210940	215620		Con lo que cuesta esta habitación, pensé que lo del aplauso de nalgas se daba por hecho.
+215620	218960		Si me pagaste el vuelo solo para follar, eso es trata de personas.
+218960	220280		Lo sabes, ¿no?
+220280	222300		Estoy confundido. Hablábamos por Peekhole.
+222300	225940		Dijiste que si te pagaba el vuelo, me dejarías partirte ese culo.
+225940	227500		Y es cita textual.
+227500	229000		Ah, no era yo.
+229000	230740		Era mi chatbot de IA.
+231240	232040		¿Tu qué?
+232040	236060		Era un bot. ¿Crees que tengo tiempo de chatear con todos los de mi Peekhole?
+236060	237260		Pfff.
+236140	238480		Hoy en día todas las chicas usan bots.
+238480	240800		Espera, ¿un bot me prometió el coño?
+240800	243220		Sí. Voy a tener que hacer que deje de hacer eso.
+243220	245200		Venga, vamos a cenar. Me muero de hambre.
+245200	248820		Ya hice la reserva.
+248820	250666		Tyrone.
+@fe563923	tv	6550	1920x1080		The Tyrone Show — episode 2, part 2: the dinner she can't afford
+20	2140		Qué bien que hayamos venido aquí.
+2140	6280		Toda la comida del sitio al que querías ir era... Joder, esto es... totalmente impublicable.
+6280	9220		Fuera de aquí con esa mierda.
+9220	11520		¿E-es, es ese el precio? ¿Qué coño?
+11520	12720		Eh...
+13120	16991		Chicos, estoy aquí con un tío que sé que tiene hambre,
+16991	19980		porque oigo cómo le rugen las tripas, pero no quiere comer.
+19980	23500		No puedo pagar esto. Esta comida cuesta más que mi alquiler.
+23500	26920		Dios mío, odio hablar con hombres sin propiedades.
+26920	29900		¿Ves? Por eso no tienes patrimonio familiar.
+29900	33059		Compré mi primera propiedad el año pasado, cerca del centro.
+33600	36940		Espera, ¿vives aquí? Tía, dijiste que vivías en Los Santos.
+36940	40760		No, dije que me tenían que pagar el vuelo desde Los Santos.
+40760	42080		Estaba visitando a un amigo.
+42080	44300		¿O sea que pagué la mitad del viaje de otro tío?
+44300	47580		¿Y por qué coño me gasté todo ese dinero en un hotel si tienes casa aquí?
+47580	51800		Eh, porque querías follar, y yo merezco unas vacaciones en casa.
+51800	54820		Vacaciones en... joder, ya lo he oído todo.
+54820	57440		Vale, vale. ¿Entonces cuándo vamos a follar?
+57440	59380		La tengo dura y estoy listo.
+59380	62780		Eh, eh, oh, ese es Dillon Ezekiel Mack Jr.
+63360	64560		¿Mmm?
+63400	66400		Dios mío, chicos, D-Mack está a un par de metros de mí.
+66400	69660		¿Qué opinan? ¿Dejo plantado al tío con el que estoy e intento liarme con
+69660	71740		Dillon?
+71740	74280		¿Qué? Eh, no lo dirás en serio.
+74280	77360		Vale, cambio de planes. No vas a follar.
+77360	80360		Esta noche, seguro que le doy este culo a D-Mack.
+80360	81600		¿Estás de coña?
+81600	86080		Sé que estás decepcionado y quiero llegar a un acuerdo justo, porque, la verdad,
+86080	91500		necesito tu ayuda. Tengo que hacer contenido con D-Mack, así que necesito que seas mi DP.
+91500	94680		¿Doble polla? Vale, ahora sí nos entendemos.
+94680	96940		No, DP.
+96940	99160		¿Doble penetración? O sea, no sé.
+99160	102040		No pensaba compartir, pero, joder, supongo que es mejor que nada.
+102040	103240		Pero oye... Uf
+102740	104840		... que no se nos toquen las bolas ni nada.
+104840	108380		Director de fotografía. El cámara, idiota.
+108380	111520		Quédate y grábanos a D-Mack y a mí unos 20 minutos como mucho.
+111520	113800		Yo pago la cena, y tú no tienes que pagarme el vuelo de vuelta.
+113800	117060		Vale, sí, eso... Joder, porque vives aquí.
+117060	119420		Y no, también pagas el hotel.
+119420	120620		Ni hablar.
+120120	121840		Pues entonces me quedo yo ahí esta noche.
+121840	124720		Vale, yo estaré follándome a D-Mack en su mansión de 10 dormitorios.
+124720	128900		Espera, espera, espera. Escucha: cinco minutos de fotos, y al menos me la chupas.
+128900	129740		No.
+129740	131200		Una paja y te toco una teta.
+131200	132820		Mmm, no.
+132820	136540		Tía, me he gastado más de 1.000 dólares en tu puto culo, ¿y ni siquiera puedo tocar una teta?
+136540	137740		Mmm.
+136800	138440		Maldita sea, debí hacerle caso a Mo.
+139520	141900		Mierda, Mo, me había olvidado de la maldita apuesta.
+141900	143440		Esto me va a salir todavía más caro.
+144340	146280		Joder, qué vergüenza.
+147040	151140		Vale, cinco minutos, pero tienes que hablar con mi amigo Mo y decirle que follamos.
+151140	152340		Uf,
+152560	153760		trato hecho.
+158480	162120		Hola, Mo, solo quería decirte que dejé que Tyrone me... Eh, Mo
+162120	163940		... y fue supermorboso.
+163940	164780		Sí, más te vale tener mi dinero.
+164780	165760		Vale, chao.
+165760	169340		Un momento. ¿Qué coño estoy haciendo?
+169340	170440		¿Salió bien?
+169940	171140		Hecho.
+170440	172240		Espera, espera. ¿Se...? ¿Cómo se me ve el culo...? Sí, ya está
+172240	173800		... con esta luz? Uh, vale.
+173800	175000		Hecho.
+175580	177000		Sí, hecho, tranquila.
+177520	180360		Voy a recuperar lo mío. A mí nadie me toma el pelo.
+181160	183280		Ajá. Uh.
+183280	185760		Eh, Tyrone, necesitamos otra foto aquí.
+185760	186960		Patata.
+186380	187620		Tyrone.
+187620	191940		Sí, que te jodan, mentirosa. Chao.
+191940	193860		Me llevo esta mierda de coche. Sí.
+194580	195780		Nos vemos.
+194880	196080		Tyrone.
+196440	199800		Tyrone, muerto de hambre de mierda, vuelve aquí.
+199800	200660		Eh, Mo.
+200660	202040		Joder.
+202040	204260		Eh, Mo, necesito que me pases esos cien por Buckme, bro.
+204260	206060		Joder, vale, tío.
+206060	210840		Ahí tienes. Tío, no me creo que te la tiraras, con lo buena que estaba.
+210840	212800		Pfff, sí, ya.
+212800	214200		Los he tenido mejores.
+214200	217720		El colega Tyrone. Tyrone, Tyrone.
+@0adaad4f	tv	5626	1920x1080		Where Does It Hurt? — episode 1: Yarelis's first day
+100	2200		Emergency.
+2200	5000		Paging Dr. Beat. Emergency.
+15440	22360		Doctor, I've got this feeling deep inside of me, deep inside of me.
+23340	30460		Ow. I just can't control my feet when I hear the beat, when I hear the beat.
+31640	38800		Hey, Doctor, could you give me something to ease the pain, to ease the pain?
+39480	40760		I just don't know,
+41800	43000		don't know,
+43860	45880		how I'm gonna deal with you.
+45880	47320		Doc, Doc, Doc, Doc, Dr.
+47320	48980		Beat. I just don't know,
+49880	51280		don't know.
+52060	53980		Won't you help me, Dr. Beat?
+53980	55520		Doc, Doc, Doc, Doc, Dr.
+55520	56920		Beat. Won't you help me, Dr. Beat? Doc, Doc, Doc, Doc, Dr.
+56920	58120		Beat.
+60000	62200		Llego tardísimo. Llego tardísimo.
+62200	63400		Ay.
+64480	65680		Ay, au.
+65100	67280		Oh.
+67280	68200		Ay.
+68200	69120		Perdón.
+69120	70240		Carajo.
+70240	72460		Yo, yo, yo perdí una lentilla en el club.
+72460	73680		No, no, no, no, no, estoy bien.
+73680	74880		¿Está...? Uf.
+74080	76380		Dios mío, ¿ya es esa hora?
+76380	78000		Tengo que irme, o sea, ya mismo.
+78000	79720		Llego tardísimo a mi entrevista con el Dr.
+79720	81260		Domingo Dominguez.
+81260	83540		O sea, ¿quién se llama así?
+84300	85700		Eso digo yo.
+87000	88840		Usted, c-claro.
+88840	95180		Justo lo que necesita este hospital: otra doctora que llega directa del club.
+95180	97400		Me gusta tu elección de vodka.
+97400	99540		Te lo huelo en el aliento.
+99540	103260		Quítate ese maquillaje y ponte un uniforme.
+103260	104200		Vale.
+104200	106540		Te veo en mi despacho.
+107420	108620		Mmm-hmm.
+110120	112560		Vaya, soy una idiota.
+112560	115820		¿Cómo demonios voy a limpiar este reguero?
+115820	124980		Como dice el viejo dicho, eh, eh, quien, quien no agarra trapo se resbala en su charco de sopa.
+134320	138620		Bueno, lo admito, tu currículum es mejor de lo que pensaba.
+138620	140340		Así que te hago una pregunta, señorita
+140340	141460		Yarelis.
+140900	142100		Mmm-hmm.
+141460	147160		¿Por qué alguien como tú, con un título de Medicina tan elegante, querría trabajar en el
+147160	148760		hospital La Última Opción?
+148760	152020		Pues, doctor, me apasiona tan... Pero si es mi perra, Yarelis.
+152020	152820		Ah.
+152820	154200		Ven aquí.
+154200	155220		Ya lo sabes, perra.
+155220	157480		Nadie dice eso. Eh, eh, ay, ay, ay, ay, ay.
+157480	160520		Enfermera Laurel, esta es una entrevista formal.
+160520	161580		Salga, por favor.
+161580	163960		Joder, ¿no puedo saludar a mi amiga un momentito?
+163960	166280		Nos conocemos de toda la vida.
+166280	167460		Fuera,
+167460	168320		ya.
+167980	169180		Ay.
+168320	170780		A no ser que quiera que publique también una oferta para su puesto.
+170780	172780		Perdone a mi amiga, Dr. Dominguez.
+172780	175280		Tiene un gran corazón, y una boca más grande cuando se emociona.
+175280	176480		Mmm-hmm.
+175340	176720		A ver, ¿qué estaba diciendo?
+176720	178400		Dios mío, joder.
+178400	179600		¿Qué pasa, nena?
+180100	181540		Suzette está en Urgencias.
+181540	183320		¿Puedo ir?
+184100	185300		Uf.
+@83d39a8e	tv	11043	1920x1080		Where Does It Hurt? — episode 2: the rabid-iguana coma
+0	1500		Ay.
+1500	3959		Ay, nena.
+3959	4320		Mmm-hmm.
+4080	5200		No.
+4320	5200		Ay.
+5200	8460		Por favor.
+8460	12460		Pues es una mordedura de iguana con rabia, y
+13120	14680		la ha dejado en coma.
+14680	19580		Tía, está inconsciente por una mordedura de iguana con rabia.
+19580	23480		Se cayó de un árbol, le mordió el hombro y desde entonces está en coma.
+24240	26980		Ni se te ocurra dejarme, Suzette Marie Hernandez.
+26980	30840		¿Me dejaste tú cuando fuimos a Shell Shell Beach y me picó una medusa,
+30840	34620		y no podías mear encima porque estabas deshidratada, así que buscaste a un adolescente cualquiera para que meara?
+35200	38080		No. Nos queda muchísima vida juntas.
+38080	39280		Por favor.
+38380	41620		Me llegó el chisme de que estabas aquí, Yarelis.
+41620	42820		Andreina.
+42400	46760		Gracias por la ayuda, pero esta es mi paciente.
+46760	49200		Tanto tiempo. Me alegro de verte.
+49200	50400		Ay.
+49560	52860		Suzette tiene suerte de que la cuides tú.
+52860	56420		Siempre fuiste la mejor de la clase de higiene de orinales en Polytech E College.
+56420	62740		Los buenos tiempos: yo sobornando a los profesores y tú restregándome que no te hacía falta.
+62740	63940		¿Qué?
+63040	66480		Toda esa amabilidad falsa es porque te da envidia... No
+66480	69660		... que yo venga de una familia con mucho dinero.
+69660	72560		Vine lo antes que pude. ¿Cómo está la paciente?
+72560	74660		¿Está intubada a tres sobre 80?
+74660	80080		Sí, y le di 50 cc de prisuprololamina, pero no funciona.
+80080	82520		Perdón.
+82520	84320		Creo que me estoy resfriando.
+84920	86120		Resfriando.
+86800	89040		¿Frío? Espera un segundo.
+90060	93340		¿Dijiste que a Suzette la mordió una iguana?
+93340	95380		Sí. ¿Por qué?
+95380	99060		Eso significa que podría tener el síndrome de la iguana congelada.
+99060	107500		Esa mordedura le convirtió el sistema inmune en una licuadora rota sin tapa. A mi primo le pasó.
+107500	109640		Se desmayó por una mordedura de lagarto.
+109640	113340		Nos olvidamos de él, lo dejamos fuera con el frío y se le congeló la rabia.
+113340	115480		Por la mañana, bam, estaba como nuevo.
+115480	119020		A lo mejor podemos recrear en Suzette lo que le pasó a mi primo.
+119020	123380		¿Es el mismo primo al que electrocutaste cuando derramaste una copa en su mesa de DJ?
+123380	125540		¿Electrocutaste?
+126940	129159		Creo que la entrevista se acabó, Dra.
+129159	132720		Gomez. Vuelva al club, que es su sitio.
+133580	135540		Su paciente, enfermera Bocaterra.
+139980	142900		Lo logré, Andreina.
+142900	144360		Está entrando en calor. Es su voluntad.
+146660	149380		Ayuda, por favor.
+149380	152380		Es el amor de mi vida.
+152380	154860		Vamos.
+158360	160780		Yo solo sé de orinales.
+160780	161980		Espérate.
+162700	166920		¿La cafetería tiene cámara frigorífica?
+166920	169340		Sí. ¿Por qué?
+170840	176360		¿Por qué? Hipotermia terapéutica anfibia.
+180980	186800		¿O sea, enfriar la rabia de lagarto?
+186800	188540		Exacto.
+195780	196980		Treinta y cinco,
+197960	199160		treinta y seis,
+200260	201460		treinta y siete.
+205400	206600		Treinta y ocho.
+210700	212200		No, no, no.
+213200	215640		Ay.
+215640	216840		Está viva.
+216200	218020		Dios mío, Suzette.
+218020	219420		Ay, nena.
+219920	222200		Literalmente me has salvado.
+222200	223400		Oh.
+222680	223880		Estaba, o sea,
+224280	225320		muertísima.
+225320	226140		Dios mío.
+226140	228140		Por cierto, el cielo es superraro.
+228140	231200		Los ángeles van todos desnudos, con todo al aire.
+232600	235760		Parece que vuelves a ser la de siempre.
+237100	238860		Sí.
+239940	242680		No quiero que veas a nadie desnudo menos a mí, ¿vale?
+251280	254620		No me importa que casi mataras a tu primo.
+254620	259540		Necesitamos más doctoras como tú en el hospital La Última Opción.
+259540	261020		¿Puedes empezar mañana?
+261679	263900		Claro que sí, jefe.
+264540	267120		Puedes llamarme Dr.
+267120	268960		Domingo Dominguez.
+268960	269800		Oh.
+269800	272180		Un nombre curioso, ya lo sé.
+272180	275980		Ah, hola.
+275980	277700		Es el guardia de seguridad.
+277700	281960		Director de seguridad. Ah, veo que Suzette está mejor.
+281960	284100		Bueno, pero el mérito no es mío.
+284100	286900		Fue todo cosa de mi amiga Yarelis.
+286900	288100		Vaya.
+289260	290520		Mira quién es,
+292060	293620		Yarelis Gomez.
+293620	295440		Juan Carlos.
+295440	296840		¿Tú eres el segurata?
+296840	297640		Director de seguridad.
+297640	298840		Vale.
+298200	303100		E-en fin, después de que me plantaras en el baile, canalicé todo ese machismo tóxico en una placa y una pistola.
+303100	306860		Perdona. Hola, mi amor.
+306860	310380		Reservé mesa en la Churrasquería de la High Society.
+310380	313920		¿Un asador de lujo? Creía que eras más de comida para llevar.
+313920	316460		Ay, Yarelis, algunos tenemos clase.
+317220	321449		Me estaba acordando... Puede que ahora trabajes en el hospital La Última Opción,
+321449	324480		pero los turnos los controlo yo.
+324480	327760		Así que, oh, empiezas en el turno de noche.
+327760	330740		Ven, mi amorcito.
+330740	333440		Quiero pagar de más por un puré de papas.
+335800	340000		Enhorabuena por entrar en el hospital La Última Opción, Yarelis,
+340660	342400		y bienvenida otra vez a Vice City.
+342400	349980		Supongo que el turno de noche es una fiesta donde los chupitos vienen en jeringas.
+350580	356060		Camarón que se duerme se lo lleva la corriente.

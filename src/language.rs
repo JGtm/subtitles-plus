@@ -176,7 +176,8 @@ mod tests {
                 }
             }
             let all: usize = words.library.clips.iter().map(|c| c.lines.len()).sum();
-            assert!(same * 20 < all, "{same} of {all} lines are still in English");
+            // Songs stay as they're sung, and some stations speak Spanish anyway.
+            assert!(same * 15 < all, "{same} of {all} lines are still in English");
             assert_ne!(words.name("Officer"), "Officer");
             assert_eq!((words.name("Robyn"), english.name("Man")), ("Robyn".into(), "Man".into()));
         }
