@@ -695,6 +695,7 @@ impl Source for Game {
                 up: up.contains(&entry[0]),
                 ms: since.saturating_sub(waits),
                 left_ms: entry[ENTRY_MS].saturating_sub(since),
+                asked_ms: since,
             })
         };
         // The first screen, or another one by now. That can be none.

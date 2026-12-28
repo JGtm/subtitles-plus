@@ -173,6 +173,16 @@ static void game_lines(int state) { // the game's own subtitles for a video: one
     static uint32_t data[3] = {0x1234, 0}; static struct { float at; int kind; uint64_t pad; void *data; } e[2] = {{0, 7}, {4.5f, 0x1e}}; static void *events[2] = {&e[0], &e[1]}; static uint8_t text[0x40];
     *(float *)&data[2] = 3.5f; e[1].data = data; *(void **)(text + 0x20) = events; *(uint16_t *)(text + 0x28) = 2; *(uint32_t *)(movie + 0x528) = state; *(void **)(movie + 0x530) = text; }
 
+static Bink *channel; static double channel_from; static int channel_asked; // another channel of that TV: muted, but it runs on and still asks for its lines, one of them from 3 s to 7 s
+static void other_channel(const char *dir, const char *name, double from) {
+    static uint32_t data[3] = {0x1234, 0}; static struct { float at; int kind; uint64_t pad; void *data; } e = {3, 0x1e}; static void *events[1] = {&e}; static uint8_t text[0x40], its_player[0x300]; uint8_t *m = movie + MOVIE;
+    Bink *b = video.b; double was = video.from; open_video(dir, name, 900, 1920, 1080, from); channel = video.b; channel_from = video.from; video.b = b; video.from = was; channel_asked = 0;
+    memcpy(m, movie, 0x500); *(uint8_t **)(m + 8) = its_player; *(void **)(its_player + 0x50) = channel; for (int i = 0; i < 32; i++) *(float *)(m + 0x10 + i * 0x14 + 16) = -100;
+    *(float *)&data[2] = 4; e.data = data; *(void **)(text + 0x20) = events; *(uint16_t *)(text + 0x28) = 1; *(uint32_t *)(m + 0x528) = 3; *(void **)(m + 0x530) = text; }
+static void channel_goes_on(void) { double at = now() - channel_from; channel->frame = (uint32_t)(at * 30) + 1;
+    if (at >= 3 && at < 7 && !channel_asked) { channel_asked = 1; ask("~s~This is what the other channel says.", VIDEO, *(uint32_t *)(movie + 0x10), (uint32_t)((7 - at) * 1000), 0); } }
+static void close_channel(void) { Bink *b = channel; channel = 0; memset(movie + MOVIE, 0, MOVIE); bink_sent++; ((void(WINAPI *)(Bink *))G64(CLOSE_SLOT))(b); }
+
 static void (*frame)(int); static uint8_t *queue; static int paused;
 static void show(void) { static char last[2048] = "?"; char s[2048] = "", late[40] = ""; // with how long ago something began
     for (int i = 0; queue && i < 3; i++) { uint8_t *p = queue + 0x30 + 0x18 * i; if (*(uint32_t *)(p + 12)) { strcat(s, " | "); strcat(s, *(char **)p); } }
@@ -184,7 +194,7 @@ static void wait(double seconds) { double end = now() + seconds, f = now(); MSG 
         while (PeekMessageA(&m, 0, 0, 0, PM_REMOVE)) DispatchMessageA(&m);
         if (video.b && !paused) { uint32_t n = (uint32_t)((now() - video.from) * 30) + 1; video.b->frame = n < video.b->frames ? n : video.b->frames; }
         for (int i = 0; i < STREAMS; i++) while (radios[i].on && !paused && now() >= radios[i].next && !(i >= RADIOS && starts[i - RADIOS] && radios[i].at > 4)) { send_packet(i); if (radios[i].at == radios[i].end) i < RADIOS ? hang_up(i - CALL_STREAM) : quiet(i - RADIOS); }
-        if (now() - f >= .016) { double passed = now() - f; f = now(); if (!paused) { clocks(passed); if (people) sounds_go_on(); if (movie) movie_goes_on(); if (line) show_wishes(); if (frame) frame((int)(passed * 1000 + .5)); } show(); }
+        if (now() - f >= .016) { double passed = now() - f; f = now(); if (!paused) { clocks(passed); if (people) sounds_go_on(); if (movie) movie_goes_on(); if (channel) channel_goes_on(); if (line) show_wishes(); if (frame) frame((int)(passed * 1000 + .5)); } show(); }
         Sleep(1); } }
 static void pause(int on) { paused = on; img[0x0abbe2e0] = on; manager[0xff9] = on; for (int i = 0; i < STREAMS; i++) radios[i].next = now(); }
 static LRESULT CALLBACK wp(HWND h, UINT m, WPARAM w, LPARAM l) { return DefWindowProcA(h, m, w, l); }
@@ -236,6 +246,7 @@ int main(int argc, char **argv) { // game.exe <mod.asi> <lines|videos|street|cha
         SAY("again, and this time the game has a line of its own from 4.5 s to 8 s"); open_video(dir, "PROMO_TIME.bk2", 2350, 1920, 1080, 2); *(void **)(movie_player + 0x50) = video.b; tv_box = "The game: But this, ladies and gentlemen, could be the hardest role of his life."; game_lines(1); wait(1); game_lines(3); wait(8.1);
         SAY("once more, but it leaves that line out"); tv_box = 0; video.from = now() - 3; wait(6.5);
         SAY("the same with another first screen"); tv_shows(0, 0); tv_first = 0; tv_shows(1, 0); video.from = now() - 3; wait(6.5);
+        SAY("the same after changing the channel, while the other one runs on"); other_channel(dir, "ad_eag", 1); video.from = now() - 3; wait(7); close_channel();
         SAY("somebody talks meanwhile"); video.from = now() - 3; wait(1); line("~HC_0x00000333~Zach:~s~ Turn that off.", 1500); wait(5.5);
         SAY("and if we can't find out what it wants"); up.bins = 1000; video.from = now() - 3; wait(4); up.bins = BINS;
         SAY("nothing shows it anymore"); tv_shows(0, 0); wait(1); close_video();

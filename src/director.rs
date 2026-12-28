@@ -376,7 +376,7 @@ mod tests {
         }
         /// The game would like to have line 7 on screen, or has it there.
         fn wants(&mut self, up: bool, ms: u32, left_ms: u32) {
-            self.wishes = Some(vec![Wish { number: 7, text: "Hi.".into(), up, ms, left_ms }]);
+            self.wishes = Some(vec![Wish { number: 7, text: "Hi.".into(), up, ms, left_ms, asked_ms: ms }]);
         }
     }
 

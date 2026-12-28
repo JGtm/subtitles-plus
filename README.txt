@@ -1,4 +1,4 @@
-SUBTITLES PLUS 1.0.0
+SUBTITLES PLUS 1.0.1
 More subtitles for GTA VI: radio, podcasts, TV, phone videos, police radio and
 people in the street, in the game's own subtitle style.
 

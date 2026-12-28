@@ -22,6 +22,9 @@ const MUTED: f32 = -60.0;
 const LEEWAY: f32 = 2.0;
 /// How often to ask for the game's own lines until it has loaded them.
 const ASK: Duration = Duration::from_millis(500);
+/// The end of a text that the game asks for is this close to the end of the
+/// line it stands for, in ms. In a real game it was 40 or less.
+const CLOSE: u32 = 500;
 
 /// Where a video plays.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -52,6 +55,8 @@ pub struct Wish {
     /// can.
     pub ms: u32,
     pub left_ms: u32,
+    /// How many ms ago the game asked for it.
+    pub asked_ms: u32,
 }
 
 /// What the game knows about an open video. `bink` is the player's handle.
@@ -59,7 +64,9 @@ pub trait Source {
     fn reading(&self, bink: usize) -> Option<Reading>;
     /// From when to when it has lines of its own; `None` until they're loaded.
     fn lines(&self, bink: usize) -> Option<Vec<(u32, u32)>>;
-    /// Those it would like to have on screen now; `None` if we can't tell.
+    /// Those it would like to have on screen now; `None` if we can't tell. All
+    /// we know is which TV they're from, so on a TV with several channels there
+    /// may be some of the others'.
     fn wishes(&self, bink: usize) -> Option<Vec<Wish>>;
 }
 
@@ -85,6 +92,14 @@ impl Playing {
     }
 }
 
+/// How far a text is from the nearest line of a video that is at `ms`: at its
+/// end, and at both ends together.
+fn misses(wish: &Wish, ms: u32, lines: &[(u32, u32)]) -> Option<(u32, u32)> {
+    let (from, to) = (ms.saturating_sub(wish.asked_ms), ms.saturating_add(wish.left_ms));
+    let miss = |&(start, end): &(u32, u32)| (to.abs_diff(end), to.abs_diff(end).saturating_add(from.abs_diff(start)));
+    lines.iter().map(miss).min_by_key(|miss| miss.1)
+}
+
 struct Open {
     bink: usize,
     path: String,
@@ -106,6 +121,9 @@ pub struct Screens {
     open: Vec<Open>,
     /// Handle of the one the player hears.
     current: Option<usize>,
+    /// Numbers of the texts the game asks for on the TV, and which video each
+    /// belongs to, if any. Found out once: a pause can shift the two clocks.
+    owners: Vec<(u32, Option<usize>)>,
     /// Paths and places that are in the log already.
     noted: HashSet<String>,
     /// Lines for the log. The game's own threads shouldn't wait for a file.
@@ -152,6 +170,36 @@ impl Screens {
     /// The game is paused. Videos stand still now, and none of them is over.
     pub fn wait(&mut self, now: Instant) {
         self.open.iter_mut().for_each(|o| o.moved = o.moved.map(|_| now));
+    }
+
+    /// Drops the texts of the TV's other channels. Those run on, muted, and the
+    /// game goes on asking for their lines; only the times tell them apart.
+    fn only_its_own(&mut self, bink: usize, now: Instant, game: &impl Source, wishes: &mut Vec<Wish>) {
+        self.owners.retain(|(number, _)| wishes.iter().any(|wish| wish.number == *number));
+        if wishes.iter().any(|wish| !self.owners.iter().any(|(number, _)| *number == wish.number)) {
+            let mut channels = Vec::new();
+            for o in &mut self.open {
+                if o.theirs.is_none() && o.asked.is_none_or(|t| now.saturating_duration_since(t) >= ASK) {
+                    o.asked = Some(now);
+                    // It may have none only because it isn't on a TV yet.
+                    o.theirs = game.lines(o.bink).filter(|lines| !lines.is_empty()).map(Arc::from);
+                }
+                if let (Some(lines), Some(reading)) = (&o.theirs, game.reading(o.bink)) {
+                    channels.push((o.bink, reading.ms, lines.clone()));
+                }
+            }
+            for wish in wishes.iter() {
+                if self.owners.iter().any(|(number, _)| *number == wish.number) {
+                    continue;
+                }
+                let near = channels.iter().filter_map(|(b, ms, lines)| Some((misses(wish, *ms, lines)?, *b)));
+                // If two are equally near, it's the one that the player hears.
+                let owner = near.filter(|(miss, _)| miss.0 <= CLOSE).min_by_key(|(miss, b)| (miss.1, *b != bink));
+                self.owners.push((wish.number, owner.map(|(_, b)| b)));
+            }
+        }
+        // What is on screen is up to the game.
+        wishes.retain(|wish| wish.up || self.owners.contains(&(wish.number, Some(bink))));
     }
 
     /// The one video that the player hears now: what is on the phone if there
@@ -216,7 +264,7 @@ impl Screens {
         }
         let current = best.map(|(_, i)| self.open[i].bink);
         let changed = std::mem::replace(&mut self.current, current) != current;
-        let playing = best.map(|(away, i)| {
+        let mut playing = best.map(|(away, i)| {
             let o = &mut self.open[i];
             let (clip, ms) = (o.clip.unwrap_or_default(), o.ms.unwrap_or_default());
             let title = &library.clips[clip as usize].title;
@@ -235,6 +283,9 @@ impl Screens {
             let wishes = if theirs.is_empty() { None } else { game.wishes(o.bink) };
             Playing { clip, ms, theirs, wishes }
         });
+        if let (Some(bink), Some(wishes)) = (current, playing.as_mut().and_then(|p| p.wishes.as_mut())) {
+            self.only_its_own(bink, now, game, wishes);
+        }
         notes.into_iter().for_each(|n| self.note(n));
         playing
     }
@@ -251,14 +302,16 @@ mod tests {
     struct Fake {
         videos: RefCell<HashMap<usize, Reading>>,
         lines: RefCell<Option<Vec<(u32, u32)>>>,
+        /// Those of one video, if they aren't the same for all.
+        others: HashMap<usize, Vec<(u32, u32)>>,
         wishes: Vec<Wish>,
     }
     impl Source for Fake {
         fn reading(&self, bink: usize) -> Option<Reading> {
             self.videos.borrow().get(&bink).copied()
         }
-        fn lines(&self, _: usize) -> Option<Vec<(u32, u32)>> {
-            self.lines.borrow().clone()
+        fn lines(&self, bink: usize) -> Option<Vec<(u32, u32)>> {
+            self.others.get(&bink).cloned().or_else(|| self.lines.borrow().clone())
         }
         fn wishes(&self, _: usize) -> Option<Vec<Wish>> {
             Some(self.wishes.clone())
@@ -371,7 +424,7 @@ mod tests {
     fn asks_for_the_games_own_lines_until_it_has_them() {
         let mut r = Room::new();
         r.screens.opened(0x10, "tv/a".into(), None);
-        r.game.wishes = vec![Wish { number: 5, text: "Hi.".into(), up: false, ms: 0, left_ms: 900 }];
+        r.game.wishes = vec![Wish { number: 5, text: "Hi.".into(), up: true, ms: 0, left_ms: 900, asked_ms: 0 }];
         let theirs = |r: &mut Room| {
             r.at(&[(0x10, TV)]);
             r.at(&[(0x10, TV)]);
@@ -386,8 +439,44 @@ mod tests {
     }
 
     #[test]
+    fn leaves_out_the_other_channels_of_a_tv() {
+        let mut r = Room::new();
+        r.screens.opened(0x10, "tv/a".into(), None);
+        r.screens.opened(0x20, "tv/b".into(), None);
+        // One we have no text for can be on another channel too.
+        r.screens.opened(0x30, "tv/unknown".into(), None);
+        r.game.others =
+            [(0x10, vec![(1000, 3000), (50_000, 53_000)]), (0x20, vec![(1200, 4000)]), (0x30, vec![(1100, 2500)])]
+                .into();
+        let muted = Place::World { meters: 5.0, decibels: -100.0 };
+        let [on_a, on_b] = [[(0x10, TV), (0x20, muted), (0x30, muted)], [(0x10, muted), (0x20, TV), (0x30, muted)]];
+        assert_eq!(r.at(&on_a), Some((1, 1297)));
+        // All three at 1297 ms: what each of them asked for when it was due, a
+        // frame late, and what a channel that's gone by now had asked for.
+        let wish = |number, start: u32, end: u32| {
+            let asked_ms = 1297_u32.saturating_sub(start + 33);
+            Wish { number, text: "Hi.".into(), up: false, ms: asked_ms, left_ms: end - 1297, asked_ms }
+        };
+        r.game.wishes = vec![wish(1, 1000, 3000), wish(2, 1200, 4000), wish(3, 1100, 2500), wish(4, 1000, 9000)];
+        let mut hears = |places: &[(usize, Place)], ms: u32| {
+            for (bink, place) in places {
+                r.game.videos.borrow_mut().insert(*bink, Reading { ms, place: *place });
+            }
+            r.now += Duration::from_millis(20);
+            let playing = r.screens.look(r.now, &r.library, &r.settings, &r.game).unwrap();
+            (playing.clip, playing.wishes.unwrap().iter().map(|w| w.number).collect::<Vec<_>>())
+        };
+        // The first look at them comes at the very time they were made for.
+        assert_eq!(hears(&on_a, 1297), (1, vec![1]));
+        // Changing the channel, there and back; and the clocks may drift apart.
+        assert_eq!(hears(&on_b, 1330).0, 2);
+        assert_eq!(hears(&on_b, 1363), (2, vec![2]));
+        assert_eq!(hears(&on_a, 2400), (1, vec![1]));
+    }
+
+    #[test]
     fn believes_what_is_on_screen() {
-        let wish = |number, text: &str, up| Wish { number, text: text.into(), up, ms: 90, left_ms: 900 };
+        let wish = |number, text: &str, up| Wish { number, text: text.into(), up, ms: 90, left_ms: 900, asked_ms: 110 };
         let wishes = Some(vec![wish(1, "Buy one now!", false), wish(2, "Or two.", false), wish(3, "Bye.", true)]);
         let mut playing = Playing { clip: 1, ms: 0, theirs: [].into(), wishes };
         let up = |p: &Playing| p.wishes.iter().flatten().map(|wish| wish.up).collect::<Vec<_>>();
