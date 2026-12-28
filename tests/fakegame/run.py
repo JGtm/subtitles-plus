@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End to end under Wine: run.py <release .asi> <wine prefix> <game|videos|street|chase|menu|lost|refused|old|late>.
+"""End to end under Wine: run.py <release .asi> <wine prefix> <game|videos|street|chase|menu|lost|refused|old|late|language>.
 Needs mingw, Wine and Xvfb.
 
 game: with ViceHook, prints every change in the subtitle box. Two more copies of the mod have to stay out of it, one of
@@ -8,7 +8,7 @@ taxi's radio.
 videos: the same for TVs and the phone. street: for people around the player. chase: for the police radio and what the
 police shout. menu: changes the settings in a stand-in for VISE's menu, and starts the game again to see if they're
 still there. With VISE_MENU=<vise-menu.asi of your own VISE>, the log says whether that takes the page. lost: when the
-list of people isn't where it was.
+list of people isn't where it was. language: the game changes its language, and somebody chooses one in the menu.
 The others end up with our window and take pictures of it. refused: a ViceHook that turns lines down after the first two. old: one without the subtitle calls.
 late: one that only turns up at the end. They can run side by side.
 With "-native" behind it (game-native, street-native), the game is the one of Tequila's native version."""
@@ -107,6 +107,15 @@ def data(out):
     halves = [half for call in POLICE for half in call[4:]]
     speech(out / "police.bin", [(*call[:4], (i * 2 + 2) << 16 | i * 2 + 1) for i, call in enumerate(POLICE)])
     (out / "police.txt").write_text("".join(f"{i}\t{half}\n" for i, half in enumerate(halves, 1)), encoding="utf-8")
+    # Some of it in Russian: the radio for real, one of the two halves of the calls, and no street.
+    ru, on, keep = out / "ru", False, []
+    ru.mkdir()
+    for l in (shipped / "ru" / "subtitles.txt").read_text(encoding="utf-8").splitlines():
+        on = int(l.split("\t")[0][1:]) in CLIPS if l.startswith("@") else on
+        keep += [l] * on
+    (ru / "subtitles.txt").write_text("\n".join(keep) + "\n", encoding="utf-8")
+    (ru / "police.txt").write_text("1\tПодозреваемый идёт пешком возле\n", encoding="utf-8")
+    shutil.copy(shipped / "ru" / "names.txt", ru)
     # "old" starts without one, as after an installation. The scenes are laid out for these distances.
     if name != "old":
         ini = default_ini.read_text(encoding="utf-8")
@@ -120,15 +129,15 @@ work.mkdir(parents=True)
 cc = ["x86_64-w64-mingw32-gcc", "-O1", "-Wall", "-static"]
 flags = {"refused": ["-DREFUSE"], "old": ["-DOLD"]}.get(name, [])
 (work / "street.h").write_text("".join(f'{{{line[0]}, {line[2]}, "{line[3]}"}},\n' for line in STREET + POLICE))
-subprocess.run(cc + ["-I", work, "-o", work / "game.exe", here / "game.c", "-lgdi32"], check=True)
+subprocess.run(cc + ["-I", work, f"-DSPANISH={joaat('es')}u", "-o", work / "game.exe", here / "game.c", "-lgdi32"], check=True)
 subprocess.run(cc + flags + ["-shared", "-o", work / "ViceHook.dll", here / "vicehook.c"], check=True)
 data(work / "plugins" / "SubtitlesPlus")
 shutil.copy(asi, work / "plugins" / "SubtitlesPlus.asi")
 if name == "menu" and (real := os.environ.get("VISE_MENU")):
     shutil.copy(real, work / "vise-menu.asi")
-elif name == "menu":
+elif name in ("menu", "language"):
     subprocess.run(cc + ["-shared", "-o", work / "vise-menu.asi", here / "menu.c"], check=True)
-display = f":{80 + ['game', 'videos', 'street', 'chase', 'menu', 'lost', 'refused', 'old', 'late'].index(name) + 10 * native}"
+display = f":{80 + ['game', 'videos', 'street', 'chase', 'menu', 'lost', 'refused', 'old', 'late', 'language'].index(name) + 10 * native}"
 # A prefix of its own, so that no other run's window can take the focus.
 own = work / "prefix"
 shutil.copytree(prefix, own, symlinks=True, ignore=lambda d, _: ["drive_c"])

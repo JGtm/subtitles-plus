@@ -3,6 +3,7 @@
 //! falls back to its own window) on a setup without VISE.
 
 use std::ffi::{CStr, c_char, c_int, c_void};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Mutex, MutexGuard, OnceLock, TryLockError};
 use std::time::Instant;
 
@@ -18,6 +19,20 @@ struct Api {
     subtitle: unsafe extern "C" fn(*const c_char, c_int) -> u32,
     clear: unsafe extern "C" fn(u32) -> c_int,
     wait: unsafe extern "C" fn(u32),
+    /// To ask one of the game's natives: which one, and its answer.
+    native: Option<(unsafe extern "C" fn(u64), unsafe extern "C" fn() -> *const u64)>,
+}
+
+/// LOCALIZATION::GET_CURRENT_LANGUAGE, by its name in VISE's list for 1.0.2.1.
+const GET_CURRENT_LANGUAGE: u64 = 0x397c_a033_246e_825a;
+/// How many frames go by before we ask again.
+const ASK: u32 = 60;
+/// What the game last said about its language, or this if it hasn't yet.
+static LANGUAGE: AtomicU64 = AtomicU64::new(NOTHING);
+const NOTHING: u64 = u64::MAX;
+
+pub fn language() -> Option<u32> {
+    u32::try_from(LANGUAGE.load(Ordering::Relaxed)).ok()
 }
 
 static STAGE: Mutex<Stage> = Mutex::new(Stage::new());
@@ -51,7 +66,18 @@ extern "C" fn script() {
     let Some(&(api, game)) = SCRIPT.get() else {
         return;
     };
-    loop {
+    for frame in (0..ASK).cycle() {
+        if frame == 0
+            && let Some((begin, call)) = api.native
+        {
+            // SAFETY: called from our registered script. This native takes
+            // nothing and says a number.
+            let answer = unsafe {
+                begin(GET_CURRENT_LANGUAGE);
+                call().as_ref().map(|answer| u64::from(*answer as u32))
+            };
+            LANGUAGE.store(answer.unwrap_or(NOTHING), Ordering::Relaxed);
+        }
         let _ = std::panic::catch_unwind(|| {
             let mut stage = match STAGE.try_lock() {
                 Ok(stage) => stage,
@@ -95,6 +121,12 @@ pub fn start(module: HMODULE, game: Game) -> Hook {
             subtitle: std::mem::transmute::<*const c_void, unsafe extern "C" fn(*const c_char, c_int) -> u32>(subtitle),
             clear: std::mem::transmute::<*const c_void, unsafe extern "C" fn(u32) -> c_int>(clear),
             wait: std::mem::transmute::<*const c_void, unsafe extern "C" fn(u32)>(wait),
+            native: find(c"nativeInit").zip(find(c"nativeCall")).map(|(begin, call)| {
+                (
+                    std::mem::transmute::<*const c_void, unsafe extern "C" fn(u64)>(begin),
+                    std::mem::transmute::<*const c_void, unsafe extern "C" fn() -> *const u64>(call),
+                )
+            }),
         };
         if SCRIPT.set((api, game)).is_ok() {
             std::mem::transmute::<*const c_void, Register>(register)(module, script);

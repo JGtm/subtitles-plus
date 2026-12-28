@@ -1,0 +1,12 @@
+# Subtitles Plus: the names it gives people itself, in Russian.
+#
+# Each line is a name in English, a tab and the name to show. Change the second one as you like.
+Dispatch	Диспетчер
+Helicopter	Вертолёт
+Police	Полиция
+Tower	Вышка
+Officer	Полицейский
+Woman	Женщина
+Man	Мужчина
+Jason	Джейсон
+Lucia	Люсия

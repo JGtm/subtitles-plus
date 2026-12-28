@@ -339,6 +339,17 @@ int main(int argc, char **argv) { // game.exe <mod.asi> <lines|videos|street|cha
         SAY("somebody has SubtitlesPlus.ini open"); char ini[600]; snprintf(ini, sizeof ini, "%.*sSubtitlesPlus\\SubtitlesPlus.ini", (int)(strrchr(argv[1], '\\') + 1 - argv[1]), argv[1]);
         HANDLE f = CreateFileA(ini, GENERIC_READ, FILE_SHARE_READ, 0, OPEN_EXISTING, 0, 0); if (f == INVALID_HANDLE_VALUE) printf("%s: %lu\n", ini, GetLastError()); press("Ads", 1); wait(1);
         SAY("and closes it"); CloseHandle(f); press("Station jingles", 1); wait(1); page(); puts("END"); return 0; }
+    if (!strcmp(argv[2], "language")) { // the game's language, which can change, and the one from the menu
+        HMODULE m = LoadLibraryA("vise-menu.asi"); if (!m) { puts("no menu"); return 5; }
+        void (*press)(const char *, int) = (void *)GetProcAddress(m, "testPress"); void (*speaks)(uint32_t) = (void *)GetProcAddress(GetModuleHandleA("ViceHook.dll"), "testLanguage");
+        put(player, -31, 97, 10); stand(0, -31, 95); wait(2); tune("radio_media_player"); play(0, 1233, 18.4);
+        const char *what[] = {"English", "the game goes over to Russian", "English from the menu", "the same as the game again", "Spanish, which isn't there", "a language nobody knows"};
+        for (int i = 0; i < 6; i++) { SAY("%s", what[i]);
+            uint32_t tongue[] = {0, 0xcf079985, 0, 0, SPANISH, 0x12345678};
+            if (tongue[i]) speaks(tongue[i]);
+            if (i == 2 || i == 3) press("Subtitle language", i == 2 ? 1 : -1);
+            wait(3); says(0, 2006); wait(2.6); call(0, 3001, IN_EARS); wait(2.6); quiet(0); }
+        puts("END"); return 0; }
     if (!strcmp(argv[2], "lost")) { // the list of people isn't where it should be
         G64(0x099fb640) = 0; for (int i = 0; i < 12; i++) { SAY("line %d", i + 1); play(i % 4, i % 2 ? 2001 : 2002, 0); wait(.6); } wait(1.5);
         SAY("one more"); play(0, 2006, 0); wait(5); puts("END"); return 0; }

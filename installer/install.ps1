@@ -93,7 +93,7 @@ try {
             if (Test-Path -LiteralPath $at) { Remove-Item -LiteralPath $at; $gone++ }
         }
         if ($theirs -and -not (Confirm-Yes 'Keep your settings?')) { $theirs | ForEach-Object { Remove-Item -LiteralPath (Join-Path $plugins $_) } }
-        $files | ForEach-Object { Split-Path -Parent (Join-Path $plugins $_) } | Select-Object -Unique |
+        $files | ForEach-Object { Split-Path -Parent (Join-Path $plugins $_) } | Select-Object -Unique | Sort-Object Length -Descending |
             Where-Object { $_ -ne $plugins -and (Test-Path -LiteralPath $_) -and -not (Get-ChildItem -LiteralPath $_ -Force) } |
             ForEach-Object { Remove-Item -LiteralPath $_ }
         Write-Host ''

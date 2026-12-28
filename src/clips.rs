@@ -3,6 +3,7 @@
 
 use std::collections::HashMap;
 use std::fmt;
+use std::sync::Arc;
 
 /// Milliseconds in one packet of the radio's Opus streams.
 pub const PACKET_MS: u32 = 20;
@@ -51,7 +52,7 @@ impl Kind {
     }
 }
 
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Line {
     pub start: u32,
     pub end: u32,
@@ -60,7 +61,7 @@ pub struct Line {
     pub text: String,
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct Clip {
     /// Our own number for it; for a video, the hash of its path.
     pub number: u32,
@@ -90,7 +91,7 @@ impl Clip {
 }
 
 /// How to know a video of the game's.
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Video {
     /// Index into the library's clips.
     pub clip: u32,
@@ -132,6 +133,7 @@ impl fmt::Display for BadFile {
     }
 }
 
+#[derive(Clone)]
 pub struct Library {
     /// Those of the radio, then the videos.
     pub clips: Vec<Clip>,
@@ -140,10 +142,10 @@ pub struct Library {
     pub stations: Vec<(u32, String)>,
     /// Sorted fingerprints and, side by side, where each belongs:
     /// clip index in the top 16 bits, packet / STEP in the rest.
-    prints: Vec<u64>,
-    places: Vec<u32>,
+    prints: Arc<Vec<u64>>,
+    places: Arc<Vec<u32>>,
     /// Per clip, one bit for each packet / STEP that has a fingerprint.
-    known: Vec<Vec<u64>>,
+    known: Arc<Vec<Vec<u64>>>,
 }
 
 impl Library {
@@ -172,52 +174,55 @@ impl Library {
         if body.len() != at + total * 12 {
             return Err(damaged());
         }
-        let mut library = Self {
-            known: clips.iter().map(|c| vec![0; (c.packets / STEP / 64 + 1) as usize]).collect(),
-            clips,
-            videos: Vec::new(),
-            stations,
-            prints: Vec::with_capacity(total),
-            places: Vec::with_capacity(total),
-        };
+        let mut known: Vec<_> = clips.iter().map(|c| vec![0; (c.packets / STEP / 64 + 1) as usize]).collect();
+        let (mut ours, mut whose) = (Vec::with_capacity(total), Vec::with_capacity(total));
         for (h, place) in hashes.as_chunks().0.iter().zip(places) {
             let h = u64::from_le_bytes(*h);
             let (clip, step) = (place >> 16, place & 0xFFFF);
-            if library.prints.last().is_some_and(|&last| last >= h) {
+            if ours.last().is_some_and(|&last| last >= h) {
                 return Err(damaged());
             }
             if let Some(clip) = *slot.get(clip as usize).ok_or_else(damaged)? {
-                let bits = &mut library.known[clip as usize];
+                let bits: &mut Vec<u64> = &mut known[clip as usize];
                 *bits.get_mut((step / 64) as usize).ok_or_else(damaged)? |= 1 << (step % 64);
-                library.prints.push(h);
-                library.places.push(clip << 16 | step);
+                ours.push(h);
+                whose.push(clip << 16 | step);
             }
         }
-        Ok(library)
+        let (prints, places, known) = (Arc::new(ours), Arc::new(whose), Arc::new(known));
+        Ok(Self { clips, videos: Vec::new(), stations, prints, places, known })
+    }
+
+    /// Puts the lines of a file in another language in the place of ours, for
+    /// the radio or for videos. Clips that aren't in it keep theirs.
+    pub fn translate(&mut self, input: &str, videos: bool) -> Result<(), BadFile> {
+        let clips = if videos { read_videos(input)?.0 } else { read_subtitles(input)?.0 };
+        let ours = self.clips.iter_mut().filter(|c| c.kind.is_video() == videos);
+        let mut ours: HashMap<u32, &mut Clip> = ours.map(|c| (c.number, c)).collect();
+        let mut strange = 0;
+        for clip in clips {
+            match ours.get_mut(&clip.number) {
+                Some(our) if our.packets == clip.packets => {
+                    if !clip.lines.is_empty() {
+                        (our.cast, our.lines) = (clip.cast, clip.lines);
+                    }
+                }
+                _ => strange += 1,
+            }
+        }
+        if strange > 0 {
+            let file = if videos { "tv.txt" } else { "subtitles.txt" };
+            return Err(BadFile(format!("{file} has {strange} clips that aren't ours; those are left out")));
+        }
+        Ok(())
     }
 
     /// Adds the videos, from `tv.txt`. If something is wrong with the file, none of them.
     pub fn add_videos(&mut self, input: &str) -> Result<(), BadFile> {
-        let mut videos = Vec::new();
-        let clips = read_clips(input, "tv.txt", |f| {
-            let mut next = || f.next().map(str::trim).unwrap_or_default();
-            let number = u32::from_str_radix(next(), 16).map_err(|_| "the hash of the path isn't a number")?;
-            let kind = Kind::parse(next()).filter(|k| k.is_video()).ok_or("unknown kind of video")?;
-            let frames: u32 =
-                next().parse().ok().filter(|f| (1..1 << 20).contains(f)).ok_or("the length isn't a number")?;
-            let size = next().split_once('x').and_then(|(w, h)| Some((w.parse().ok()?, h.parse().ok()?)));
-            videos.push(Video { clip: (self.clips.len() + videos.len()) as u32, frames, size });
-            Ok(Clip {
-                number,
-                kind,
-                stations: Vec::new(),
-                packets: (frames * 1000).div_ceil(FRAMES * PACKET_MS),
-                ids: Vec::new(),
-                cast: cast(next()),
-                title: next().to_owned(),
-                lines: Vec::new(),
-            })
-        })?;
+        let (clips, mut videos) = read_videos(input)?;
+        for video in &mut videos {
+            video.clip += self.clips.len() as u32;
+        }
         self.clips.extend(clips);
         self.videos = videos;
         Ok(())
@@ -298,6 +303,31 @@ fn read_subtitles(input: &str) -> Result<(Vec<Clip>, Stations), BadFile> {
         Ok(Clip { number, kind, stations: hashes, packets, ids, cast, title, lines: Vec::new() })
     })?;
     Ok((clips, stations))
+}
+
+/// The clips of `tv.txt`, and how to know each one's video.
+fn read_videos(input: &str) -> Result<(Vec<Clip>, Vec<Video>), BadFile> {
+    let mut videos = Vec::new();
+    let clips = read_clips(input, "tv.txt", |f| {
+        let mut next = || f.next().map(str::trim).unwrap_or_default();
+        let number = u32::from_str_radix(next(), 16).map_err(|_| "the hash of the path isn't a number")?;
+        let kind = Kind::parse(next()).filter(|k| k.is_video()).ok_or("unknown kind of video")?;
+        let frames: u32 =
+            next().parse().ok().filter(|f| (1..1 << 20).contains(f)).ok_or("the length isn't a number")?;
+        let size = next().split_once('x').and_then(|(w, h)| Some((w.parse().ok()?, h.parse().ok()?)));
+        videos.push(Video { clip: videos.len() as u32, frames, size });
+        Ok(Clip {
+            number,
+            kind,
+            stations: Vec::new(),
+            packets: (frames * 1000).div_ceil(FRAMES * PACKET_MS),
+            ids: Vec::new(),
+            cast: cast(next()),
+            title: next().to_owned(),
+            lines: Vec::new(),
+        })
+    })?;
+    Ok((clips, videos))
 }
 
 /// Reads a file of clips and their lines. `head` makes a clip out of the

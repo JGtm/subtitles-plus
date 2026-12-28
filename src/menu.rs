@@ -33,13 +33,17 @@ pub struct Table {
     /// Page, label, description, value, least, most, step.
     register_int: Option<RegisterInt>,
     _register_float: usize,
-    _register_list: usize,
+    /// Page, label, description, choices, how many, which.
+    register_list: Option<RegisterList>,
     /// Page, label.
     register_header: Option<unsafe extern "C" fn(Text, Text, *mut Handle) -> i32>,
 }
 
 type RegisterInt =
     unsafe extern "C" fn(Text, Text, Text, i32, i32, i32, i32, OnChange, *mut c_void, *mut Handle) -> i32;
+
+type RegisterList =
+    unsafe extern "C" fn(Text, Text, Text, *const Text, u32, i32, OnChange, *mut c_void, *mut Handle) -> i32;
 
 const MAJOR: u16 = 1;
 /// The menu's word for success.
@@ -54,6 +58,10 @@ const ABOUT: &CStr = c"Which subtitles you get. Changes work right away and are 
 type Row = (&'static str, &'static CStr, &'static CStr);
 
 const PAGE: &[(&CStr, &[Row])] = &[
+    (
+        c"Language",
+        &[("language", c"Subtitle language", c"What isn't translated yet stays in English. Street talk is English only for now.")],
+    ),
     (
         c"What gets subtitles",
         &[
@@ -201,6 +209,14 @@ unsafe fn put_up(theirs: *const Table, settings: &Settings) -> Option<(Menu, usi
         for (key, label, about) in *rows {
             let user = std::ptr::from_ref(chosen.next()?).cast_mut().cast();
             let (label, about, value) = (label.as_ptr(), about.as_ptr(), settings.get(key));
+            if let Some(all) = Settings::choices(key) {
+                let names: Vec<_> = all.iter().map(|(_, name)| name.as_ptr()).collect();
+                let (names, count, out) = (names.as_ptr(), all.len() as u32, &mut handle);
+                let put =
+                    |list: RegisterList| unsafe { list(page, label, about, names, count, value, on_change, user, out) };
+                missing += usize::from(table.register_list.map(put) != Some(OK));
+                continue;
+            }
             let there = match (Settings::range(key), table.register_int) {
                 (None, _) => unsafe { toggle(page, label, about, value, on_change, user, &mut handle) == OK },
                 (Some(range), Some(int)) => {
@@ -299,6 +315,15 @@ mod tests {
         put(p, l, v, Some((least, most, step)), Some((f, u as usize)))
     }
 
+    #[rustfmt::skip]
+    unsafe extern "C" fn list(
+        p: Text, l: Text, _: Text, all: *const Text, n: u32, v: i32, f: OnChange, u: *mut c_void, _: *mut Handle,
+    ) -> i32 {
+        let last = unsafe { CStr::from_ptr(*all.add(n as usize - 1)) };
+        assert_eq!(last, c"Russian");
+        put(p, l, v, Some((0, n as i32 - 1, 1)), Some((f, u as usize)))
+    }
+
     fn table() -> Table {
         Table {
             size: size_of::<Table>() as u32 + 64, // there's more to it
@@ -313,7 +338,7 @@ mod tests {
             _is_menu_open: 0,
             register_int: Some(int),
             _register_float: 0,
-            _register_list: 0,
+            register_list: Some(list),
             register_header: Some(header),
         }
     }
@@ -350,13 +375,15 @@ mod tests {
         assert!(up.len() > keys().count() + 1 && up[1].call.is_none()); // the title and headings
         // They come from another thread.
         std::thread::scope(|s| {
-            for (label, value) in [("News", 1), ("Street distance, meters", 25), ("Ads", 0), ("Ads", 1)] {
+            for (label, value) in
+                [("News", 1), ("Subtitle language", 3), ("Street distance, meters", 25), ("Ads", 0), ("Ads", 1)]
+            {
                 let (call, user) = row(label).call.unwrap();
                 s.spawn(move || call(user as *mut c_void, value)).join().unwrap();
             }
         });
-        assert_eq!(menu.changes(&mut settings), ["news", "street_distance"]);
-        assert_eq!(settings, Settings { tv_distance: 20, street_distance: 25, ..Settings::default() });
+        assert_eq!(menu.changes(&mut settings), ["language", "news", "street_distance"]);
+        assert_eq!(settings, Settings { language: 3, tv_distance: 20, street_distance: 25, ..Settings::default() });
         assert!(menu.changes(&mut settings).is_empty());
     }
 
@@ -365,7 +392,7 @@ mod tests {
         let old = Table { size: std::mem::offset_of!(Table, _is_menu_open) as u32, _minor: 0, ..table() };
         let (_, missing) = unsafe { put_up(&old, &Settings::default()) }.unwrap();
         let up = UP.take();
-        assert_eq!((up.len(), missing), (1 + keys().count() - 4, 4)); // no headings and no numbers
+        assert_eq!((up.len(), missing), (1 + keys().count() - 5, 5)); // no headings, numbers or lists
         assert!(up.iter().all(|row| row.range.is_none()));
         let refused = |table: *const Table| unsafe { put_up(table, &Settings::default()) }.is_none();
         assert!(refused(std::ptr::null()));

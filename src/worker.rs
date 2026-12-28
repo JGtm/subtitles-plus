@@ -5,6 +5,7 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
 use windows_sys::Win32::Foundation::{ERROR_ALREADY_EXISTS, GetLastError, HMODULE};
+use windows_sys::Win32::Globalization::GetUserDefaultLocaleName;
 use windows_sys::Win32::System::LibraryLoader::{GetModuleFileNameW, GetModuleHandleW};
 use windows_sys::Win32::System::Threading::CreateMutexW;
 use windows_sys::core::w;
@@ -13,6 +14,7 @@ use crate::clips::{Clip, Kind, Library};
 use crate::director::{AT_ONCE, Director, Radio, SETTLED_MS, THEIRS, Track, View, Why};
 use crate::ears::{Ears, Heard};
 use crate::game::{Game, Options};
+use crate::language::{self, Words};
 use crate::log::{self, log};
 use crate::menu::{self, Menu, Search};
 use crate::screens::Playing;
@@ -65,6 +67,19 @@ fn first_copy() -> bool {
     // SAFETY: a zero-terminated name. The mutex stays for as long as the game
     // runs; it only has to exist.
     unsafe { CreateMutexW(std::ptr::null(), 0, name.as_ptr()).is_null() || GetLastError() != ERROR_ALREADY_EXISTS }
+}
+
+/// The language that the game would start in: Windows's own, or the one that
+/// was chosen in Tequila.
+fn systems_language() -> &'static str {
+    let chosen = std::env::var("LARP_GAME_LANGUAGE").unwrap_or_default();
+    if !matches!(&chosen.trim().to_ascii_lowercase()[..], "" | "auto" | "default" | "system") {
+        return language::of_a_locale(chosen.trim());
+    }
+    let mut name = [0u16; 85];
+    // SAFETY: a buffer of the length given.
+    let n = unsafe { GetUserDefaultLocaleName(name.as_mut_ptr(), name.len() as i32) };
+    language::of_a_locale(&String::from_utf16_lossy(&name[..(n - 1).max(0) as usize]))
 }
 
 pub fn run(module: HMODULE) {
@@ -142,6 +157,7 @@ fn work(module: usize, dir: &Path) {
         library.fingerprints()
     );
     log!("{} clips of people in the street, {} of the police radio", talk.street.clips(), talk.police.clips());
+    let words = Words::english(library.clone(), talk.clone());
     // They live as long as the game does.
     let ears: &'static Ears = Box::leak(Box::new(Ears::new(library, talk)));
     let Some(game) = hook::install(ears) else {
@@ -161,6 +177,10 @@ fn work(module: usize, dir: &Path) {
         unsaved: Vec::new(),
         save: None,
         ears,
+        words: vec![(language::ENGLISH, words)],
+        language: 0,
+        told: None,
+        dir: dir.to_owned(),
         game,
         director: Director::default(),
         street: Street::default(),
@@ -190,6 +210,14 @@ struct Worker {
     unsaved: Vec<&'static str>,
     save: Option<Instant>,
     ears: &'static Ears,
+    /// What the subtitles say, in English and every language that was needed
+    /// so far, and which of those is in use.
+    words: Vec<(&'static str, Words)>,
+    language: usize,
+    /// The game's language as the log has it: what it says, and what we make of it.
+    told: Option<(Option<u32>, &'static str)>,
+    /// Where the languages are.
+    dir: PathBuf,
     game: Game,
     director: Director,
     street: Street,
@@ -213,6 +241,7 @@ impl Worker {
             self.find_the_videos();
             self.find_a_screen();
             self.follow_the_menu(Instant::now());
+            self.follow_the_language();
             self.tick(Instant::now());
             std::thread::sleep(TICK);
         }
@@ -279,6 +308,39 @@ impl Worker {
         }
     }
 
+    /// Goes over to the game's language, or to the chosen one.
+    fn follow_the_language(&mut self) {
+        let answer = vicehook::language();
+        let wanted = match self.settings.language {
+            0 => answer.and_then(language::of_the_game).unwrap_or_else(systems_language),
+            chosen => language::CHOICES[chosen as usize].0,
+        };
+        if self.told.replace((answer, wanted)) == Some((answer, wanted)) {
+            return;
+        }
+        let from = match answer {
+            _ if self.settings.language != 0 => "as SubtitlesPlus.ini or the menu says".into(),
+            Some(answer) if language::of_the_game(answer).is_some() => {
+                format!("since that's the game's ({answer:#010x})")
+            }
+            Some(answer) => format!("going by Windows, since we don't know the game's ({answer:#010x})"),
+            None => "going by Windows until the game tells us its language".into(),
+        };
+        if let Some(there) = self.words.iter().position(|(language, _)| *language == wanted) {
+            self.language = there;
+        } else if let Some(folder) = Words::folder(&self.dir, wanted) {
+            let (words, notes) = self.words[0].1.translated(&folder);
+            notes.iter().for_each(|note| log!("Language {wanted}: {note}. That part stays in English"));
+            self.language = self.words.len();
+            self.words.push((wanted, words));
+        } else {
+            log!("There is no text for the language {wanted} yet, so it's English");
+            self.language = 0;
+        }
+        log!("Subtitles are in {}, {from}", self.words[self.language].0);
+        stage().renamed = true;
+    }
+
     /// The game's own box if we can get to it, our window otherwise.
     fn find_a_screen(&mut self) {
         if self.hook == Hook::Absent && self.settings.draw != Draw::Window {
@@ -318,7 +380,8 @@ impl Worker {
     }
 
     fn tick(&mut self, now: Instant) {
-        let library = &self.ears.library;
+        let words = &self.words[self.language].1;
+        let library = &words.library;
         let heard = self.ears.heard(now);
         let options = self.game.options();
         let mut radio = self.game.radio();
@@ -425,7 +488,8 @@ impl Worker {
         if view.paused {
             return self.street.wait(now);
         }
-        let (talk, news) = (&self.ears.talk, self.ears.news());
+        let words = &self.words[self.language].1;
+        let (talk, news) = (&words.talk, self.ears.news());
         if !view.playing || !view.subtitles {
             return self.street.clear();
         }
@@ -437,7 +501,7 @@ impl Worker {
         let said = self.street.step(&self.settings, now, talk, &news, &screen, &self.game);
         want.extend(said.into_iter().map(|s| Want {
             key: (STREET | s.key.0, s.key.1),
-            name: s.name.filter(|_| names).map(Into::into),
+            name: s.name.filter(|_| names).map(|name| words.name(name)),
             color: self.settings.name_colors.then_some(s.color),
             text: s.text,
             since: s.since,

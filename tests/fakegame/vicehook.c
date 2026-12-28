@@ -29,7 +29,11 @@ API int hudSubtitleClear(uint32_t id) { if (in_script && id) for (int i = 0; i <
 API void scriptWait(uint32_t ms) { (void)ms; in_script = 0; SwitchToFiber(main_fiber); in_script = 1; }
 static void CALLBACK run(void *x) { (void)x; in_script = 1; script(); for (;;) scriptWait(0); }
 API void scriptRegister(HMODULE m, void (*f)(void)) { (void)m; script = f; }
+static uint32_t language = 0x8659ed8; static uint64_t cells[16], asked; // the hash of "en"
+API void nativeInit(uint64_t id) { asked = in_script ? id : 0; }
+API uint64_t *nativeCall(void) { memset(cells, 0, sizeof cells); cells[0] = asked == 0x397ca033246e825aull ? 0xabcd00000000ull | language : 0; return cells; }
 // For the fake game only.
+API void testLanguage(uint32_t hash) { language = hash; }
 API void *testQueue(void) { return queue; }
 API uint32_t testLine(const char *t, int ms) { return add(t, ms); }
 API void testFrame(int ms) { // one frame of the game's thread

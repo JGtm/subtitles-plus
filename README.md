@@ -13,7 +13,7 @@ More subtitles for GTA VI, in the game's own style: radio, podcasts, TV, phone v
 
 Each of these has its own switch in VISE's menu. To keep the screen calm, TVs and people only count within 4 meters by default. Shouts, the police, Jason and Lucia count from 8, and megaphones from anywhere.
 
-The text is English, and song lyrics aren't in it. Most of the street lines were written down by a machine, so expect a wrong word now and then.
+The text is in English and Russian, and follows the game's language. You can also choose one in the menu. Street talk is only in English so far, and song lyrics aren't in it. Most of the street lines were written down by a machine, so expect a wrong word now and then.
 
 ## Install
 

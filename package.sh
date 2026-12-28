@@ -4,7 +4,7 @@
 # archives with .cmd or .ps1 files.
 set -eu
 root=$(cd "$(dirname "$0")" && pwd)
-version=1.0.2
+version=1.1.0
 work=$(mktemp -d)
 trap 'rm -r "$work"' EXIT
 crlf() { sed 's/\r*$/\r/' "$1" > "$2"; }
@@ -12,6 +12,7 @@ mkdir -p "$work/plugins" "$work/installer" "$root/dist"
 cp "$1" "$work/plugins/SubtitlesPlus.asi"
 mkdir "$work/plugins/SubtitlesPlus"
 cp "$root"/data/*.bin "$root"/data/*.txt "$work/plugins/SubtitlesPlus/"
+for language in "$root"/data/*/; do cp -r "${language%/}" "$work/plugins/SubtitlesPlus/"; done
 crlf "$root/README.txt" "$work/README.txt"
 crlf "$root/credits.txt" "$work/credits.txt"
 crlf "$root/LICENSE" "$work/LICENSE.txt"

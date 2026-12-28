@@ -1,10 +1,12 @@
 //! `SubtitlesPlus.ini`.
 
+use std::ffi::CStr;
 use std::ops::RangeInclusive;
 use std::path::Path;
 use std::{fs, io};
 
 use crate::clips::Kind;
+use crate::language;
 
 /// What the file says when the mod makes it, at its first start.
 pub const FILE: &str = include_str!("SubtitlesPlus.ini");
@@ -19,6 +21,8 @@ pub enum Draw {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Settings {
+    /// Which of `language::CHOICES`.
+    pub language: i32,
     pub podcasts: bool,
     pub talk_shows: bool,
     pub djs: bool,
@@ -45,6 +49,7 @@ pub struct Settings {
 
 impl Settings {
     const NEW: Self = Self {
+        language: 0,
         podcasts: true,
         talk_shows: true,
         djs: true,
@@ -73,10 +78,15 @@ impl Default for Settings {
     }
 }
 
+/// What a setting can be, by its name in the file, and what the menu calls that.
+pub type Choices = &'static [(&'static str, &'static CStr)];
+
 /// Where one of the settings is kept, and for a number how far it goes.
 enum Field<'a> {
     Switch(&'a mut bool),
     Number(&'a mut i32, RangeInclusive<i32>),
+    /// The number of one of these.
+    Choice(&'a mut i32, Choices),
 }
 
 impl Settings {
@@ -85,6 +95,7 @@ impl Settings {
         const METERS: RangeInclusive<i32> = 1..=100;
         const DELAY: RangeInclusive<i32> = -5000..=5000;
         Some(match key {
+            "language" => Field::Choice(&mut self.language, &language::CHOICES),
             "podcasts" => Field::Switch(&mut self.podcasts),
             "talk_shows" => Field::Switch(&mut self.talk_shows),
             "djs" => Field::Switch(&mut self.djs),
@@ -111,7 +122,7 @@ impl Settings {
     pub fn get(mut self, key: &str) -> i32 {
         match self.field(key) {
             Some(Field::Switch(on)) => (*on).into(),
-            Some(Field::Number(number, _)) => *number,
+            Some(Field::Number(number, _) | Field::Choice(number, _)) => *number,
             None => 0,
         }
     }
@@ -120,15 +131,23 @@ impl Settings {
         match self.field(key) {
             Some(Field::Switch(on)) => *on = value != 0,
             Some(Field::Number(number, range)) => *number = value.clamp(*range.start(), *range.end()),
+            Some(Field::Choice(number, all)) => *number = value.clamp(0, all.len() as i32 - 1),
             None => {}
         }
     }
 
-    /// From where to where a number goes; `None` for a switch.
+    /// From where to where a number goes; `None` for anything else.
     pub fn range(key: &str) -> Option<RangeInclusive<i32>> {
         match Self::default().field(key)? {
-            Field::Switch(_) => None,
             Field::Number(_, range) => Some(range),
+            _ => None,
+        }
+    }
+
+    pub fn choices(key: &str) -> Option<Choices> {
+        match Self::default().field(key)? {
+            Field::Choice(_, all) => Some(all),
+            _ => None,
         }
     }
 
@@ -140,9 +159,10 @@ impl Settings {
 
     /// A value the way the file has it.
     fn written(self, key: &str) -> String {
-        match Self::range(key) {
-            Some(_) => self.get(key).to_string(),
-            None => ["no", "yes"][usize::from(self.get(key) != 0)].into(),
+        match (Self::range(key), Self::choices(key)) {
+            (Some(_), _) => self.get(key).to_string(),
+            (_, Some(all)) => all[self.get(key) as usize].0.into(),
+            _ => ["no", "yes"][usize::from(self.get(key) != 0)].into(),
         }
     }
 
@@ -159,6 +179,11 @@ impl Settings {
             Some(Field::Number(number, range)) => {
                 let wrong = || format!("{key} goes from {} to {}", range.start(), range.end());
                 *number = value.parse().ok().filter(|n| range.contains(n)).ok_or_else(wrong)?;
+            }
+            Some(Field::Choice(number, all)) => {
+                let names = || all.iter().map(|one| one.0).collect::<Vec<_>>().join(", ");
+                let which = all.iter().position(|one| one.0 == value);
+                *number = which.ok_or_else(|| format!("{key} is one of {}", names()))? as i32;
             }
             None if key == "draw" => {
                 self.draw = match value {
@@ -261,7 +286,8 @@ pub const FOR_SCENES: Settings = {
 
 /// What a line in the file can begin with.
 #[cfg(test)]
-pub const KEYS: [&str; 19] = [
+pub const KEYS: [&str; 20] = [
+    "language",
     "podcasts",
     "talk_shows",
     "djs",
@@ -304,14 +330,16 @@ mod tests {
     #[test]
     fn mistakes_keep_the_default() {
         let (s, wrong) = Settings::read(
-            "\u{feff}news = off\nads=maybe\nshout = yes\nhello\ndelay_ms = -150\ndraw = Window\ntv_distance = 0\n",
+            "\u{feff}news = off\nads=maybe\nshout = yes\nhello\ndelay_ms = -150\ndraw = Window\ntv_distance = 0\nlanguage = RU\nlanguage = xx\n",
         );
         assert_eq!((s.news, s.ads, s.delay_ms, s.draw, s.tv_distance), (false, true, -150, Draw::Window, 4));
+        assert_eq!(s.written("language"), "ru");
         let wants = [
             "line 2: ads is yes or no",
             "line 3: there is no setting called shout",
             "line 4: expected name = value",
             "line 7: tv_distance goes from 1 to 100",
+            "line 9: language is one of auto, en, es, ru",
         ];
         assert_eq!(wrong, wants);
     }
@@ -321,7 +349,7 @@ mod tests {
         for file in [shipped().replace('\r', ""), shipped().replace('\r', "").replace('\n', "\r\n")] {
             for key in KEYS.into_iter().filter(|k| *k != "draw") {
                 let mut s = Settings::default();
-                let to = if Settings::range(key).is_some() { 33 } else { 0 };
+                let to = if Settings::range(key).is_some() { 33 } else { i32::from(Settings::choices(key).is_some()) };
                 s.set(key, to);
                 assert_eq!((s.get(key), s == Settings::default()), (to, false), "{key}");
                 let new = s.write(&[key], &file);

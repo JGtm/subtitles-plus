@@ -3,6 +3,8 @@
 //! million and a half of them, so nothing here gets a memory of its own; it all
 //! stays the way it is in the files.
 
+use std::sync::Arc;
+
 use crate::clips::{BadFile, ID, PACKET_MS, STEP, plain, sound, words};
 
 /// Line numbers go up to this.
@@ -10,7 +12,7 @@ const MOST: u32 = 1 << 20;
 /// The police radio's packets are played slower than they were made for.
 const RADIO_PACKET_MS: u32 = 30;
 /// Tells the clips of the police radio from the rest.
-const RADIO: u32 = 1 << 31;
+pub const RADIO: u32 = 1 << 31;
 /// Text that is longer than this doesn't fit on screen in one piece.
 const FITS: usize = 104;
 /// The next piece comes up this long before its first word, in ms.
@@ -49,18 +51,18 @@ impl Voice {
 }
 
 /// The contents of one `.bin` file and the `.txt` that goes with it.
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub struct Book {
     /// Per clip: its id, with the voice in the bits that ids don't need; its
     /// text; and its length in packets.
-    clips: Vec<[u32; 3]>,
+    clips: Arc<Vec<[u32; 3]>>,
     /// Sorted fingerprints and, side by side, where each belongs: clip index
     /// in the top 21 bits, packet / STEP in the rest.
-    prints: Vec<u64>,
-    places: Vec<u32>,
-    text: String,
+    prints: Arc<Vec<u64>>,
+    places: Arc<Vec<u32>>,
+    text: Arc<String>,
     /// Where in `text` each line begins and ends, by its number.
-    lines: Vec<(u32, u32)>,
+    lines: Arc<Vec<(u32, u32)>>,
 }
 
 impl Book {
@@ -83,7 +85,22 @@ impl Book {
         {
             return Err(damaged());
         }
-        Ok(Self { clips, prints, places, text, lines })
+        let (clips, prints, places) = (Arc::new(clips), Arc::new(prints), Arc::new(places));
+        Ok(Self { clips, prints, places, text: Arc::new(text), lines: Arc::new(lines) })
+    }
+
+    /// Puts the lines of a file in another language in the place of ours.
+    /// What isn't in it stays the way it is.
+    pub fn translate(&mut self, name: &str, text: &str) -> Result<(), BadFile> {
+        let theirs = read_text(name, text)?;
+        let start = self.text.len() as u32;
+        for (ours, (from, to)) in Arc::make_mut(&mut self.lines).iter_mut().zip(theirs) {
+            if from < to {
+                *ours = (start + from, start + to);
+            }
+        }
+        self.text = Arc::new(format!("{}{text}", self.text));
+        Ok(())
     }
 
     pub fn clips(&self) -> usize {
@@ -101,7 +118,7 @@ impl Book {
     }
 }
 
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub struct Talk {
     /// `street.bin` and `street.txt`. A clip's text is the number of a line.
     pub street: Book,

@@ -1,4 +1,4 @@
-SUBTITLES PLUS 1.0.2 - CREDITS
+SUBTITLES PLUS 1.1.0 - CREDITS
 
 
 MADE BY
@@ -66,6 +66,14 @@ The people who write gta.wiki and gta.guide
 https://gta.wiki/w/Radio_Stations_in_GTA_VI
 https://gta.guide/gta-6/guides/gta-6-radio-hosts
     Who hosts what.
+
+matveef2016-hash - the Russian translation
+https://github.com/nemojinn/subtitles-plus/pull/2
+    What the radio, TV, phone videos and police radio say, in Russian.
+
+0xAuro - NativeQuit (GPL-3.0)
+https://github.com/0xAuro/NativeQuit
+    How the game says which language it's in.
 
 recompdev - Tequila (GPL-3.0-or-later)
 https://github.com/recompdev/tequila
