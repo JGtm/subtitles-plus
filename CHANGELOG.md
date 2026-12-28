@@ -2,7 +2,7 @@
 
 ## 1.0.2
 
-- Works in Tequila's native version too. There the mod kept waiting for the game, or had no subtitles for the radio and podcasts.
+- Support for Tequila's native version, where the mod kept waiting for the game or had no subtitles for the radio and podcasts. I couldn't test this on my own PC, so please tell me if something doesn't work.
 
 ## 1.0.1
 
