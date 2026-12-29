@@ -45,9 +45,9 @@ WHAT GETS SUBTITLES
     Police radio   Dispatch, helicopters, and officers who call in.
 
 The text is in English, Spanish and Russian, and follows the game's language.
-You can also choose one in the menu. Street talk is partly in Spanish, and not in
-Russian yet. Song lyrics aren't in it. Most of the street lines were written down
-by a machine, so expect a wrong word now and then.
+You can also choose one in the menu. Street talk is partly in Spanish, and not
+in Russian yet. Song lyrics aren't in it. Most of the street lines were written
+down by a machine, so expect a wrong word now and then.
 
 Some videos have no subtitles: those with only music or no speech, four phone
 videos that the mod can't tell from others yet, and three cartoon episodes with
@@ -59,8 +59,8 @@ aside while the game shows a line of its own.
 
 SETTINGS
 
-The mod has its own page in VISE's menu. In the game, press F4 or Insert, then go
-to Extensions & Custom Menus and Subtitles Plus. Every kind of subtitle has its
+The mod has its own page in VISE's menu. In the game, press F4 or Insert, then
+go to Extensions & Custom Menus and Subtitles Plus. Every kind of subtitle has its
 own switch there: podcasts, talk shows, DJs, jingles, news, ads, TV, phone
 videos, people in the street and police radio.
 
