@@ -22,11 +22,21 @@ Adds the subtitles GTA VI is missing: radio, podcasts, TV, phone videos, police 
 | Radio and podcasts | ✓ | ✓ | ✓ |
 | TV and phone | ✓ | ✓ | ✓ |
 | Police radio | ✓ | ✓ | ✓ |
-| Street | ✓ | in English | in English |
+| [Street](#street-talk) | ✓ | in English | in English |
 
 The mod follows the game's language. You can also pick one in the menu. In Spanish, shows and people who speak Spanish keep their original words.
 
 Song lyrics aren't included. Most of the street lines were transcribed by a machine, so expect a wrong word now and then. The Spanish was translated by an AI, and [corrections are welcome](#help-improve-the-mod).
+
+### Street talk
+
+Street talk is in English in every language for now. It's by far the biggest part of the mod: about 418,000 lines, against 31,000 for all of the radio and podcasts. Translating it well takes a long time.
+
+**Want to help?** Translate [`data/street.txt`](data/street.txt) into your language and send it in, and it goes into the next version with your name in the credits. It doesn't have to be complete: lines you leave out stay in English, so even a few thousand are useful.
+
+- Open an [issue](https://github.com/nemojinn/subtitles-plus/issues/new) before you start, so two people don't translate the same lines. A Russian version is already in the works.
+- Change only the text. Keep the number at the start of each line, and the tabs and times.
+- Send the file as a zip in that issue, or open a pull request with it as `data/<language>/street.txt`.
 
 ## Install
 
