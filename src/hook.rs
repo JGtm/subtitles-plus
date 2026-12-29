@@ -227,9 +227,10 @@ fn region(at: usize) -> Option<MEMORY_BASIC_INFORMATION> {
     (n != 0).then_some(info)
 }
 
-/// A program image: its build stamp and size, and whether it's the game as
-/// Tequila's native version has it. That is a copy with two sections more, so
-/// it's larger, though for a while it may say that it isn't.
+/// A program image: its build stamp and size, and whether it's the game as a
+/// native version has it: Tequila's, Vodka Continued's and others'. That is a
+/// copy with two sections more, so it's larger, though for a while it may say
+/// that it isn't. How much larger differs, and it could name them otherwise.
 struct Image {
     stamp: u32,
     size: u32,
@@ -247,8 +248,9 @@ fn image(at: usize) -> Option<Image> {
     let (count, optional) = (mem::read::<u16>(pe + 6)?, mem::read::<u16>(pe + 20)?);
     let table = pe + 24 + usize::from(optional);
     let mut names = (0..usize::from(count.min(96))).map(|i| mem::read::<u64>(table + i * 40));
-    let native = names.any(|name| name == Some(u64::from_le_bytes(*b".pcdata\0")));
-    Some(Image { stamp: mem::read(pe + 8)?, size: mem::read(pe + 80)?, native })
+    let (stamp, size) = (mem::read(pe + 8)?, mem::read(pe + 80)?);
+    let named = names.any(|name| name == Some(u64::from_le_bytes(*b".pcdata\0")));
+    Some(Image { stamp, size, native: named || stamp == STAMP && size > SIZE })
 }
 
 /// How the game's sound gets to the decoder.
@@ -418,7 +420,7 @@ pub fn install(ears: &'static Ears) -> Option<Game> {
         if started.elapsed() > Duration::from_secs(30) && !std::mem::replace(&mut told, true) {
             match seen.other {
                 _ if seen.native => {
-                    log!("The game is here, in Tequila's native version. Waiting for its sound to begin")
+                    log!("The game is here, in a native version. Waiting for its sound to begin")
                 }
                 Some((stamp, size)) => log!(
                     "Still waiting for GTA VI 1.0.2.1. There is a program of another build here ({stamp:#010x}, {size:#x}); if that is the game, this version of the mod doesn't know it"
@@ -433,7 +435,7 @@ pub fn install(ears: &'static Ears) -> Option<Game> {
     let listens = match way {
         Way::Slot(real) => swap(game.base + ENQUEUE_SLOT, enqueue as *const () as usize, &REAL, real),
         Way::Jumps => {
-            log!("This is Tequila's native version, which decodes the sound itself");
+            log!("This is a native version, which decodes the sound itself");
             listen_natively(game)
         }
     };

@@ -67,6 +67,10 @@ To keep the screen calm, TVs and people only count within 4 meters. The police,
 Jason, Lucia and anybody who shouts count from 8, megaphones from anywhere. Want
 more? Raise the TV distance and the street distance, up to 100 meters.
 
+The look can be changed too: size, background, edge and position. Auto, the
+default, follows the game's settings. With anything else the mod draws its
+subtitles itself, which needs the game borderless or in a window.
+
 Subtitles stay too long when you walk or drive away? Set a cutoff in meters for
 TVs, people, shouts or the police radio.
 

@@ -23,7 +23,8 @@ use crate::stage::Want;
 use crate::street::{Screen, Street, bare};
 use crate::talk::{Book, Talk};
 use crate::vicehook::{self, Hook, stage};
-use crate::{hook, paint, window};
+use crate::window::{self, Look};
+use crate::{hook, paint};
 
 const TICK: Duration = Duration::from_millis(15);
 /// VISE loads along with Vodka; if it isn't here by now it isn't coming.
@@ -369,6 +370,7 @@ impl Worker {
         let reason = match (self.settings.draw, self.hook) {
             (Draw::Game, _) => None,
             (Draw::Window, _) => Some("as SubtitlesPlus.ini says"),
+            (Draw::Auto, _) if self.settings.has_own_look() => Some("to have the look that was chosen"),
             (Draw::Auto, Hook::Ready) if self.script_runs => {
                 (self.unseen > PATIENCE[0]).then_some("because the game doesn't take them")
             }
@@ -383,6 +385,8 @@ impl Worker {
         }
         if let Some(reason) = reason {
             log!("Lines go into a window over the game, {reason}");
+        } else {
+            log!("Lines go into the game's own subtitles again");
         }
         if self.window.replace(reason.is_some()).is_none() {
             let game = self.game;
@@ -430,8 +434,20 @@ impl Worker {
         self.diary.theirs(&theirs);
         if let Some(o) = options {
             self.speaker_names = o.speaker_names;
-            window::look(o.size, o.background);
         }
+        let size = options.map_or(1, |o| o.size);
+        let texts =
+            if self.window == Some(true) { theirs.iter().map(|(_, text)| text.clone()).collect() } else { Vec::new() };
+        window::look(Look {
+            size: if self.settings.size > 0 { self.settings.size } else { size },
+            background: match self.settings.background {
+                0 => options.map_or(0, |o| o.background),
+                chosen => chosen - 1,
+            },
+            edge: self.settings.edge,
+            position: self.settings.position,
+            theirs: (size, texts),
+        });
         self.diary.options(options);
         self.diary.radio(&self.game, library, &view, &heard);
         self.diary.unheard(now, self.ears, &view, &heard);

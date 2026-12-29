@@ -1,7 +1,7 @@
 //! The fallback: a see-through window over the game, for setups without VISE.
 //! It copies the look of the game's subtitles as well as Windows can.
 
-use std::sync::atomic::{AtomicI32, Ordering::Relaxed};
+use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
 use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, RECT, SIZE, WPARAM};
@@ -18,13 +18,28 @@ use crate::vicehook::stage;
 
 const TEXT: [u8; 3] = [0xe6, 0xe6, 0xe6];
 
-static SIZE_OPTION: AtomicI32 = AtomicI32::new(1);
-static BACKGROUND_OPTION: AtomicI32 = AtomicI32::new(0);
+/// How the lines look, and what they have to stay clear of.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Look {
+    /// 1 to 3 and 0 to 2, as in the game's options.
+    pub size: i32,
+    pub background: i32,
+    /// Which of the choices in the settings; 0 is like the game's.
+    pub edge: i32,
+    pub position: i32,
+    /// The size of the game's own subtitles, and those that are up.
+    pub theirs: (i32, Vec<String>),
+}
 
-/// Follows the game's subtitle size (1 to 3) and background (0 to 2) options.
-pub fn look(size: i32, background: i32) {
-    SIZE_OPTION.store(size, Relaxed);
-    BACKGROUND_OPTION.store(background, Relaxed);
+static LOOK: Mutex<Look> = Mutex::new(Look { size: 1, background: 0, edge: 0, position: 0, theirs: (1, Vec::new()) });
+
+pub fn look(look: Look) {
+    *LOOK.lock().unwrap_or_else(|e| e.into_inner()) = look;
+}
+
+/// The words of one of the game's lines, without its marks for colors and such.
+fn plain(line: &str) -> String {
+    line.replace("~n~", " ").split('~').step_by(2).collect()
 }
 
 /// A line as the window needs it: name, color of the name, text.
@@ -53,11 +68,23 @@ fn utf16(s: &str) -> Vec<u16> {
     s.encode_utf16().collect()
 }
 
-/// Draws the rows, centred and wrapped, for a game this many pixels large.
-fn draw(rows: &[Row], width: i32, height: i32, (size, background): (i32, i32)) -> Option<Picture> {
-    // Capital top to descender, measured in the game at 1080p: 22 and 30 px
-    // for Small and Medium; Large follows the same steps.
-    let px = [22, 30, 38][(size - 1).clamp(0, 2) as usize] * height / 1080;
+/// Capital top to descender, measured in the game at 1080p: 22 and 30 px for
+/// Small and Medium; Large follows the same steps.
+fn letters(size: i32, height: i32) -> i32 {
+    [22, 30, 38][(size - 1).clamp(0, 2) as usize] * height / 1080
+}
+
+/// Rows, wrapped into lines.
+struct Text {
+    dc: Dc,
+    /// Each line's words and its width.
+    lines: Vec<(Vec<Word>, i32)>,
+    /// How high a line is.
+    line: i32,
+}
+
+/// Wraps the rows for a game this many pixels wide, in letters this large.
+fn wrap(rows: &[Row], width: i32, px: i32) -> Option<Text> {
     if rows.is_empty() || px < 6 {
         return None;
     }
@@ -89,7 +116,6 @@ fn draw(rows: &[Row], width: i32, height: i32, (size, background): (i32, i32)) -
         };
         let (space, line) = (measure(" ").cx, measure("Ag").cy);
         let limit = width * 62 / 100;
-        // Each line's words and its width.
         let mut lines: Vec<(Vec<Word>, i32)> = Vec::new();
         for (name, color, text) in rows {
             lines.push((Vec::new(), 0));
@@ -106,8 +132,33 @@ fn draw(rows: &[Row], width: i32, height: i32, (size, background): (i32, i32)) -
                 at.1 = x + cx;
             }
         }
-        let edge = (height / 720).clamp(1, 4);
-        let pad = edge * 2 + if background > 0 { px / 3 } else { 0 };
+        Some(Text { dc, lines, line })
+    }
+}
+
+/// Draws the rows, centred and wrapped, for a game this many pixels large.
+fn draw(rows: &[Row], width: i32, height: i32, look: &Look) -> Option<Picture> {
+    let px = letters(look.size, height);
+    let Text { mut dc, lines, line } = wrap(rows, width, px)?;
+    // SAFETY: as in `wrap`.
+    unsafe {
+        let normal = (height / 720).clamp(1, 4);
+        // How far the dark edge goes, and a shadow to the lower right.
+        let (edge, shadow) = match look.edge {
+            1 => (0, 0),
+            2 => ((normal / 2).max(1), 0),
+            3 => (normal * 2, 0),
+            4 => (0, normal * 2),
+            _ => (normal, 0),
+        };
+        // A thick edge is as dark as it gets, and a thin one lighter if there is
+        // no room for less than a pixel.
+        let dark = match look.edge {
+            2 if normal == 1 => 120,
+            3 | 4 => 255,
+            _ => 200,
+        };
+        let pad = edge.max(shadow).max(normal) * 2 + if look.background > 0 { px / 3 } else { 0 };
         let size = SIZE { cx: lines.iter().map(|l| l.1).max()? + 2 * pad, cy: lines.len() as i32 * line + 2 * pad };
         let header = BITMAPINFOHEADER {
             biSize: size_of::<BITMAPINFOHEADER>() as u32,
@@ -145,8 +196,8 @@ fn draw(rows: &[Row], width: i32, height: i32, (size, background): (i32, i32)) -
         let cover: Vec<u8> = pixels.iter().map(|p| p[1]).collect();
         pixels.fill([0; 4]);
         print(false);
-        let back = [0, 110, 235][background.clamp(0, 2) as usize];
-        let e = edge as usize;
+        let back = [0, 110, 235][look.background.clamp(0, 2) as usize];
+        let (e, s) = (edge as usize, shadow as usize);
         for y in 0..h {
             for x in 0..w {
                 let mut near = 0;
@@ -155,8 +206,11 @@ fn draw(rows: &[Row], width: i32, height: i32, (size, background): (i32, i32)) -
                         near = near.max(cover[yy * w + xx]);
                     }
                 }
+                for by in 1..=s.min(y).min(x) {
+                    near = near.max(cover[(y - by) * w + x - by]);
+                }
                 // A soft dark edge, then the letters over it.
-                let shade = (u32::from(near) * 200 / 255) as u8;
+                let shade = (u32::from(near) * dark / 255) as u8;
                 pixels[y * w + x][3] = cover[y * w + x].max(shade).max(back);
             }
         }
@@ -217,6 +271,22 @@ fn rows(now: Instant) -> Vec<Row> {
         .collect()
 }
 
+/// Where the top of our lines goes, if they are this high together.
+fn top(look: &Look, width: i32, height: i32, ours: i32) -> i32 {
+    if look.position == 2 {
+        return height * 7 / 100;
+    }
+    // Above what the game shows itself.
+    let (size, texts) = &look.theirs;
+    let rows: Vec<Row> = texts.iter().map(|text| (String::new(), TEXT, plain(text))).collect();
+    let theirs = wrap(&rows, width, letters(*size, height)).map_or(0, |t| t.lines.len() as i32 * t.line + t.line / 2);
+    let mut bottom = height * 9 / 100 + theirs;
+    if look.position == 1 {
+        bottom = bottom.max(height * 25 / 100);
+    }
+    (height - bottom - ours).max(0)
+}
+
 /// Shows the stage's lines over the game for good. `hidden` is asked every
 /// frame, for the pause menu.
 pub fn run(hidden: impl Fn() -> bool) {
@@ -262,7 +332,7 @@ pub fn run(hidden: impl Fn() -> bool) {
                 game = game_window(window);
             }
             let rows = if hidden() { Vec::new() } else { rows(Instant::now()) };
-            let look = (SIZE_OPTION.load(Relaxed), BACKGROUND_OPTION.load(Relaxed));
+            let look = LOOK.lock().unwrap_or_else(|e| e.into_inner()).clone();
             let mut show = false;
             if let Some(game) = game.filter(|&g| !rows.is_empty() && GetForegroundWindow() == g && IsIconic(g) == 0) {
                 let (mut r, mut corner) = (RECT::default(), POINT::default());
@@ -271,12 +341,12 @@ pub fn run(hidden: impl Fn() -> bool) {
                 let now = Some((rows, (corner.x, corner.y, r.right, r.bottom), look));
                 show = now == drawn;
                 if !show
-                    && let Some((rows, ..)) = &now
+                    && let Some((rows, _, look)) = &now
                     && let Some(p) = draw(rows, r.right, r.bottom, look)
                 {
                     let at = POINT {
                         x: corner.x + (r.right - p.size.cx) / 2,
-                        y: corner.y + r.bottom - r.bottom * 9 / 100 - p.size.cy,
+                        y: corner.y + top(look, r.right, r.bottom, p.size.cy),
                     };
                     let blend = BLENDFUNCTION {
                         BlendOp: AC_SRC_OVER as u8,
@@ -310,5 +380,24 @@ pub fn run(hidden: impl Fn() -> bool) {
             frame = frame.wrapping_add(1);
             std::thread::sleep(Duration::from_millis(15));
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn stays_clear_of_the_games_lines() {
+        assert_eq!(plain("~HC_0x00000333~Zach:~s~ Turn~n~that off."), "Zach: Turn that off.");
+        let look = |position, texts: &[&str]| {
+            let theirs = (1, texts.iter().map(|&t| t.into()).collect());
+            top(&Look { size: 1, background: 0, edge: 0, position, theirs }, 1920, 1080, 100)
+        };
+        let alone = look(0, &[]);
+        assert_eq!(alone, 1080 - 97 - 100);
+        let (one, two) = (look(0, &["Hi."]), look(0, &["Hi.", &"Hello there. ".repeat(20)]));
+        assert!(two < one && one < alone - 25, "{two} {one}");
+        assert_eq!((look(1, &["Hi."]), look(2, &["Hi."])), (1080 - 270 - 100, 75));
     }
 }

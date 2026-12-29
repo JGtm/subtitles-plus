@@ -8,6 +8,13 @@ use std::{fs, io};
 use crate::clips::Kind;
 use crate::language;
 
+/// How our subtitles look. auto, the first of each, is what the game does.
+const SIZES: Choices = &[("auto", c"Auto"), ("small", c"Small"), ("medium", c"Medium"), ("large", c"Large")];
+const BACKGROUNDS: Choices = &[("auto", c"Auto"), ("none", c"None"), ("light", c"Light"), ("dark", c"Dark")];
+const EDGES: Choices =
+    &[("auto", c"Auto"), ("none", c"None"), ("thin", c"Thin"), ("thick", c"Thick"), ("shadow", c"Shadow")];
+const POSITIONS: Choices = &[("auto", c"Auto"), ("higher", c"Higher"), ("top", c"Top")];
+
 /// What the file says when the mod makes it, at its first start.
 pub const FILE: &str = include_str!("SubtitlesPlus.ini");
 
@@ -42,6 +49,11 @@ pub struct Settings {
     pub street_cutoff: i32,
     pub shout_cutoff: i32,
     pub police_radio_cutoff: i32,
+    /// Which of `SIZES`, `BACKGROUNDS`, `EDGES` and `POSITIONS`.
+    pub size: i32,
+    pub background: i32,
+    pub edge: i32,
+    pub position: i32,
     pub names: bool,
     pub name_colors: bool,
     /// The first is for the radio and TV, the second for people and the police
@@ -74,6 +86,10 @@ impl Settings {
         street_cutoff: 0,
         shout_cutoff: 0,
         police_radio_cutoff: 0,
+        size: 0,
+        background: 0,
+        edge: 0,
+        position: 0,
         names: true,
         name_colors: true,
         hide_for_game_lines: true,
@@ -126,6 +142,10 @@ impl Settings {
             "street_cutoff" => Field::Number(&mut self.street_cutoff, CUTOFF),
             "shout_cutoff" => Field::Number(&mut self.shout_cutoff, CUTOFF),
             "police_radio_cutoff" => Field::Number(&mut self.police_radio_cutoff, CUTOFF),
+            "size" => Field::Choice(&mut self.size, SIZES),
+            "background" => Field::Choice(&mut self.background, BACKGROUNDS),
+            "edge" => Field::Choice(&mut self.edge, EDGES),
+            "position" => Field::Choice(&mut self.position, POSITIONS),
             "names" => Field::Switch(&mut self.names),
             "name_colors" => Field::Switch(&mut self.name_colors),
             "hide_for_game_lines" => Field::Switch(&mut self.hide_for_game_lines),
@@ -135,6 +155,11 @@ impl Settings {
             "warn_if_off" => Field::Switch(&mut self.warn_if_off),
             _ => return None,
         })
+    }
+
+    /// Somebody wants another look than the game's own subtitles have.
+    pub fn has_own_look(&self) -> bool {
+        [self.size, self.background, self.edge, self.position] != [0; 4]
     }
 
     /// The value of a switch, 0 or 1, or of a number.
@@ -305,7 +330,7 @@ pub const FOR_SCENES: Settings = {
 
 /// What a line in the file can begin with.
 #[cfg(test)]
-pub const KEYS: [&str; 25] = [
+pub const KEYS: [&str; 29] = [
     "language",
     "podcasts",
     "talk_shows",
@@ -323,6 +348,10 @@ pub const KEYS: [&str; 25] = [
     "street_cutoff",
     "shout_cutoff",
     "police_radio_cutoff",
+    "size",
+    "background",
+    "edge",
+    "position",
     "names",
     "name_colors",
     "hide_for_game_lines",
@@ -399,6 +428,17 @@ mod tests {
         assert_eq!(s.write(&["street", "news"], "ads = no\r\n"), "ads = no\r\nstreet = no\r\nnews = no\r\n");
         assert_eq!(s.write(&["tv_distance"], ""), "tv_distance = 20\n");
         assert_eq!(s.write(&["news"], "news ="), "news =no");
+    }
+
+    #[test]
+    fn auto_is_the_games_own_look() {
+        assert!(!Settings::default().has_own_look());
+        for key in ["size", "background", "edge", "position"] {
+            assert_eq!(Settings::choices(key).unwrap()[0].0, "auto");
+            let mut s = Settings::default();
+            s.set(key, 1);
+            assert!(s.has_own_look(), "{key}");
+        }
     }
 
     #[test]

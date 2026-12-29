@@ -126,6 +126,24 @@ const PAGE: &[(&CStr, &[Row])] = &[
         ],
     ),
     (
+        c"Look of these subtitles",
+        &[
+            (
+                "size",
+                c"Size",
+                c"Auto is the size in the game's settings. With anything but Auto in this part, the mod draws its \
+                  subtitles itself, which needs the game borderless or in a window.",
+            ),
+            ("background", c"Background", c"The box behind the text. Auto is what the game's settings say."),
+            ("edge", c"Edge", c"The dark edge around the letters. Auto is like the game's."),
+            (
+                "position",
+                c"Position",
+                c"Auto is at the bottom, above the game's own line. Higher is a quarter up the screen.",
+            ),
+        ],
+    ),
+    (
         c"Names",
         &[
             (
@@ -354,7 +372,7 @@ mod tests {
         p: Text, l: Text, _: Text, all: *const Text, n: u32, v: i32, f: OnChange, u: *mut c_void, _: *mut Handle,
     ) -> i32 {
         let last = unsafe { CStr::from_ptr(*all.add(n as usize - 1)) };
-        assert_eq!(last, c"Russian");
+        assert!([c"Russian", c"Large", c"Dark", c"Shadow", c"Top"].contains(&last));
         put(p, l, v, Some((0, n as i32 - 1, 1)), Some((f, u as usize)))
     }
 
@@ -426,7 +444,7 @@ mod tests {
         let old = Table { size: std::mem::offset_of!(Table, _is_menu_open) as u32, _minor: 0, ..table() };
         let (_, missing) = unsafe { put_up(&old, &Settings::default()) }.unwrap();
         let up = UP.take();
-        assert_eq!((up.len(), missing), (1 + keys().count() - 9, 9)); // no headings, numbers or lists
+        assert_eq!((up.len(), missing), (1 + keys().count() - 13, 13)); // no headings, numbers or lists
         assert!(up.iter().all(|row| row.range.is_none()));
         let refused = |table: *const Table| unsafe { put_up(table, &Settings::default()) }.is_none();
         assert!(refused(std::ptr::null()));

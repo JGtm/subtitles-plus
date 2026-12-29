@@ -73,6 +73,8 @@ The mod has its own page in VISE's menu, where you can switch each kind of subti
 1. In the game, press F4 or Insert to open VISE's menu.
 2. Go to **Extensions & Custom Menus**, then **Subtitles Plus**.
 
+Under **Look of these subtitles** you can choose the size, background, edge and position. Auto, the default, puts them in the game's own subtitle box, so they have the size and background from the game's settings. With anything else the mod draws its subtitles itself, which needs the game borderless or in a window. The game's own subtitles stay the way they are.
+
 Changes work right away. The same settings are in `SubtitlesPlus\SubtitlesPlus.ini`, which the mod makes at its first start.
 
 To keep the screen calm, TVs and people only count within 4 meters. The police, Jason, Lucia and anybody who shouts count from 8, and megaphones from anywhere. Want more on the screen? Raise the street distance and the TV distance, up to 100 meters. Want less? Switch off People in the street or Police radio. Do subtitles stay too long when you walk or drive away? Set a cutoff in meters for TVs, people, shouts or the police radio.

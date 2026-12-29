@@ -22,7 +22,7 @@ __declspec(noinline) uint8_t WINAPI native_begin(uint8_t *o, uint32_t format, ui
 __declspec(noinline) void WINAPI native_stream(uint8_t *o) { if (o != object) changed++; InterlockedIncrement(&calls); }
 __declspec(noinline) void WINAPI native_decode(const Request *r) { if (r->bytes != 14 || r->drop != 9 || r->channels != 2) changed++; InterlockedIncrement(&calls); }
 static void make_native(void) { // two sections more, and the jumps by way of a page nearby
-    *(uint16_t *)(img + 0x86) = 1; *(uint16_t *)(img + 0x94) = 0xf0; memcpy(img + 0x188, ".pcdata", 8); *(uint32_t *)(img + 0xd0) += 0x4000; object = calloc(1, 0x6000);
+    *(uint16_t *)(img + 0x86) = 1; *(uint16_t *)(img + 0x94) = 0xf0; if (*getenv("NATIVE") == '1') memcpy(img + 0x188, ".pcdata", 8); *(uint32_t *)(img + 0xd0) += 0x6000; object = calloc(1, 0x6000);
     void *ours[4] = {native_begin, native_stream, native_stream, native_decode}; DWORD old;
     for (int i = 0; i < 4; i++) { uint8_t *relay = img + 0x2000 + i * 16, *at = img + OPUS[i]; memcpy(relay, "\xff\x25\0\0\0\0", 6); memcpy(relay + 6, &ours[i], 8);
         memset(at, 0xcc, 10); *at = 0xe9; *(int32_t *)(at + 1) = (int32_t)(relay - (at + 5)); }
@@ -339,6 +339,16 @@ int main(int argc, char **argv) { // game.exe <mod.asi> <lines|videos|street|cha
         SAY("somebody has SubtitlesPlus.ini open"); char ini[600]; snprintf(ini, sizeof ini, "%.*sSubtitlesPlus\\SubtitlesPlus.ini", (int)(strrchr(argv[1], '\\') + 1 - argv[1]), argv[1]);
         HANDLE f = CreateFileA(ini, GENERIC_READ, FILE_SHARE_READ, 0, OPEN_EXISTING, 0, 0); if (f == INVALID_HANDLE_VALUE) printf("%s: %lu\n", ini, GetLastError()); press("Ads", 1); wait(1);
         SAY("and closes it"); CloseHandle(f); press("Station jingles", 1); wait(1); page(); puts("END"); return 0; }
+    if (!strcmp(argv[2], "style")) { // another look, which the game's box can't have
+        HMODULE m = LoadLibraryA("vise-menu.asi"); if (!m) { puts("no menu"); return 5; }
+        void (*press)(const char *, int) = (void *)GetProcAddress(m, "testPress"); wait(1.2); *(int *)(o + 0x2f8) = 2; *(int *)(o + 0x364) = 1;
+        SAY("all auto"); tune("radio_media_player"); play(0, 1233, 18.4); wait(2); SAY("SHOT auto");
+        SAY("no background"); press("Background", 1); wait(1.5); SAY("SHOT none"); SAY("dark, large"); HOLD("Background", 1, 2); HOLD("Size", 1, 3); play(0, 1233, 18.4); wait(1.5); SAY("SHOT dark");
+        SAY("none, small, a shadow, higher"); HOLD("Background", -1, 2); HOLD("Size", -1, 2); HOLD("Edge", 1, 4); press("Position", 1); play(0, 1233, 18.4); wait(1.5); SAY("SHOT shadow");
+        SAY("a thick edge, at the top"); press("Edge", -1); press("Position", 1); play(0, 1233, 18.4); wait(1.5); SAY("SHOT thick");
+        SAY("at the bottom, with a line of the game's"); HOLD("Position", -1, 2); press("Radio and TV step aside", 1); play(0, 1233, 18.4); line("~HC_0x00000333~Zach:~s~ Come on, we have to go.", 3500); wait(1.5); SAY("SHOT above");
+        SAY("all auto again"); HOLD("Edge", -1, 3); HOLD("Size", -1, 1); HOLD("Background", -1, 1); play(0, 1233, 18.4); wait(2.5); SAY("SHOT again");
+        tune(0); play(0, 0, 0); wait(1); puts("END"); return 0; }
     if (!strcmp(argv[2], "language")) { // the game's language, which can change, and the one from the menu
         HMODULE m = LoadLibraryA("vise-menu.asi"); if (!m) { puts("no menu"); return 5; }
         void (*press)(const char *, int) = (void *)GetProcAddress(m, "testPress"); void (*speaks)(uint32_t) = (void *)GetProcAddress(GetModuleHandleA("ViceHook.dll"), "testLanguage");
