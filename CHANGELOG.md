@@ -1,6 +1,6 @@
 # Changelog
 
-## Subtitles Plus v1.1.0 (not released yet)
+## Subtitles Plus v1.1.0
 
 - Subtitles follow the game's language, or the one chosen in the menu.
 - Spanish and Russian for the radio, podcasts, TV, phone videos and police radio. Street talk is still in English.
