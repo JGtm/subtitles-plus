@@ -35,7 +35,7 @@ Not every video has subtitles yet:
 
 - Most of those without have only music or no speech at all. Songs are left out, since lyrics aren't included.
 - Four short phone videos are as long and as large as another one, and the mod can't tell them apart yet.
-- Three cartoon episodes with sexual jokes about teenagers are left out on purpose.
+- Three cartoon episodes on TV don't have subtitles.
 
 Found another one? Fan-made subtitles are welcome: open an [issue](https://github.com/nemojinn/subtitles-plus/issues/new) with what is said and when, and the `Video` line for it from `SubtitlesPlus\SubtitlesPlus.log`. You'll be named in the changelog.
 

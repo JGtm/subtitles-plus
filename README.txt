@@ -50,8 +50,7 @@ in Russian yet. Song lyrics aren't in it. Most of the street lines were written
 down by a machine, so expect a wrong word now and then.
 
 Some videos have no subtitles: those with only music or no speech, four phone
-videos that the mod can't tell from others yet, and three cartoon episodes with
-sexual jokes about teenagers, which are left out on purpose.
+videos that the mod can't tell from others yet, and three cartoon episodes on TV.
 
 What the game shows itself doesn't come up twice, and the radio and TV step
 aside while the game shows a line of its own.
