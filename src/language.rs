@@ -49,17 +49,39 @@ pub fn of_a_locale(name: &str) -> &'static str {
     }
 }
 
-/// What to say when the game's own subtitles are off, short enough for VISE's notes.
+/// What to say when the game's own subtitles are off or only on for missions,
+/// short enough for VISE's notes. The game calls the right choice On in English,
+/// and Yes in the others.
 pub fn subtitles_are_off(language: &str) -> [&'static str; 2] {
     match language.split('-').next() {
         Some("es") => {
-            ["Subtitles Plus: los subtítulos del juego no están activos.", "Ponlos en Sí en los ajustes del juego."]
+            ["Subtitles Plus: los subtítulos del juego no están en Sí.", "Ponlos en Sí en los ajustes del juego."]
         }
         Some("fr") => {
-            ["Subtitles Plus : les sous-titres du jeu sont désactivés.", "Mettez-les sur Oui dans les réglages du jeu."]
+            ["Subtitles Plus : sous-titres du jeu pas réglés sur Oui.", "Mettez-les sur Oui dans les réglages du jeu."]
         }
-        Some("ru") => ["Subtitles Plus: субтитры в игре выключены.", "Включите их (Да) в настройках игры."],
-        _ => ["Subtitles Plus: the game's subtitles are off.", "Set Subtitles to Yes in the game's settings."],
+        Some("ru") => ["Subtitles Plus: субтитры в игре включены не всегда.", "Выберите «Да» в настройках игры."],
+        _ => ["Subtitles Plus: the game's subtitles aren't fully on.", "Set Subtitles to On in the game's settings."],
+    }
+}
+
+/// What to say at the start.
+pub fn it_runs(language: &str, version: &str) -> String {
+    match language.split('-').next() {
+        Some("es") => format!("Subtitles Plus {version} está activo. Ajustes: F4"),
+        Some("fr") => format!("Subtitles Plus {version} est actif. Réglages : F4"),
+        Some("ru") => format!("Subtitles Plus {version} работает. Настройки: F4"),
+        _ => format!("Subtitles Plus {version} is running. Settings: F4"),
+    }
+}
+
+/// What to say when there's a newer version.
+pub fn there_is_a_new_one(language: &str, version: &str) -> String {
+    match language.split('-').next() {
+        Some("es") => format!("Ya salió Subtitles Plus {version}. Está en GitHub."),
+        Some("fr") => format!("Subtitles Plus {version} est sorti. Voir GitHub."),
+        Some("ru") => format!("Вышла Subtitles Plus {version}. Она на GitHub."),
+        _ => format!("Subtitles Plus {version} is out. Get it on GitHub."),
     }
 }
 
@@ -200,7 +222,10 @@ mod tests {
     #[test]
     fn notes_fit_their_place() {
         for (code, _) in CHOICES {
-            assert!(subtitles_are_off(code).iter().all(|line| line.chars().count() <= 60), "{code}");
+            let [one, two] = subtitles_are_off(code).map(str::to_owned);
+            for line in [one, two, it_runs(code, "1.10.12"), there_is_a_new_one(code, "1.10.12")] {
+                assert!(line.chars().count() <= 57, "{code}: {line}");
+            }
         }
         assert_ne!(subtitles_are_off("es-419"), subtitles_are_off("en"));
     }

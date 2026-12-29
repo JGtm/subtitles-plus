@@ -2,6 +2,7 @@
 
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
+use std::sync::mpsc::{Receiver, channel};
 use std::time::{Duration, Instant};
 
 use windows_sys::Win32::Foundation::{ERROR_ALREADY_EXISTS, GetLastError, HMODULE};
@@ -24,7 +25,7 @@ use crate::street::{Screen, Street, bare};
 use crate::talk::{Book, Talk};
 use crate::vicehook::{self, Hook, stage};
 use crate::window::{self, Look};
-use crate::{hook, paint};
+use crate::{hook, paint, update};
 
 const TICK: Duration = Duration::from_millis(15);
 /// VISE loads along with Vodka; if it isn't here by now it isn't coming.
@@ -175,6 +176,7 @@ fn work(module: usize, dir: &Path) {
     if !unsafe { GetModuleHandleW(w!("radio-subs.asi")) }.is_null() {
         log!("radio-subs.asi is running too. Take it out of the mods folder, or podcasts get two sets of subtitles");
     }
+    let newer = settings.check_for_updates.then(ask_for_a_newer_one);
     let worker = Worker {
         module,
         settings,
@@ -201,9 +203,26 @@ fn work(module: usize, dir: &Path) {
         speaker_names: true,
         off: Duration::ZERO,
         note: None,
+        notes: Vec::new(),
+        greeted: false,
+        newer,
         diary: Diary::default(),
     };
     worker.run();
+}
+
+/// Asks GitHub in the background. The answer only comes if there is one.
+fn ask_for_a_newer_one() -> Receiver<String> {
+    let (tell, newer) = channel();
+    let _ = std::thread::Builder::new().name("SubtitlesPlus update".into()).spawn(move || match update::look() {
+        Ok(Some(version)) => {
+            log!("Subtitles Plus {version} is out, on GitHub");
+            let _ = tell.send(version);
+        }
+        Ok(None) => log!("There is no newer version of Subtitles Plus"),
+        Err(why) => log!("Can't tell whether there's a newer version: {why}"),
+    });
+    newer
 }
 
 struct Worker {
@@ -245,7 +264,12 @@ struct Worker {
     /// How long somebody has been playing with the game's subtitles off, and
     /// until when our window says so.
     off: Duration,
-    note: Option<Instant>,
+    note: Option<(Instant, Vec<String>)>,
+    /// What we have yet to say, and whether we have said hello.
+    notes: Vec<String>,
+    greeted: bool,
+    /// Where the answer about a newer version comes from.
+    newer: Option<Receiver<String>>,
     diary: Diary,
 }
 
@@ -492,7 +516,7 @@ impl Worker {
             })
             .collect();
         self.follow_the_street(now, &view, theirs, names, &mut want);
-        self.say_if_off(now, &view, &mut want);
+        self.say(now, &view, &mut want);
         if !view.paused {
             let mut stage = stage();
             if stage.runs && !std::mem::replace(&mut self.script_runs, true) {
@@ -505,33 +529,49 @@ impl Worker {
         }
     }
 
-    /// Nothing of ours shows while the game's subtitles are off, and people think
-    /// that the mod doesn't work. So it says why, once each time.
-    fn say_if_off(&mut self, now: Instant, view: &View, want: &mut Vec<Want>) {
+    /// Says hello, that there's a newer version, and that nothing of ours shows
+    /// while the game's subtitles are off, or people think the mod doesn't work.
+    fn say(&mut self, now: Instant, view: &View, want: &mut Vec<Want>) {
+        let language = self.words[self.language].0;
         if view.subtitles {
-            (self.off, self.note) = (Duration::ZERO, None);
+            self.off = Duration::ZERO;
         } else if view.playing && !view.paused && self.off < OFF {
             self.off += TICK;
             if self.off >= OFF {
-                log!("The game's subtitles are off or only on for missions, so nothing shows. Set them to Yes");
-                let lines = language::subtitles_are_off(self.words[self.language].0);
-                match self.window {
-                    _ if !self.settings.warn_if_off => {}
-                    Some(true) => self.note = Some(now + NOTE),
-                    _ if vicehook::note(&lines) => {}
-                    _ => log!("This ViceHook can't put up notes, so only the log says so"),
+                log!("The game's subtitles are off or only on for missions, so nothing shows. Set them to On");
+                if self.settings.warn_if_off {
+                    self.notes.extend(language::subtitles_are_off(language).map(Into::into));
                 }
             }
         }
-        if let Some(until) = self.note.filter(|&until| now < until) {
-            let lines = language::subtitles_are_off(self.words[self.language].0);
+        if view.playing && !view.paused {
+            if !std::mem::replace(&mut self.greeted, true) && self.settings.note_at_start {
+                self.notes.push(language::it_runs(language, update::VERSION));
+            }
+            if let Some(version) = self.newer.as_ref().and_then(|newer| newer.try_recv().ok()) {
+                self.notes.push(language::there_is_a_new_one(language, &version));
+            }
+            // VISE puts them up in the corner, our window among the subtitles.
+            if self.notes.is_empty() || self.script_runs && vicehook::note(&self.notes) {
+                self.notes.clear();
+            } else if self.window == Some(true) {
+                let before = self.note.take().filter(|(until, _)| now < *until).map_or(Vec::new(), |(_, lines)| lines);
+                self.note = Some((now + NOTE, before.into_iter().chain(self.notes.drain(..)).collect()));
+            } else if self.script_runs {
+                log!("This ViceHook can't put up notes, so only the log says: {}", self.notes.join(" "));
+                self.notes.clear();
+            }
+        }
+        if self.window == Some(true)
+            && let Some((until, lines)) = self.note.as_ref().filter(|(until, _)| now < *until)
+        {
             want.extend((0..).zip(lines).map(|(line, text)| Want {
                 key: (NOTICE, line),
                 name: None,
                 color: None,
-                text: text.into(),
-                since: until - NOTE,
-                until,
+                text: text.clone(),
+                since: *until - NOTE,
+                until: *until,
             }));
         }
     }

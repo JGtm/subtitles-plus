@@ -30,7 +30,7 @@ By hand:
 To uninstall, start Uninstall.cmd or delete SubtitlesPlus.asi and the
 SubtitlesPlus folder.
 
-Set Subtitles to Yes in the game's own settings. With Off or mission-only,
+Set Subtitles to On in the game's own settings. With Off or mission-only,
 nothing from this mod shows either. Size, background and speaker names follow
 those settings too.
 
@@ -72,6 +72,10 @@ more? Raise the TV distance and the street distance, up to 100 meters.
 The look can be changed too: size, background, edge and position. Auto, the
 default, follows the game's settings. With anything else the mod draws its
 subtitles itself, which needs the game borderless or in a window.
+
+When you start to play, a note says that the mod runs, and another one if there's
+a newer version. For that the mod asks GitHub once per start. It never downloads
+or installs anything. Both can be switched off, and then it doesn't go online.
 
 Subtitles stay too long when you walk or drive away? Set a cutoff in meters for
 TVs, people, shouts or the police radio.

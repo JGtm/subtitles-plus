@@ -229,7 +229,7 @@ const COLORS: usize = 0x09e2_4db8;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Options {
-    /// Subtitles are set to Yes.
+    /// Subtitles are set to On (Yes in some languages).
     pub subtitles: bool,
     pub speaker_names: bool,
     /// 1 small, 2 medium, 3 large.

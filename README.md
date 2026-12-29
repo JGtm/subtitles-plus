@@ -72,7 +72,7 @@ You need GTA VI build 1.0.2.1 on a launcher such as Vodka or Tequila, and [VISE]
 3. Copy `SubtitlesPlus.asi` and the `SubtitlesPlus` folder into it, next to each other.
 4. If you have `radio-subs.asi`, remove it. Otherwise podcasts get two sets of subtitles.
 
-**Set Subtitles to Yes in the game's own settings.** With Off or mission-only, nothing from this mod shows either. The mod tells you when that's the case.
+**Set Subtitles to On in the game's own settings.** With Off or mission-only, nothing from this mod shows either. The mod tells you when that's the case.
 
 To uninstall, run `Uninstall.cmd` or delete the same two things.
 
@@ -84,6 +84,8 @@ The mod has its own page in VISE's menu, where you can switch each kind of subti
 2. Go to **Extensions & Custom Menus**, then **Subtitles Plus**.
 
 Under **Look of these subtitles** you can choose the size, background, edge and position. Auto, the default, puts them in the game's own subtitle box, so they have the size and background from the game's settings. With anything else the mod draws its subtitles itself, which needs the game borderless or in a window. The game's own subtitles stay the way they are.
+
+When you start to play, a note says that the mod runs, and another one if there's a newer version. For that the mod asks GitHub once per start. It never downloads or installs anything, and both notes can be switched off. With **Say when there's a new version** off, the mod doesn't go online at all.
 
 Changes work right away. The same settings are in `SubtitlesPlus\SubtitlesPlus.ini`, which the mod makes at its first start.
 

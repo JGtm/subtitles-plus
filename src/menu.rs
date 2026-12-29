@@ -182,13 +182,21 @@ const PAGE: &[(&CStr, &[Row])] = &[
         ],
     ),
     (
-        c"Help",
+        c"Notes",
         &[(
             "warn_if_off",
             c"Say when subtitles are off",
             c"Nothing shows while Subtitles are off or mission-only in the game's settings. The mod says so when you \
               start to play. Normal is on.",
-        )],
+        ),
+            ("note_at_start", c"Say when the mod starts", c"A note that the mod runs, when you start to play. Normal is on."),
+            (
+                "check_for_updates",
+                c"Say when there's a new version",
+                c"Asks GitHub once per start, and never downloads anything. When this is off, the mod doesn't go \
+                  online. Counts from the next start. Normal is on.",
+            ),
+        ],
     ),
 ];
 

@@ -33,6 +33,7 @@ mod settings;
 mod stage;
 mod street;
 mod talk;
+mod update;
 #[cfg(windows)]
 mod vicehook;
 #[cfg(windows)]

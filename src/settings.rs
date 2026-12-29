@@ -64,6 +64,9 @@ pub struct Settings {
     pub tv_delay_ms: i32,
     /// Say so if the game's subtitles are off.
     pub warn_if_off: bool,
+    /// Say that the mod runs, and whether GitHub has a newer version.
+    pub note_at_start: bool,
+    pub check_for_updates: bool,
     pub draw: Draw,
 }
 
@@ -97,6 +100,8 @@ impl Settings {
         delay_ms: 0,
         tv_delay_ms: 0,
         warn_if_off: true,
+        note_at_start: true,
+        check_for_updates: true,
         draw: Draw::Auto,
     };
 }
@@ -153,6 +158,8 @@ impl Settings {
             "delay_ms" => Field::Number(&mut self.delay_ms, DELAY),
             "tv_delay_ms" => Field::Number(&mut self.tv_delay_ms, DELAY),
             "warn_if_off" => Field::Switch(&mut self.warn_if_off),
+            "note_at_start" => Field::Switch(&mut self.note_at_start),
+            "check_for_updates" => Field::Switch(&mut self.check_for_updates),
             _ => return None,
         })
     }
@@ -330,7 +337,7 @@ pub const FOR_SCENES: Settings = {
 
 /// What a line in the file can begin with.
 #[cfg(test)]
-pub const KEYS: [&str; 29] = [
+pub const KEYS: [&str; 31] = [
     "language",
     "podcasts",
     "talk_shows",
@@ -359,6 +366,8 @@ pub const KEYS: [&str; 29] = [
     "delay_ms",
     "tv_delay_ms",
     "warn_if_off",
+    "note_at_start",
+    "check_for_updates",
     "draw",
 ];
 

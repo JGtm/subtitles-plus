@@ -41,11 +41,11 @@ pub fn language() -> Option<u32> {
 static NOTES: Mutex<Vec<CString>> = Mutex::new(Vec::new());
 
 /// Has VISE put these up in the corner of the screen. False if it can't.
-pub fn note(lines: &[&str]) -> bool {
+pub fn note(lines: &[String]) -> bool {
     let can = SCRIPT.get().is_some_and(|(api, _)| api.note.is_some());
     if can {
         let mut notes = NOTES.lock().unwrap_or_else(|e| e.into_inner());
-        notes.extend(lines.iter().filter_map(|line| CString::new(*line).ok()));
+        notes.extend(lines.iter().filter_map(|line| CString::new(line.as_str()).ok()));
     }
     can
 }

@@ -13,7 +13,8 @@ style: chooses another look there, with pictures of our window.
 The others end up with our window and take pictures of it. refused: a ViceHook that turns lines down after the first two. old: one without the subtitle calls.
 late: one that only turns up at the end. They can run side by side.
 With "-native" behind it (game-native, street-native), the game is the one of a native version, Tequila's or Vodka
-Continued's. With NATIVE=2 its new sections have other names."""
+Continued's. With NATIVE=2 its new sections have other names. With ONLINE=1, the mod's
+question for a newer version goes through your proxy."""
 import os, shutil, struct, subprocess, sys, time
 from pathlib import Path
 
@@ -144,7 +145,7 @@ display = f":{80 + ['game', 'videos', 'street', 'chase', 'menu', 'lost', 'refuse
 own = work / "prefix"
 shutil.copytree(prefix, own, symlinks=True, ignore=lambda d, _: ["drive_c"])
 (own / "drive_c").symlink_to(Path(prefix).resolve() / "drive_c")
-env = {"PATH": os.environ["PATH"], "HOME": os.environ["HOME"], "WINEPREFIX": str(own), "WINEDEBUG": "-all", "DISPLAY": display} | ({"NATIVE": os.environ.get("NATIVE", "1")} if native else {})
+env = {"PATH": os.environ["PATH"], "HOME": os.environ["HOME"], "WINEPREFIX": str(own), "WINEDEBUG": "-all", "DISPLAY": display} | ({"NATIVE": os.environ.get("NATIVE", "1")} if native else {}) | ({"https_proxy": os.environ.get("https_proxy", "")} if "ONLINE" in os.environ else {})
 screen = subprocess.Popen(["Xvfb", display, "-screen", "0", "1920x1080x24"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(1)
 win = lambda p: "Z:" + str(p).replace("/", "\\")

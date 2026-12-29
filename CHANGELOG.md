@@ -8,6 +8,7 @@
 - French for the radio, podcasts, police radio and most of the TV and phone videos.
 - Options for the size, background, edge and position of the mod's subtitles. Auto, the default, follows the game's settings.
 - Support for more native versions, like Vodka Continued 1.1.4's.
+- A note when the mod starts, and one when a new version is out. The mod asks GitHub once per start, and never downloads anything. Both can be switched off.
 - A note on the screen when the game's own subtitles are off or mission-only, since nothing shows then.
 - Subtitles go away sooner when you walk or drive away. The menu has a cutoff in meters for TVs, people, shouts and the police radio.
 - Improved Russian for the police radio and names.
