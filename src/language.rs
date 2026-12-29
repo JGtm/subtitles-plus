@@ -8,8 +8,8 @@ use crate::clips::{Library, joaat};
 use crate::talk::Talk;
 
 /// What the setting can be, the way the file has it, and what the menu calls it.
-pub const CHOICES: [(&str, &std::ffi::CStr); 4] =
-    [("auto", c"Same as the game"), ("en", c"English"), ("es", c"Spanish"), ("ru", c"Russian")];
+pub const CHOICES: [(&str, &std::ffi::CStr); 5] =
+    [("auto", c"Same as the game"), ("en", c"English"), ("es", c"Spanish"), ("ru", c"Russian"), ("fr", c"French")];
 pub const ENGLISH: &str = "en";
 
 /// The languages of the game, in the order that the studio's older games number
@@ -54,6 +54,9 @@ pub fn subtitles_are_off(language: &str) -> [&'static str; 2] {
     match language.split('-').next() {
         Some("es") => {
             ["Subtitles Plus: los subtítulos del juego no están activos.", "Ponlos en Sí en los ajustes del juego."]
+        }
+        Some("fr") => {
+            ["Subtitles Plus : les sous-titres du jeu sont désactivés.", "Mettez-les sur Oui dans les réglages du jeu."]
         }
         Some("ru") => ["Subtitles Plus: субтитры в игре выключены.", "Включите их (Да) в настройках игры."],
         _ => ["Subtitles Plus: the game's subtitles are off.", "Set Subtitles to Yes in the game's settings."],

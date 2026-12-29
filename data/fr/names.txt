@@ -1,0 +1,12 @@
+# Subtitles Plus: the names it gives people itself, in French.
+#
+# Each line is a name in English, a tab and the name to show. Change the second one as you like.
+Dispatch	Central
+Helicopter	Hélicoptère
+Police	Police
+Tower	Tour
+Officer	Agent
+Woman	Femme
+Man	Homme
+Jason	Jason
+Lucia	Lucia

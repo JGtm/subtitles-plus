@@ -372,7 +372,7 @@ mod tests {
         p: Text, l: Text, _: Text, all: *const Text, n: u32, v: i32, f: OnChange, u: *mut c_void, _: *mut Handle,
     ) -> i32 {
         let last = unsafe { CStr::from_ptr(*all.add(n as usize - 1)) };
-        assert!([c"Russian", c"Large", c"Dark", c"Shadow", c"Top"].contains(&last));
+        assert!([c"French", c"Large", c"Dark", c"Shadow", c"Top"].contains(&last));
         put(p, l, v, Some((0, n as i32 - 1, 1)), Some((f, u as usize)))
     }
 

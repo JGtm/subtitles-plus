@@ -67,6 +67,11 @@ https://gta.wiki/w/Radio_Stations_in_GTA_VI
 https://gta.guide/gta-6/guides/gta-6-radio-hosts
     Who hosts what.
 
+KandoOo777 - the French translation
+https://github.com/nemojinn/subtitles-plus/issues/7
+    What the radio, TV, phone videos and police radio say, in French. With
+    corrections to the police radio.
+
 matveef2016-hash - the Russian translation
 https://github.com/nemojinn/subtitles-plus/pull/2
     What the radio, TV, phone videos and police radio say, in Russian.

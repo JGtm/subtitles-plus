@@ -44,10 +44,12 @@ WHAT GETS SUBTITLES
     Street         Passers-by, clerks, gangs, the police, Jason and Lucia.
     Police radio   Dispatch, helicopters, and officers who call in.
 
-The text is in English, Spanish and Russian, and follows the game's language.
-You can also choose one in the menu. Street talk is partly in Spanish, and not
-in Russian yet. Song lyrics aren't in it. Most of the street lines were written
-down by a machine, so expect a wrong word now and then.
+The text is in English, Spanish, Russian and French, and follows the game's
+language. You can also choose one in the menu. Street talk is partly in Spanish,
+and not in Russian or French yet. A few other parts of the French are missing
+too. What isn't translated shows in English. Song lyrics aren't in it. Most of
+the street lines were written down by a machine, so expect a wrong word now and
+then.
 
 Some videos have no subtitles: those with only music or no speech, four phone
 videos that the mod can't tell from others yet, and three cartoon episodes on TV.

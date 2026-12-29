@@ -392,7 +392,7 @@ mod tests {
             "line 3: there is no setting called shout",
             "line 4: expected name = value",
             "line 7: tv_distance goes from 1 to 100",
-            "line 9: language is one of auto, en, es, ru",
+            "line 9: language is one of auto, en, es, ru, fr",
         ];
         assert_eq!(wrong, wants);
     }
