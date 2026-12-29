@@ -41892,6 +41892,131 @@
 339157	Todos ustedes, ahora mismo.
 339171	¡Central! No puedo. ¡Mayday! ¡Mayday!
 339213	Eh, negativo.
+339310	Has llegado a Evergreen Mall.
+339311	Has llegado a Fleesa Bank.
+339312	En 200 pies, gira ligeramente a la derecha.
+339313	Gira a la izquierda y enseguida a la izquierda.
+339314	En 500 pies, toma la salida de la izquierda.
+339315	Sal por la izquierda y luego gira a la derecha.
+339316	Has llegado a Rogers Ranch and Shooting Range.
+339317	Continúa por esta carretera durante cinco millas.
+339318	Has llegado a Frontier Adventure Golf.
+339319	En 100 pies, gira ligeramente a la derecha.
+339320	En 400 pies, gira ligeramente a la izquierda.
+339321	En 700 pies, gira a la izquierda.
+339322	En 500 pies, gira ligeramente a la izquierda.
+339323	Señal establecida.
+339324	Has llegado a Vice City Oceanarium.
+339325	Iniciando ruta.
+339326	Has llegado a tu destino.
+339327	En 800 pies, gira a la derecha.
+339328	En 100 pies, tu destino estará a la izquierda.
+339329	En 300 pies, llegarás a tu destino.
+339330	Has llegado a Pee Wee's.
+339331	En 200 pies, gira a la izquierda.
+339332	En 600 pies, gira a la izquierda.
+339333	En 600 pies, gira a la derecha.
+339334	En 800 pies, gira ligeramente a la derecha.
+339335	Toma la próxima salida a la derecha.
+339336	Has llegado a King Gator Adventure Golf.
+339337	En 300 pies, gira a la derecha.
+339338	En 700 pies, gira ligeramente a la izquierda.
+339339	En media milla, gira ligeramente a la izquierda.
+339340	En 100 pies, gira ligeramente a la izquierda.
+339341	Toma la próxima salida a la izquierda.
+339342	Has llegado a Future Leonida Art Museum.
+339343	En 200 pies, gira a la derecha.
+339344	Has llegado a Fleece Field Stadium.
+339345	Has llegado a Berker Shot.
+339346	Gira ligeramente a la derecha.
+339347	Continúa por esta carretera durante una milla.
+339348	En 800 pies, gira ligeramente a la izquierda.
+339349	Has llegado a Courtland Park Tennis Complex.
+339350	En 200 pies, gira ligeramente a la izquierda.
+339351	Has llegado al Door Hotel.
+339352	En 400 pies, gira a la izquierda.
+339353	En un cuarto de milla, gira ligeramente a la izquierda.
+339354	Has llegado a Marbles.
+339355	En 100 pies, gira a la izquierda.
+339356	Continúa por esta carretera durante un cuarto de milla.
+339357	Has llegado a Griffin Shooting Range.
+339358	Continúa por esta carretera durante siete millas.
+339359	En 200 pies, tu destino estará a la derecha.
+339360	Has llegado al centro de artes de Vice City.
+339361	Has llegado a Marshland Animal Park.
+339362	En 100 pies, llegarás a tu destino.
+339363	Señal restablecida.
+339364	Haz un cambio de sentido cuando sea posible.
+339365	Has llegado a Bean Machine.
+339366	En media milla, gira a la derecha.
+339367	Sal por la izquierda y luego gira a la izquierda.
+339368	Has llegado a Genesis Hardin Concert Hall.
+339369	En 800 pies, gira a la izquierda.
+339370	Sal por la derecha y luego gira a la izquierda.
+339371	Continúa por esta carretera durante media milla.
+339372	Has llegado a The Vault.
+339373	Has llegado a Taco Balm.
+339374	Gira a la derecha y enseguida a la derecha.
+339375	Has llegado a Thrillbilly Mud Club.
+339376	Has llegado a 919.
+339377	En 400 pies, gira a la derecha.
+339378	Gira a la izquierda y enseguida a la derecha.
+339379	Has llegado a Mount Hales Country Club.
+339380	En 100 pies, gira a la derecha.
+339381	Continúa por esta carretera.
+339382	En 300 pies, gira a la izquierda.
+339383	En 600 pies, gira ligeramente a la izquierda.
+339384	En 100 pies, tu destino estará a la derecha.
+339385	Has llegado a Boone Speedway.
+339386	Has llegado a Vice City International Airport.
+339387	Gira ligeramente a la izquierda.
+339388	Has llegado a Leaf Links Country Club.
+339389	Continúa por esta carretera durante seis millas.
+339390	Recalculando ruta.
+339391	Has llegado a St. Vitus Medical Center.
+339392	Gira a la izquierda.
+339393	Has llegado a Vice City Cruise Terminal.
+339394	Continúa por esta carretera durante tres millas.
+339395	Has llegado a Gellhorn Motorsports Club.
+339396	En un cuarto de milla, gira a la derecha.
+339397	Continúa por esta carretera durante 500 pies.
+339398	En 300 pies, gira ligeramente a la derecha.
+339399	Vuelve a la ruta marcada.
+339400	Has llegado a Sahara Arena.
+339401	En 500 pies, gira a la derecha.
+339402	En 200 pies, tu destino estará a la izquierda.
+339403	En 900 pies, gira ligeramente a la izquierda.
+339404	Gira a la derecha.
+339405	Señal perdida.
+339406	Has llegado a Vice City Hospital.
+339407	En 900 pies, gira a la derecha.
+339408	En un cuarto de milla, gira a la izquierda.
+339409	En 300 pies, tu destino estará a la derecha.
+339410	Has llegado a Maize Bank.
+339411	Has llegado al Y Hotel.
+339412	En media milla, gira a la izquierda.
+339413	Gira a la derecha y enseguida a la izquierda.
+339414	En 900 pies, gira a la izquierda.
+339415	Continúa por esta carretera durante dos millas.
+339416	Has llegado a Ambrosia Raceway.
+339417	Has llegado a Wildland Zoo.
+339418	En 500 pies, toma la salida de la derecha.
+339419	En 200 pies, llegarás a tu destino.
+339420	En 300 pies, gira ligeramente a la izquierda.
+339421	En 300 pies, tu destino estará a la izquierda.
+339422	En 900 pies, gira ligeramente a la derecha.
+339423	Has llegado a Eris.
+339424	En media milla, gira ligeramente a la derecha.
+339425	En 400 pies, gira a la derecha.
+339426	En 500 pies, gira ligeramente a la derecha.
+339427	Sal por la derecha y luego gira a la derecha.
+339428	Recalculando ruta.
+339429	Continúa por esta carretera durante cuatro millas.
+339430	En 700 pies, gira ligeramente a la derecha.
+339431	En 700 pies, gira a la derecha.
+339432	En 600 pies, gira ligeramente a la derecha.
+339433	En 500 pies, gira a la izquierda.
+339434	En un cuarto de milla, gira ligeramente a la derecha.
 339498	Recibido. ¿Estás bien?
 339563	¡No, no, no!
 339726	Sí, bueno, se acabó el tiempo, chico.

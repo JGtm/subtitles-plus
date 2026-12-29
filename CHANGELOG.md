@@ -4,6 +4,7 @@
 
 - Subtitles for Snapmatic videos, Weazel News and Megamundo News reports, and more shows and ads: 90 videos, in English, Spanish and Russian.
 - Spanish for the short things people in the street say most, about 51,000 lines. Longer ones stay in English for now.
+- The GPS voice is in Spanish too, and its English lines are cleaned up.
 - A note on the screen when the game's own subtitles are off or mission-only, since nothing shows then.
 - Subtitles go away sooner when you walk or drive away. The menu has a cutoff in meters for TVs, people, shouts and the police radio.
 - Improved Russian for the police radio and names.

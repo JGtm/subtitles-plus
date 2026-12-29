@@ -339321,15 +339321,15 @@
 339316	You have arrived at Rogers Ranch and Shooting Range.
 339317	Continue on this road for five miles.
 339318	You have arrived at Frontier Adventure Golf.
-339319	In one hundred feet, make a slight right turn.
-339320	In four hundred feet, make a slight left turn.
-339321	In seven hundred feet, turn left.
-339322	In five hundred feet, make a slight left turn.
+339319	In 100 feet, make a slight right turn.
+339320	In 400 feet, make a slight left turn.
+339321	In 700 feet, turn left.
+339322	In 500 feet, make a slight left turn.
 339323	Signal established.
 339324	You have arrived at Vice City Oceanarium.
 339325	Starting route.
 339326	You have arrived at your destination.
-339327	In eight hundred feet, turn right.
+339327	In 800 feet, turn right.
 339328	In 100 feet, your destination will be on the left.
 339329	In 300 feet, you will arrive at your destination.
 339330	You have arrived at Pee Wee's.
@@ -339348,23 +339348,23 @@
 339343	In 200 feet, turn right.
 339344	You have arrived at Fleece Field Stadium.
 339345	You have arrived at Berker Shot.
-339346	Make a slight right turn continue.
-339347	On this road for one mile in.
-339348	800 feet make a slight left turn.
-339349	You have arrived at courtland park tennis complex in.
-339350	200 feet make a slight left turn you.
-339351	Have arrived at the door hotel in.
-339352	400 feet turn left in.
-339353	A quarter mile make a slight left turn you.
-339354	Have arrived at marbles in.
-339355	100 feet turn left continue.
-339356	On this road for a quarter mile.
-339357	You have arrived at griffin shooting range continue.
-339358	On this road for seven miles.
-339359	In 200 feet your destination will be on right you.
-339360	Have arrived at the Vice City arts center.
-339361	You have arrived at marshland animal park in.
-339362	100 feet you will arrive at your destination.
+339346	Make a slight right turn.
+339347	Continue on this road for one mile.
+339348	In 800 feet, make a slight left turn.
+339349	You have arrived at Courtland Park Tennis Complex.
+339350	In 200 feet, make a slight left turn.
+339351	You have arrived at the Door Hotel.
+339352	In 400 feet, turn left.
+339353	In a quarter mile, make a slight left turn.
+339354	You have arrived at Marbles.
+339355	In 100 feet, turn left.
+339356	Continue on this road for a quarter mile.
+339357	You have arrived at Griffin Shooting Range.
+339358	Continue on this road for seven miles.
+339359	In 200 feet, your destination will be on the right.
+339360	You have arrived at the Vice City arts center.
+339361	You have arrived at Marshland Animal Park.
+339362	In 100 feet, you will arrive at your destination.
 339363	Signal re-established.
 339364	Make a U-turn when possible.
 339365	You have arrived at Bean Machine.
@@ -339374,15 +339374,15 @@
 339369	In 800 feet, turn left.
 339370	Exit on the right, then turn left.
 339371	Continue on this road for half a mile.
-339372	You have arrived at The Vault. You.
-339373	Have arrived at Taco Balm.
-339374	Turn right then immediately turn right you.
-339375	Have arrived at Thrillbilly Mud Club you.
-339376	Have arrived at 919 and...
-339377	400 feet make a right turn turn.
-339378	Left then immediately turn right you.
-339379	Have arrived at Mount Hales Country Club.
-339380	And 100 feet turn right continue.
+339372	You have arrived at The Vault.
+339373	You have arrived at Taco Balm.
+339374	Turn right, then immediately turn right.
+339375	You have arrived at Thrillbilly Mud Club.
+339376	You have arrived at 919.
+339377	In 400 feet, make a right turn.
+339378	Turn left, then immediately turn right.
+339379	You have arrived at Mount Hales Country Club.
+339380	In 100 feet, turn right.
 339381	Continue on this road.
 339382	In 300 feet, turn left.
 339383	In 600 feet, make a slight left turn.
@@ -339392,8 +339392,8 @@
 339387	Make a slight left turn.
 339388	You have arrived at Leaf Links Country Club.
 339389	Continue on this road for six miles.
-339390	Recalculating route. You.
-339391	Have arrived at St. Vitus Medical Center.
+339390	Recalculating route.
+339391	You have arrived at St. Vitus Medical Center.
 339392	Turn left.
 339393	You have arrived at Vice City Cruise Terminal.
 339394	Continue on this road for three miles.
@@ -339401,7 +339401,7 @@
 339396	In a quarter mile, turn right.
 339397	Continue on this road for 500 feet.
 339398	In 300 feet, make a slight right turn.
-339399	Turn to the marked route.
+339399	Return to the marked route.
 339400	You have arrived at Sahara Arena.
 339401	In 500 feet, turn right.
 339402	In 200 feet, your destination will be on the left.
@@ -339413,15 +339413,15 @@
 339408	In a quarter mile, turn left.
 339409	In 300 feet, your destination will be on the right.
 339410	You have arrived at Maize Bank.
-339411	You have arrived at the y hotel in.
-339412	Half a mile turn left turn.
-339413	Right then immediately turn left.
-339414	900 feet turn left continue.
-339415	On this road for two miles you.
-339416	Have arrived at ambrosia raceway.
-339417	You have arrived at wildland zoo in.
-339418	500 feet take the exit on the right in.
-339419	200 feet you will arrive at your destination.
+339411	You have arrived at the Y Hotel.
+339412	In half a mile, turn left.
+339413	Turn right, then immediately turn left.
+339414	In 900 feet, turn left.
+339415	Continue on this road for two miles.
+339416	You have arrived at Ambrosia Raceway.
+339417	You have arrived at Wildland Zoo.
+339418	In 500 feet, take the exit on the right.
+339419	In 200 feet, you will arrive at your destination.
 339420	In 300 feet, make a slight left turn.
 339421	In 300 feet, your destination will be on the left.
 339422	In 900 feet, make a slight right turn.
@@ -339429,14 +339429,14 @@
 339424	In half a mile, make a slight right turn.
 339425	In 400 feet, turn right.
 339426	In 500 feet, make a slight right turn.
-339427	Exit on the right, then turn right. Calculate.
-339428	Route continue.
-339429	On this road for four miles in.
-339430	700 feet make a slight right turn in.
-339431	700 feet turn right.
-339432	In 600 feet make a slight right turn in.
-339433	500 feet turn left in.
-339434	A quarter a mile. Make a slight right turn.
+339427	Exit on the right, then turn right.
+339428	Recalculating route.
+339429	Continue on this road for four miles.
+339430	In 700 feet, make a slight right turn.
+339431	In 700 feet, turn right.
+339432	In 600 feet, make a slight right turn.
+339433	In 500 feet, turn left.
+339434	In a quarter mile, make a slight right turn.
 339435	We think it's very nice that your grandma claimed to be $1.16 quachobi,	4980	but you still have to pay full price at the gift shop.
 339436	There are no sacred artifacts on our rooftop or in our basement. Please stop trespassing.
 339437	Attention guests taking airboat tours. All loose items should be secured before departure. Hats, phones,	7270	vapes, bricks of powder, and sex toys lost in the water will not be recovered.	12815	They belong to the swamp now.
