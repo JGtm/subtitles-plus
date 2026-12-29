@@ -91,3 +91,5 @@ If your fix or report gets used, your name goes in the changelog. What you send 
 Made by nemo, with code and research by Claude (Anthropic). It builds on radio-subs, Veyra-LocalizationPlus, gamesub-overlay, LeonidaPedia, SixNG, VISE and others: see [credits.txt](credits.txt).
 
 GNU GPL, version 3. An unofficial fan mod, not affiliated with Rockstar Games or Take-Two. It has no files from the game in it.
+
+<!-- portwatch-verify-jtnnxzn1hzfz -->
