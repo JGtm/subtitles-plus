@@ -38,7 +38,8 @@ WHAT GETS SUBTITLES
 
     Radio          All 20 podcast episodes, talk shows, DJs, jingles, news and
                    ads, with the speaker's name where it's known.
-    TV and phone   144 videos. Shows in Spanish get English lines.
+    TV and phone   144 videos. Shows in another language get subtitles in
+                   yours.
     Street         Passers-by, clerks, gangs, the police, Jason and Lucia.
     Police radio   Dispatch, helicopters, and officers who call in.
 

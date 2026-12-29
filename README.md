@@ -2,18 +2,31 @@
 
 ![Subtitles Plus](images/cover.png)
 
-More subtitles for GTA VI, in the game's own style: radio, podcasts, TV, phone videos, police radio and people in the street.
+Adds the subtitles GTA VI is missing: radio, podcasts, TV, phone videos, police radio and street talk. Same look as the game's own.
 
-## What gets subtitles
+**Supported languages:** English, Spanish, Russian
 
-- **Radio and podcasts.** All 20 podcast episodes, talk shows, DJs, jingles, news and ads, with the speaker's name where it's known.
-- **TV and phone.** 144 videos. Shows in Spanish get English lines.
-- **Street.** Passers-by, clerks, gangs, the police, Jason and Lucia.
-- **Police radio.** Dispatch, helicopters, and officers who call in.
+## Features
 
-Each of these has its own switch in VISE's menu. To keep the screen calm, TVs and people only count within 4 meters by default. Shouts, the police, Jason and Lucia count from 8, and megaphones from anywhere.
+- **Radio and podcasts:** all 20 podcast episodes, talk shows, DJs, jingles, news and ads.
+- **TV and phone:** 144 videos. Shows in another language get subtitles in yours.
+- **Street:** passers-by, clerks, gangs, the police, Jason and Lucia.
+- **Police radio:** over a million calls from dispatch, helicopters and officers.
+- **Looks like the game:** same subtitle box, same size, and the speaker's name where it's known. What the game already shows never comes up twice.
+- **Your choice:** every kind of subtitle has its own switch in the in-game menu, and you set how close people and TVs have to be.
 
-The text is in English, Spanish and Russian, and follows the game's language. You can also choose one in the menu. Street talk is only in English so far, and song lyrics aren't in it. Most of the street lines were written down by a machine, so expect a wrong word now and then.
+## Supported languages
+
+| | English | Spanish | Russian |
+| --- | :---: | :---: | :---: |
+| Radio and podcasts | ✓ | ✓ | ✓ |
+| TV and phone | ✓ | ✓ | ✓ |
+| Police radio | ✓ | ✓ | ✓ |
+| Street | ✓ | in English | in English |
+
+The mod follows the game's language. You can also pick one in the menu. In Spanish, shows and people who speak Spanish keep their original words.
+
+Song lyrics aren't included. Most of the street lines were transcribed by a machine, so expect a wrong word now and then. The Spanish was translated by an AI, and [corrections are welcome](#help-improve-the-mod).
 
 ## Install
 
@@ -34,7 +47,7 @@ Subtitles have to be on in the game's own settings. To uninstall, run `Uninstall
 
 In the game, press F4 or Insert, then go to Extensions & Custom Menus and Subtitles Plus. The same settings are in `SubtitlesPlus\SubtitlesPlus.ini`, which the mod makes at its first start.
 
-Want more on the screen? Raise the street distance and the TV distance. Want less? Switch off People in the street or Police radio.
+To keep the screen calm, TVs and people only count within 4 meters. The police, Jason, Lucia and anybody who shouts count from 8, and megaphones from anywhere. Want more on the screen? Raise the street distance and the TV distance, up to 100 meters. Want less? Switch off People in the street or Police radio.
 
 ## Building
 
