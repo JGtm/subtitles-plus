@@ -60,7 +60,7 @@ type Row = (&'static str, &'static CStr, &'static CStr);
 const PAGE: &[(&CStr, &[Row])] = &[
     (
         c"Language",
-        &[("language", c"Subtitle language", c"What isn't translated yet stays in English. Street talk is English only for now.")],
+        &[("language", c"Subtitle language", c"What isn't translated yet stays in English, like most of the street talk.")],
     ),
     (
         c"What gets subtitles",
@@ -101,6 +101,31 @@ const PAGE: &[(&CStr, &[Row])] = &[
         ],
     ),
     (
+        c"How soon they go when you walk away",
+        &[
+            (
+                "tv_cutoff",
+                c"TV cutoff, meters",
+                c"A TV this far away loses its subtitle. 0 is a little farther than where it comes up. Normal is 0.",
+            ),
+            (
+                "street_cutoff",
+                c"Street cutoff, meters",
+                c"The same for people. 0 is a little farther than where the subtitle comes up. Normal is 0.",
+            ),
+            (
+                "shout_cutoff",
+                c"Shout cutoff, meters",
+                c"The same for shouts, and for what the police, Jason and Lucia say. Normal is 0.",
+            ),
+            (
+                "police_radio_cutoff",
+                c"Police radio cutoff, meters",
+                c"The same for the radios of officers and police cars. Normal is 0.",
+            ),
+        ],
+    ),
+    (
         c"Names",
         &[
             (
@@ -137,6 +162,15 @@ const PAGE: &[(&CStr, &[Row])] = &[
             ),
             ("tv_delay_ms", c"TV and phone delay, ms", c"The same for TVs and the videos on your phone."),
         ],
+    ),
+    (
+        c"Help",
+        &[(
+            "warn_if_off",
+            c"Say when subtitles are off",
+            c"Nothing shows while Subtitles are off or mission-only in the game's settings. The mod says so when you \
+              start to play. Normal is on.",
+        )],
     ),
 ];
 
@@ -392,7 +426,7 @@ mod tests {
         let old = Table { size: std::mem::offset_of!(Table, _is_menu_open) as u32, _minor: 0, ..table() };
         let (_, missing) = unsafe { put_up(&old, &Settings::default()) }.unwrap();
         let up = UP.take();
-        assert_eq!((up.len(), missing), (1 + keys().count() - 5, 5)); // no headings, numbers or lists
+        assert_eq!((up.len(), missing), (1 + keys().count() - 9, 9)); // no headings, numbers or lists
         assert!(up.iter().all(|row| row.range.is_none()));
         let refused = |table: *const Table| unsafe { put_up(table, &Settings::default()) }.is_none();
         assert!(refused(std::ptr::null()));

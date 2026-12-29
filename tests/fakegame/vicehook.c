@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include <string.h>
+#include <stdio.h>
 #define API __declspec(dllexport)
 typedef struct { const char *text; uint32_t pad, id; int32_t left; uint32_t more; } Place; // 0x18 bytes
 static uint8_t queue[0x100];
@@ -26,6 +27,7 @@ API uint32_t hudSubtitle(const char *t, int ms) {
     return add(t, ms); }
 API int hudSubtitleClear(uint32_t id) { if (in_script && id) for (int i = 0; i < 3; i++) if (place[i].id == id) { drop(i); return 1; } return 0; }
 #endif
+API void showNotification(const char *t) { printf("        note: %s\n", t); }
 API void scriptWait(uint32_t ms) { (void)ms; in_script = 0; SwitchToFiber(main_fiber); in_script = 1; }
 static void CALLBACK run(void *x) { (void)x; in_script = 1; script(); for (;;) scriptWait(0); }
 API void scriptRegister(HMODULE m, void (*f)(void)) { (void)m; script = f; }

@@ -30,23 +30,28 @@ By hand:
 To uninstall, start Uninstall.cmd or delete SubtitlesPlus.asi and the
 SubtitlesPlus folder.
 
-Subtitles have to be on in the game's own settings. Size, background and speaker
-names follow those settings too.
+Set Subtitles to Yes in the game's own settings. With Off or mission-only,
+nothing from this mod shows either. Size, background and speaker names follow
+those settings too.
 
 
 WHAT GETS SUBTITLES
 
     Radio          All 20 podcast episodes, talk shows, DJs, jingles, news and
                    ads, with the speaker's name where it's known.
-    TV and phone   230 videos, with the ones on Snapmatic and Weazel News.
+    TV and phone   234 videos, with the ones on Snapmatic and Weazel News.
                    Shows in another language get subtitles in yours.
     Street         Passers-by, clerks, gangs, the police, Jason and Lucia.
     Police radio   Dispatch, helicopters, and officers who call in.
 
 The text is in English, Spanish and Russian, and follows the game's language.
 You can also choose one in the menu. Street talk is partly in Spanish, and not in
-Russian yet. Song lyrics aren't in it. Most of the street lines were written down by a machine, so
-expect a wrong word now and then.
+Russian yet. Song lyrics aren't in it. Most of the street lines were written down
+by a machine, so expect a wrong word now and then.
+
+Some videos have no subtitles: those with only music or no speech, four phone
+videos that the mod can't tell from others yet, and three cartoon episodes with
+sexual jokes about teenagers, which are left out on purpose.
 
 What the game shows itself doesn't come up twice, and the radio and TV step
 aside while the game shows a line of its own.
@@ -54,12 +59,17 @@ aside while the game shows a line of its own.
 
 SETTINGS
 
-In the game, open VISE's menu (F4 or Insert), then Extensions & Custom Menus and
-Subtitles Plus. Every kind of subtitle has its own switch.
+The mod has its own page in VISE's menu. In the game, press F4 or Insert, then go
+to Extensions & Custom Menus and Subtitles Plus. Every kind of subtitle has its
+own switch there: podcasts, talk shows, DJs, jingles, news, ads, TV, phone
+videos, people in the street and police radio.
 
 To keep the screen calm, TVs and people only count within 4 meters. The police,
 Jason, Lucia and anybody who shouts count from 8, megaphones from anywhere. Want
 more? Raise the TV distance and the street distance, up to 100 meters.
+
+Subtitles stay too long when you walk or drive away? Set a cutoff in meters for
+TVs, people, shouts or the police radio.
 
 The same settings are in SubtitlesPlus\SubtitlesPlus.ini, which the mod makes
 the first time the game starts. Updates leave it alone.

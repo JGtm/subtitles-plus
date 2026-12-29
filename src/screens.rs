@@ -17,9 +17,11 @@ use crate::street::plain;
 const STILL: Duration = Duration::from_millis(500);
 /// A TV this quiet, in decibels, is as good as muted.
 const MUTED: f32 = -60.0;
-/// The TV we follow may be this much farther away than the limit, or than
-/// another one, before we let go of it.
+/// The TV we follow may be this much farther away than another one before we go
+/// over to that.
 const LEEWAY: f32 = 2.0;
+/// ... and than the limit, unless the settings say from where it goes.
+const LIMIT_LEEWAY: f32 = 1.0;
 /// How often to ask for the game's own lines until it has loaded them.
 const ASK: Duration = Duration::from_millis(500);
 /// The end of a text that the game asks for is this close to the end of the
@@ -239,8 +241,13 @@ impl Screens {
             }
             // The one we follow has to be clearly farther away than another
             // one, or than the limit, to lose its place.
-            let leeway = if self.current == Some(o.bink) { LEEWAY } else { 0.0 };
-            let limit = settings.tv_distance as f32 + leeway;
+            let current = self.current == Some(o.bink);
+            let leeway = if current { LEEWAY } else { 0.0 };
+            let limit = match (settings.tv_distance as f32, settings.tv_cutoff) {
+                (near, _) if !current => near,
+                (near, 0) => near + LIMIT_LEEWAY,
+                (near, cutoff) => near.max(cutoff as f32),
+            };
             let away = match reading.place {
                 Place::Nowhere => continue,
                 Place::Front if !o.levels.is_empty() && o.levels.iter().all(|l| l.1 <= 0) => {
@@ -391,9 +398,16 @@ mod tests {
         let away = |meters, decibels| [(0x10, Place::World { meters, decibels })];
         assert_eq!(r.hears(&away(12.5, 0.0)), None);
         assert_eq!(r.hears(&away(11.5, 0.0)), Some(1));
-        assert_eq!(r.hears(&away(13.5, 0.0)), Some(1)); // a step back is no reason to stop
-        assert_eq!(r.hears(&away(14.5, 0.0)), None);
+        assert_eq!(r.hears(&away(12.5, 0.0)), Some(1)); // a step back is no reason to stop
         assert_eq!(r.hears(&away(13.5, 0.0)), None);
+        assert_eq!(r.hears(&away(12.5, 0.0)), None);
+        // The settings can say from where it goes, but not nearer than where it comes.
+        for (cutoff, stays, goes) in [(20, 19.5, 20.5), (3, 12.0, 12.5)] {
+            r.settings.tv_cutoff = cutoff;
+            assert_eq!(r.hears(&away(11.5, 0.0)), Some(1));
+            assert_eq!(r.hears(&away(stays, 0.0)), Some(1));
+            assert_eq!(r.hears(&away(goes, 0.0)), None);
+        }
         assert_eq!(r.hears(&away(2.0, -100.0)), None);
         assert_eq!(r.hears(&[(0x10, Place::Nowhere)]), None);
         r.settings.tv = false;

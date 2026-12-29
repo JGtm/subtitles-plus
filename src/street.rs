@@ -55,8 +55,9 @@ const LEAST: Duration = Duration::from_millis(300);
 const ECHO: Duration = Duration::from_millis(500);
 /// Farther away than this, nobody can be heard: then it's the wrong person.
 const EARSHOT: f32 = 300.0;
-/// A line that is up stays until they're this much farther away than allowed.
-const LEEWAY: f32 = 1.5;
+/// A line that is up stays until they're this much farther away than allowed,
+/// unless the settings say from where it goes.
+const LEEWAY: f32 = 1.25;
 /// So many lines in a row that nobody seems to say: we can't read the list.
 const LOST: u32 = 12;
 /// Shouts carry, and what the police, Jason and Lucia say matters more. So they
@@ -504,6 +505,25 @@ impl Speech {
         }
     }
 
+    /// Whether it's near enough for a line that is up to stay.
+    fn stays(&self, settings: &Settings) -> bool {
+        // `reach` is where it comes up. It can't go before that.
+        let within = |meters: f32, reach: f32, cutoff: i32| {
+            meters <= if cutoff == 0 { reach * LEEWAY } else { reach.max(cutoff as f32) }
+        };
+        let (near, reach) = (settings.street_distance as f32, self.reach(settings));
+        let cutoff = if reach > near { settings.shout_cutoff } else { settings.street_cutoff };
+        let person = within(self.meters, reach, cutoff);
+        match (self.air, self.radio) {
+            (None, _) => person,
+            (Some(Air::Around), Some(meters)) => {
+                within(meters, near, settings.police_radio_cutoff)
+                    || person && matches!(self.speaker, Some(Speaker::Person(..)))
+            }
+            (Some(_), _) => true,
+        }
+    }
+
     fn name(&self) -> Option<&'static str> {
         Some(match self.voice {
             Voice::Dispatch => "Dispatch",
@@ -769,7 +789,7 @@ impl Street {
 
         // What keeps each of them off the screen.
         for s in &mut self.speeches {
-            let near = s.away(settings) <= if s.up.is_some() { LEEWAY } else { 1.0 };
+            let near = if s.up.is_some() { s.stays(settings) } else { s.away(settings) <= 1.0 };
             let known = s.known(now) || self.blind;
             let hurdle = match () {
                 _ if s.ready => "the sound",
@@ -1098,9 +1118,9 @@ mod tests {
         assert_eq!(c.after(30), ["Woman: First."]);
         assert_eq!(c.after(1500), ["Woman: Then."]);
         // Out of earshot for a moment, and gone.
-        c.puts(3, "rant", true, 22.0, false);
+        c.puts(3, "rant", true, 18.0, false);
         assert_eq!(c.after(100), ["Woman: Then."]);
-        c.puts(3, "rant", true, 23.0, false);
+        c.puts(3, "rant", true, 19.0, false);
         assert!(c.after(100).is_empty());
         c.puts(3, "rant", true, 9.0, false);
         assert_eq!(c.after(2000), ["Woman: Last."]);
@@ -1724,6 +1744,22 @@ mod tests {
         assert_eq!(c.after(10), ["Man: Hey."]);
         c.settings.street_distance = 5;
         assert!(c.after(10).is_empty());
+    }
+
+    #[test]
+    fn lines_go_when_somebody_walks_off() {
+        // How far off, with which cutoff, and whether a line that is up stays.
+        for (meters, cutoff, stays) in
+            [(18.0, 0, true), (19.5, 0, false), (24.0, 25, true), (25.5, 25, false), (14.5, 3, true), (15.5, 3, false)]
+        {
+            let mut c = corner();
+            c.settings.street_cutoff = cutoff;
+            c.puts(1, "cough", true, 10.0, true);
+            c.says(&[(1, 7)]);
+            assert_eq!(c.after(300), ["Man: Hey."]);
+            c.puts(1, "cough", true, meters, true);
+            assert_eq!(!c.after(50).is_empty(), stays, "{meters} m, cutoff {cutoff}");
+        }
     }
 
     #[test]

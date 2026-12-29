@@ -2,7 +2,7 @@
 //! brings along. They are looked up while running, so the mod still loads (and
 //! falls back to its own window) on a setup without VISE.
 
-use std::ffi::{CStr, c_char, c_int, c_void};
+use std::ffi::{CStr, CString, c_char, c_int, c_void};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Mutex, MutexGuard, OnceLock, TryLockError};
 use std::time::Instant;
@@ -20,6 +20,8 @@ struct Api {
     clear: unsafe extern "C" fn(u32) -> c_int,
     wait: unsafe extern "C" fn(u32),
     /// To ask one of the game's natives: which one, and its answer.
+    /// Puts a note in the corner of the screen for a few seconds.
+    note: Option<unsafe extern "C" fn(*const c_char)>,
     native: Option<(unsafe extern "C" fn(u64), unsafe extern "C" fn() -> *const u64)>,
 }
 
@@ -33,6 +35,19 @@ const NOTHING: u64 = u64::MAX;
 
 pub fn language() -> Option<u32> {
     u32::try_from(LANGUAGE.load(Ordering::Relaxed)).ok()
+}
+
+/// Notes that our script has yet to put up.
+static NOTES: Mutex<Vec<CString>> = Mutex::new(Vec::new());
+
+/// Has VISE put these up in the corner of the screen. False if it can't.
+pub fn note(lines: &[&str]) -> bool {
+    let can = SCRIPT.get().is_some_and(|(api, _)| api.note.is_some());
+    if can {
+        let mut notes = NOTES.lock().unwrap_or_else(|e| e.into_inner());
+        notes.extend(lines.iter().filter_map(|line| CString::new(*line).ok()));
+    }
+    can
 }
 
 static STAGE: Mutex<Stage> = Mutex::new(Stage::new());
@@ -78,6 +93,10 @@ extern "C" fn script() {
             };
             LANGUAGE.store(answer.unwrap_or(NOTHING), Ordering::Relaxed);
         }
+        if let (Some(note), Ok(mut notes)) = (api.note, NOTES.try_lock()) {
+            // SAFETY: as above, with a live string that VISE copies.
+            notes.drain(..).for_each(|line| unsafe { note(line.as_ptr()) });
+        }
         let _ = std::panic::catch_unwind(|| {
             let mut stage = match STAGE.try_lock() {
                 Ok(stage) => stage,
@@ -121,6 +140,8 @@ pub fn start(module: HMODULE, game: Game) -> Hook {
             subtitle: std::mem::transmute::<*const c_void, unsafe extern "C" fn(*const c_char, c_int) -> u32>(subtitle),
             clear: std::mem::transmute::<*const c_void, unsafe extern "C" fn(u32) -> c_int>(clear),
             wait: std::mem::transmute::<*const c_void, unsafe extern "C" fn(u32)>(wait),
+            note: find(c"showNotification")
+                .map(|f| std::mem::transmute::<*const c_void, unsafe extern "C" fn(*const c_char)>(f)),
             native: find(c"nativeInit").zip(find(c"nativeCall")).map(|(begin, call)| {
                 (
                     std::mem::transmute::<*const c_void, unsafe extern "C" fn(u64)>(begin),

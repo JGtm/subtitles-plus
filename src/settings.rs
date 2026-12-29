@@ -36,6 +36,12 @@ pub struct Settings {
     /// How far away a TV may be, in meters, and somebody who says something.
     pub tv_distance: i32,
     pub street_distance: i32,
+    /// From how far away a line that is up goes, in meters. 0 is a little
+    /// farther than where it comes up, and it's never nearer than that.
+    pub tv_cutoff: i32,
+    pub street_cutoff: i32,
+    pub shout_cutoff: i32,
+    pub police_radio_cutoff: i32,
     pub names: bool,
     pub name_colors: bool,
     /// The first is for the radio and TV, the second for people and the police
@@ -44,6 +50,8 @@ pub struct Settings {
     pub next_to_game_lines: bool,
     pub delay_ms: i32,
     pub tv_delay_ms: i32,
+    /// Say so if the game's subtitles are off.
+    pub warn_if_off: bool,
     pub draw: Draw,
 }
 
@@ -62,12 +70,17 @@ impl Settings {
         police_radio: true,
         tv_distance: 4,
         street_distance: 4,
+        tv_cutoff: 0,
+        street_cutoff: 0,
+        shout_cutoff: 0,
+        police_radio_cutoff: 0,
         names: true,
         name_colors: true,
         hide_for_game_lines: true,
         next_to_game_lines: true,
         delay_ms: 0,
         tv_delay_ms: 0,
+        warn_if_off: true,
         draw: Draw::Auto,
     };
 }
@@ -93,6 +106,7 @@ impl Settings {
     /// The one with this name in the file, for all but `draw`.
     fn field(&mut self, key: &str) -> Option<Field<'_>> {
         const METERS: RangeInclusive<i32> = 1..=100;
+        const CUTOFF: RangeInclusive<i32> = 0..=200;
         const DELAY: RangeInclusive<i32> = -5000..=5000;
         Some(match key {
             "language" => Field::Choice(&mut self.language, &language::CHOICES),
@@ -108,12 +122,17 @@ impl Settings {
             "police_radio" => Field::Switch(&mut self.police_radio),
             "tv_distance" => Field::Number(&mut self.tv_distance, METERS),
             "street_distance" => Field::Number(&mut self.street_distance, METERS),
+            "tv_cutoff" => Field::Number(&mut self.tv_cutoff, CUTOFF),
+            "street_cutoff" => Field::Number(&mut self.street_cutoff, CUTOFF),
+            "shout_cutoff" => Field::Number(&mut self.shout_cutoff, CUTOFF),
+            "police_radio_cutoff" => Field::Number(&mut self.police_radio_cutoff, CUTOFF),
             "names" => Field::Switch(&mut self.names),
             "name_colors" => Field::Switch(&mut self.name_colors),
             "hide_for_game_lines" => Field::Switch(&mut self.hide_for_game_lines),
             "next_to_game_lines" => Field::Switch(&mut self.next_to_game_lines),
             "delay_ms" => Field::Number(&mut self.delay_ms, DELAY),
             "tv_delay_ms" => Field::Number(&mut self.tv_delay_ms, DELAY),
+            "warn_if_off" => Field::Switch(&mut self.warn_if_off),
             _ => return None,
         })
     }
@@ -286,7 +305,7 @@ pub const FOR_SCENES: Settings = {
 
 /// What a line in the file can begin with.
 #[cfg(test)]
-pub const KEYS: [&str; 20] = [
+pub const KEYS: [&str; 25] = [
     "language",
     "podcasts",
     "talk_shows",
@@ -300,12 +319,17 @@ pub const KEYS: [&str; 20] = [
     "police_radio",
     "tv_distance",
     "street_distance",
+    "tv_cutoff",
+    "street_cutoff",
+    "shout_cutoff",
+    "police_radio_cutoff",
     "names",
     "name_colors",
     "hide_for_game_lines",
     "next_to_game_lines",
     "delay_ms",
     "tv_delay_ms",
+    "warn_if_off",
     "draw",
 ];
 

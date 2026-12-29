@@ -98,6 +98,8 @@ pub struct Video {
     pub frames: u32,
     /// Width and height, if no other video has the same ones and is as long.
     pub size: Option<(u32, u32)>,
+    /// The archive it's in, if others have the same size but aren't in there.
+    pub archive: Option<String>,
 }
 
 /// Jenkins one-at-a-time over the lowercase name: the game's hash for names.
@@ -233,10 +235,14 @@ impl Library {
     pub fn video(&self, path: &str, shape: Option<[u32; 3]>) -> Option<(u32, bool)> {
         // The path may start with a device and end without ".bk2".
         let path = path.to_ascii_lowercase().replace('\\', "/");
+        let archive = path.split_once(':').map(|(archive, _)| archive);
         let path = path.rsplit(':').next().unwrap_or_default().trim_start_matches('/').trim_end_matches(".bk2");
         let names = [joaat(&format!("{path}.bk2")), joaat(&format!("movies/{path}.bk2"))];
         let at = |v: &&Video| names.contains(&self.clips[v.clip as usize].number);
-        let like = |v: &&Video| shape.is_some_and(|[f, w, h]| v.frames == f && v.size == Some((w, h)));
+        let like = |v: &&Video| {
+            shape.is_some_and(|[f, w, h]| v.frames == f && v.size == Some((w, h)))
+                && (v.archive.is_none() || v.archive.as_deref() == archive)
+        };
         let found = |v: Option<&Video>, by_path| v.map(|v| (v.clip, by_path));
         found(self.videos.iter().find(at), true).or_else(|| found(self.videos.iter().find(like), false))
     }
@@ -314,8 +320,10 @@ fn read_videos(input: &str) -> Result<(Vec<Clip>, Vec<Video>), BadFile> {
         let kind = Kind::parse(next()).filter(|k| k.is_video()).ok_or("unknown kind of video")?;
         let frames: u32 =
             next().parse().ok().filter(|f| (1..1 << 20).contains(f)).ok_or("the length isn't a number")?;
-        let size = next().split_once('x').and_then(|(w, h)| Some((w.parse().ok()?, h.parse().ok()?)));
-        videos.push(Video { clip: videos.len() as u32, frames, size });
+        let size = next();
+        let (archive, size) = size.split_once(':').map_or((None, size), |(archive, size)| (Some(archive.into()), size));
+        let size = size.split_once('x').and_then(|(w, h)| Some((w.parse().ok()?, h.parse().ok()?)));
+        videos.push(Video { clip: videos.len() as u32, frames, size, archive });
         Ok(Clip {
             number,
             kind,
@@ -477,6 +485,12 @@ pub(crate) mod tests {
         }
         assert_eq!(lib.video("snapmatic/sm_v_geco_sg58_video", Some([2350, 1920, 1080])), Some((3, true)));
         assert_eq!(lib.video("?", Some([2350, 1920, 1080])), Some((2, false)));
+        // One that shares its size with videos from elsewhere.
+        let mut shared = Library::read(&fingerprints(&[(7, 600), (9, 100)]), TEXT).unwrap();
+        shared.add_videos(&tv.replace("1920x1080", "story000:1920x1080")).unwrap();
+        let video = |path| shared.video(path, Some([2350, 1920, 1080]));
+        assert_eq!(video("story000:/movies/misc/a.bk2"), Some((2, false)));
+        assert_eq!((video("common:/movies/misc/a.bk2"), video("")), (None, None));
         assert_eq!((lib.video("?", Some([265, 720, 1280])), lib.video("", None)), (None, None));
         // A mistake in there leaves the radio as it was.
         let mut lib = Library::read(&fingerprints(&[(7, 600), (9, 100)]), TEXT).unwrap();
@@ -493,7 +507,7 @@ pub(crate) mod tests {
         lib.add_videos(&text("tv.txt")).unwrap();
         assert!(lib.videos.len() > 220);
         // The story's videos are only known by their size, so no other video may have the same.
-        let sizes: Vec<_> = lib.videos.iter().filter_map(|v| v.size.map(|s| (v.frames, s))).collect();
+        let sizes: Vec<_> = lib.videos.iter().filter_map(|v| v.size.map(|s| (v.frames, s, &v.archive))).collect();
         assert_eq!(sizes.iter().collect::<std::collections::HashSet<_>>().len(), sizes.len());
         let (clip, by_path) = lib.video("movies/story/unknown.bk2", Some([150, 720, 1280])).unwrap();
         assert!(!by_path && lib.clips[clip as usize].title.contains("Just married"));

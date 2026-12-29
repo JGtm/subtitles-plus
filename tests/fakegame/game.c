@@ -373,6 +373,6 @@ int main(int argc, char **argv) { // game.exe <mod.asi> <lines|videos|street|cha
     SAY("a vehicle we can't read, with a podcast on"); uint32_t number = *(uint32_t *)(taxi + 0x9c); *(uint32_t *)(taxi + 0x9c) = 0; play(0, 0, 0); ride("radio_media_player", 1); play(0, 1233, 18.4); wait(4);
     SAY("out of the taxi"); *(uint32_t *)(taxi + 0x9c) = number; ride(0, 0); play(0, 0, 0); wait(2);
     SAY("the game plays a clip that doesn't sound like ours"); tune("radio_dirty_south_classics"); playing("radio_dirty_south_classics", 19.44, 0); wait(6);
-    SAY("speaker names off, then subtitles off"); tune("radio_media_player"); o[0x370] = 0; play(0, 1233, 45); wait(3); *(int *)(o + 0x360) = 0; wait(2);
+    SAY("speaker names off, then subtitles off"); tune("radio_media_player"); o[0x370] = 0; play(0, 1233, 45); wait(3); *(int *)(o + 0x360) = 0; wait(7);
     SAY("radio off"); *(int *)(o + 0x360) = 2; o[0x370] = 1; wait(1.5); tune(0); play(0, 0, 0); wait(2);
     printf("%ld of %ld calls passed on, %ld changed on the way\nEND\n", calls, sent, changed); return calls != sent || changed; }

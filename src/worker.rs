@@ -31,6 +31,11 @@ const WAIT_FOR_VISE: Duration = Duration::from_secs(20);
 /// Lines may go unseen for this long before our window takes over: with our
 /// script running, and without. VISE starts its scripts along with the story.
 const PATIENCE: [Duration; 2] = [Duration::from_secs(8), Duration::from_secs(60)];
+/// The game's subtitles have been off for this long while somebody plays, so we
+/// say that.
+const OFF: Duration = Duration::from_secs(5);
+/// A note in our window stays this long.
+const NOTE: Duration = Duration::from_secs(9);
 /// How often to look for VISE's menu until it's there, and after how many times
 /// to say that it isn't.
 const LOOK: Duration = Duration::from_secs(1);
@@ -47,6 +52,8 @@ const DEAF: Duration = Duration::from_secs(4);
 const SILENT: Duration = Duration::from_secs(300);
 /// Tells the lines of the street from the clips of the library.
 const STREET: u32 = 1 << 31;
+/// Stands for the clip of what we have to say ourselves.
+const NOTICE: u32 = u32::MAX - 1;
 /// So many of the game's own lines go into the log.
 const MOST: u32 = 600;
 /// How often the log says how late lines came, if there were any.
@@ -191,6 +198,8 @@ fn work(module: usize, dir: &Path) {
         unseen: Duration::ZERO,
         window: None,
         speaker_names: true,
+        off: Duration::ZERO,
+        note: None,
         diary: Diary::default(),
     };
     worker.run();
@@ -232,6 +241,10 @@ struct Worker {
     window: Option<bool>,
     /// The game's own Speaker Name option.
     speaker_names: bool,
+    /// How long somebody has been playing with the game's subtitles off, and
+    /// until when our window says so.
+    off: Duration,
+    note: Option<Instant>,
     diary: Diary,
 }
 
@@ -463,6 +476,7 @@ impl Worker {
             })
             .collect();
         self.follow_the_street(now, &view, theirs, names, &mut want);
+        self.say_if_off(now, &view, &mut want);
         if !view.paused {
             let mut stage = stage();
             if stage.runs && !std::mem::replace(&mut self.script_runs, true) {
@@ -472,6 +486,37 @@ impl Worker {
                 self.unseen = if unseen { self.unseen + TICK } else { Duration::ZERO };
             }
             stage.set(want);
+        }
+    }
+
+    /// Nothing of ours shows while the game's subtitles are off, and people think
+    /// that the mod doesn't work. So it says why, once each time.
+    fn say_if_off(&mut self, now: Instant, view: &View, want: &mut Vec<Want>) {
+        if view.subtitles {
+            (self.off, self.note) = (Duration::ZERO, None);
+        } else if view.playing && !view.paused && self.off < OFF {
+            self.off += TICK;
+            if self.off >= OFF {
+                log!("The game's subtitles are off or only on for missions, so nothing shows. Set them to Yes");
+                let lines = language::subtitles_are_off(self.words[self.language].0);
+                match self.window {
+                    _ if !self.settings.warn_if_off => {}
+                    Some(true) => self.note = Some(now + NOTE),
+                    _ if vicehook::note(&lines) => {}
+                    _ => log!("This ViceHook can't put up notes, so only the log says so"),
+                }
+            }
+        }
+        if let Some(until) = self.note.filter(|&until| now < until) {
+            let lines = language::subtitles_are_off(self.words[self.language].0);
+            want.extend((0..).zip(lines).map(|(line, text)| Want {
+                key: (NOTICE, line),
+                name: None,
+                color: None,
+                text: text.into(),
+                since: until - NOTE,
+                until,
+            }));
         }
     }
 

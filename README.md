@@ -9,9 +9,10 @@ Adds the subtitles GTA VI is missing: radio, podcasts, TV, phone videos, police 
 ## Features
 
 - **Radio and podcasts:** all 20 podcast episodes, talk shows, DJs, jingles, news and ads.
-- **TV and phone:** 230 videos, with the ones on Snapmatic and Weazel News. Shows in another language get subtitles in yours.
+- **TV and phone:** 234 videos, with the ones on Snapmatic and Weazel News. Shows in another language get subtitles in yours.
 - **Street:** passers-by, clerks, gangs, the police, Jason and Lucia.
 - **Police radio:** over a million calls from dispatch, helicopters and officers.
+- **[Its own menu](#settings):** switch each kind of subtitle on or off in the game, and set how near people and TVs have to be.
 - **Looks like the game:** same subtitle box, same size, and the speaker's name where it's known. What the game already shows never comes up twice.
 - **Your choice:** every kind of subtitle has its own switch in the in-game menu, and you set how close people and TVs have to be.
 
@@ -27,6 +28,16 @@ Adds the subtitles GTA VI is missing: radio, podcasts, TV, phone videos, police 
 The mod follows the game's language. You can also pick one in the menu. In Spanish, shows and people who speak Spanish keep their original words.
 
 Song lyrics aren't included. Most of the street lines were transcribed by a machine, so expect a wrong word now and then. The Spanish was translated by an AI, and [corrections are welcome](#help-improve-the-mod).
+
+### Videos without subtitles
+
+Not every video has subtitles yet:
+
+- Most of those without have only music or no speech at all. Songs are left out, since lyrics aren't included.
+- Four short phone videos are as long and as large as another one, and the mod can't tell them apart yet.
+- Three cartoon episodes with sexual jokes about teenagers are left out on purpose.
+
+Found another one? Fan-made subtitles are welcome: open an [issue](https://github.com/nemojinn/subtitles-plus/issues/new) with what is said and when, and the `Video` line for it from `SubtitlesPlus\SubtitlesPlus.log`. You'll be named in the changelog.
 
 ### Street talk
 
@@ -51,13 +62,20 @@ You need GTA VI build 1.0.2.1 on a launcher such as Vodka or Tequila, and [VISE]
 3. Copy `SubtitlesPlus.asi` and the `SubtitlesPlus` folder into it, next to each other.
 4. If you have `radio-subs.asi`, remove it. Otherwise podcasts get two sets of subtitles.
 
-Subtitles have to be on in the game's own settings. To uninstall, run `Uninstall.cmd` or delete the same two things.
+**Set Subtitles to Yes in the game's own settings.** With Off or mission-only, nothing from this mod shows either. The mod tells you when that's the case.
+
+To uninstall, run `Uninstall.cmd` or delete the same two things.
 
 ## Settings
 
-In the game, press F4 or Insert, then go to Extensions & Custom Menus and Subtitles Plus. The same settings are in `SubtitlesPlus\SubtitlesPlus.ini`, which the mod makes at its first start.
+The mod has its own page in VISE's menu, where you can switch each kind of subtitle on or off: podcasts, talk shows, DJs, jingles, news, ads, TV, phone videos, people in the street and police radio.
 
-To keep the screen calm, TVs and people only count within 4 meters. The police, Jason, Lucia and anybody who shouts count from 8, and megaphones from anywhere. Want more on the screen? Raise the street distance and the TV distance, up to 100 meters. Want less? Switch off People in the street or Police radio.
+1. In the game, press F4 or Insert to open VISE's menu.
+2. Go to **Extensions & Custom Menus**, then **Subtitles Plus**.
+
+Changes work right away. The same settings are in `SubtitlesPlus\SubtitlesPlus.ini`, which the mod makes at its first start.
+
+To keep the screen calm, TVs and people only count within 4 meters. The police, Jason, Lucia and anybody who shouts count from 8, and megaphones from anywhere. Want more on the screen? Raise the street distance and the TV distance, up to 100 meters. Want less? Switch off People in the street or Police radio. Do subtitles stay too long when you walk or drive away? Set a cutoff in meters for TVs, people, shouts or the police radio.
 
 ## Building
 

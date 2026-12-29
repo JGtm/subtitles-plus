@@ -49,6 +49,17 @@ pub fn of_a_locale(name: &str) -> &'static str {
     }
 }
 
+/// What to say when the game's own subtitles are off, short enough for VISE's notes.
+pub fn subtitles_are_off(language: &str) -> [&'static str; 2] {
+    match language.split('-').next() {
+        Some("es") => {
+            ["Subtitles Plus: los subtítulos del juego no están activos.", "Ponlos en Sí en los ajustes del juego."]
+        }
+        Some("ru") => ["Subtitles Plus: субтитры в игре выключены.", "Включите их (Да) в настройках игры."],
+        _ => ["Subtitles Plus: the game's subtitles are off.", "Set Subtitles to Yes in the game's settings."],
+    }
+}
+
 /// What the subtitles say, in one language.
 pub struct Words {
     pub library: Library,
@@ -181,6 +192,14 @@ mod tests {
             assert_ne!(words.name("Officer"), "Officer");
             assert_eq!((words.name("Robyn"), english.name("Man")), ("Robyn".into(), "Man".into()));
         }
+    }
+
+    #[test]
+    fn notes_fit_their_place() {
+        for (code, _) in CHOICES {
+            assert!(subtitles_are_off(code).iter().all(|line| line.chars().count() <= 60), "{code}");
+        }
+        assert_ne!(subtitles_are_off("es-419"), subtitles_are_off("en"));
     }
 
     #[test]
