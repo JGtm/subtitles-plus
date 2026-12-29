@@ -9,7 +9,7 @@ Adds the subtitles GTA VI is missing: radio, podcasts, TV, phone videos, police 
 ## Features
 
 - **Radio and podcasts:** all 20 podcast episodes, talk shows, DJs, jingles, news and ads.
-- **TV and phone:** 144 videos. Shows in another language get subtitles in yours.
+- **TV and phone:** 230 videos, with the ones on Snapmatic and Weazel News. Shows in another language get subtitles in yours.
 - **Street:** passers-by, clerks, gangs, the police, Jason and Lucia.
 - **Police radio:** over a million calls from dispatch, helicopters and officers.
 - **Looks like the game:** same subtitle box, same size, and the speaker's name where it's known. What the game already shows never comes up twice.

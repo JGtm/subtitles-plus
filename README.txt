@@ -1,4 +1,4 @@
-SUBTITLES PLUS 1.1.0
+SUBTITLES PLUS 1.2.0
 More subtitles for GTA VI: radio, podcasts, TV, phone videos, police radio and
 people in the street, in the game's own subtitle style.
 
@@ -38,8 +38,8 @@ WHAT GETS SUBTITLES
 
     Radio          All 20 podcast episodes, talk shows, DJs, jingles, news and
                    ads, with the speaker's name where it's known.
-    TV and phone   144 videos. Shows in another language get subtitles in
-                   yours.
+    TV and phone   230 videos, with the ones on Snapmatic and Weazel News.
+                   Shows in another language get subtitles in yours.
     Street         Passers-by, clerks, gangs, the police, Jason and Lucia.
     Police radio   Dispatch, helicopters, and officers who call in.
 

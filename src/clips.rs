@@ -491,7 +491,12 @@ pub(crate) mod tests {
         let mut lib = Library::read(&crate::shipped("fingerprints.bin"), &text("subtitles.txt")).unwrap();
         assert!(lib.clips.len() > 5000 && lib.fingerprints() > 600_000);
         lib.add_videos(&text("tv.txt")).unwrap();
-        assert!(lib.videos.len() > 140);
+        assert!(lib.videos.len() > 220);
+        // The story's videos are only known by their size, so no other video may have the same.
+        let sizes: Vec<_> = lib.videos.iter().filter_map(|v| v.size.map(|s| (v.frames, s))).collect();
+        assert_eq!(sizes.iter().collect::<std::collections::HashSet<_>>().len(), sizes.len());
+        let (clip, by_path) = lib.video("movies/story/unknown.bk2", Some([150, 720, 1280])).unwrap();
+        assert!(!by_path && lib.clips[clip as usize].title.contains("Just married"));
         let numbers: std::collections::HashSet<_> =
             lib.videos.iter().map(|v| lib.clips[v.clip as usize].number).collect();
         assert_eq!(numbers.len(), lib.videos.len());

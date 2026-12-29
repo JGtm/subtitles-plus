@@ -2,7 +2,8 @@
 #
 # A video starts with an @ line:
 #   @hash of its path  kind  frames  size  speaker=color;...  title
-# (the size only if no other video has the same size and length) and its lines follow:
+# (the size only if no other video has the same size and length; the videos of the story, at the end, go by
+# their size alone, and have a number of our own instead of a hash) and its lines follow:
 #   start ms  end ms  speaker  text
 # Columns are separated by tabs. Change the text as you like; keep the rest. You can add speakers, too.
 @e15f0d91	tv	2350	1920x1080		"Time to Act" movie trailer (Andrés de León plays himself)
@@ -371,7 +372,7 @@
 18320	21920		But at the end of the day, every moment is a Patriot moment.
 21920	24920		Drink up. Patriot.
 26080	29680		Patriot Beer. Drink in every moment
-@0ee67a9d	phone	150	720x1280		Pee Wee's chicken sandwich ad: "Y'all ready for round two?"
+@0ee67a9d	phone	150			Pee Wee's chicken sandwich ad: "Y'all ready for round two?"
 0	1980		Y'all ready for round two?
 4220	5000		This shit mine
 @1cbf8fa6	tv	450			Pißwasser NEIN ad: back-alley cage fight
@@ -1719,11 +1720,11 @@
 7100	8380		Shit!
 8380	10437		Ah, he's coming for me!
 10437	12200		I still got a wig in my pocket!
-@fa7bcc22	phone	266	720x1280		Phone video: "Anyone's meemaw missing a scooter?"
+@fa7bcc22	phone	266			Phone video: "Anyone's meemaw missing a scooter?"
 0	1580		Mmm, Rocky.
 1580	2780		Come on.
 3340	8866		Well, shit, I ain't never seen anyone make a scooter look sexy.
-@ab3e49d7	phone	388	720x1280		Phone video: "BRO'S ON SMOKE BREAK" (@PlanetLeonidaMan)
+@ab3e49d7	phone	388			Phone video: "BRO'S ON SMOKE BREAK" (@PlanetLeonidaMan)
 3020	4460		Bro!
 7721	8921		I like that.
 10460	11980		Stay chill.
@@ -1743,7 +1744,7 @@
 3260	4540		Oh shit!
 4540	7100		Naked old guy's right on the open nut.
 7100	10500		Hey officers, just another work day, am I right?
-@2f8b6e2b	phone	327	720x1280		Phone video: "DELIGHT-FUL LADIES"
+@2f8b6e2b	phone	327			Phone video: "DELIGHT-FUL LADIES"
 300	2940		You see, strippers got a code.
 2940	6140		It'd actually be counterproductive for us to interfere.
 8300	9500		What are you doing?
@@ -1757,7 +1758,7 @@
 9420	10780		Sorry about that.
 10780	12220		It's a good car.
 12780	13600		Thank you.
-@e78d0882	phone	376	720x1280		Phone video: "Gator Parking" at the airport
+@e78d0882	phone	376			Phone video: "Gator Parking" at the airport
 0	3740		So uh, parking at the airport over in Gator parking.
 3740	5340		Check this out.
 5340	6860		Got here early, bro.
@@ -1788,7 +1789,7 @@
 15660	17420		Hey, what the hell do you think you're doing?
 17420	19900		Them cops gon' put your booty hole on the internet.
 19900	21600		Will you get off my ass? I'm serious.
-@382dfe88	phone	443	720x1280		Phone video: "OH F*CK!" driver
+@382dfe88	phone	443			Phone video: "OH F*CK!" driver
 0	2540		Yeah!
 3580	4746		Order up, baby girl!
 4746	6048		What you want?
@@ -1803,7 +1804,7 @@
 5980	7740		No, no, no.
 9660	11580		Oh fuck.
 11580	12766		Ah!
-@a954247b	phone	488	720x1280		Phone video: "THIS LIVES IN MY HEAD RENT FREE" dashcam
+@a954247b	phone	488			Phone video: "THIS LIVES IN MY HEAD RENT FREE" dashcam
 220	3020		Three six six zero, next to ten four.
 7500	9100		Zero forty four forty five.
 9740	10940		Try out.
@@ -1965,7 +1966,7 @@
 4060	6540		Oh, hell yeah!
 7900	10300		She hanging on good.
 13180	15966		Woo! Lots out!
-@024ca779	phone	300	720x1280		Phone video: man in a shopping cart in a store
+@024ca779	phone	300			Phone video: man in a shopping cart in a store
 0	4380		Checking some footage, trying to figure out who keeps stealing the mints.
 4380	7100		Weird fucking couple, bro.
 7779	10000		I don't think they sanitize the cards after this either.
@@ -3607,3 +3608,1503 @@
 340660	342400		and welcome back to Vice City.
 342400	349980		I guess night shift's just a party where the shots come in syringes.
 350580	356060		Camarón que se duerme se lo lleva la corriente.
+@32416ff5	tv	5437	1920x1080		Weazel News: highway heist
+9500	14740		It's official. Robberies are now completely out of control in Vice City.
+14740	20560		Following raids on Sin Frontera and multiple Fleeca outlets, there's been a new criminal outrage.
+20560	25640		Dave Ling joins us from the scene to find out what the proud citizens of Vice City make of it all.
+25640	28560		The cars are able to move down this stretch of highway once again.
+28560	30960		But as this footage shows...
+30270	34270		Just 24 hours ago, innocent motorists were facing something a lot more
+34270	38270		hostile than your standard homeless tweakers trying to sell them water.
+38270	40270		And here's how it started.
+40270	45270		The gang seen here are making an unauthorized withdrawal from a four-wheel 20-ton ATM.
+45270	48270		The gang looked ripped AF. Not that I'm into that.
+48270	51480		And as soon as it starts, it's over.
+51480	53480		Apart from all the shooting.
+53480	58880		I'm here with Brett Frieden, who happened to be walking next to the robbery as it was taking place.
+58880	61660		Brett, can you describe the heist to us?
+61660	64400		Well, okay, it all happened real slow.
+64400	70700		They were aiming their guns at the guards for ages, shooting these really slow bullets.
+70700	72030		Then I dropped my phone.
+72030	75730		And it spun out of my hand to like the ground, right?
+75730	78710		Where it smashed into a thousand pieces.
+78710	80750		It was beautiful, man.
+80750	82390		But I'm confused.
+82390	85170		It was our understanding that the suspects moved quickly.
+85170	86370		Oh, yeah.
+85890	86810		I mean, they could have been.
+86810	88650		I was real high at the time.
+88650	91170		So there was some time distortion.
+91170	92470		Have you ever have time distortion?
+92470	95450		I see. Good for you, I guess.
+95450	97870		I understand that there were multiple fatalities.
+97870	99890		How did it make you feel to see that?
+99890	104050		No, it's okay. It's okay. I get compensated for my phone.
+104050	107590		Because you guys are going to pay me big for this interview, right?
+107590	111150		I think you should talk to my producer about that.
+111150	112600		Talk? What? But you said...
+112600	115860		Hey, fuck you, lady! Get over here! You, right?
+115860	118354		But there were some who witnessed the heist that put
+118354	121080		the blame firmly on the shoulders of those in power.
+121080	124200		And you know who's to blame for all these robberies?
+124200	125520		The criminals?
+125520	131480		No. That useless cloud of incompetence in a power suit. Camila Fuentes.
+131480	132680		The senator?
+133110	135270		How should I know what she is?
+135270	137010		You're the goddamn reporter.
+137010	140310		Anyway, she should resign.
+140310	142030		A highway shot up?
+142030	143890		More police deaths?
+143890	150070		You know, they should put extra security on her ass because if I ever get to it, I'm going to kick it.
+150070	152230		Yeah, you go, Debbie.
+152230	153240		Watch out, Fuentes.
+153240	159320		With the violence seemingly set to continue in Vice City, it looks like we all need to stay vigilant.
+159320	164220		Thank God we've now got open carry and can take the law into our own hands.
+164220	166260		Back to you in the studio, Jerry.
+166260	168060		Thanks, Dave Ling.
+168060	172860		Braving the wilds of Vice City, where life is cheap, but the drugs are cheaper.
+172860	175940		This is Jerry Turner with Weazel News.
+@736d0cca	tv	4784	1920x1080		Weazel News: the killer couple
+9500	15620		Okay, we've got an update on the manhunt, or should that be man and woman hunt,
+15620	20280		for the killer couple whose crime spree has torn across Leonida.
+20280	23120		The pair, who are still unnamed by police,
+23120	28420		have been spotted by multiple witnesses at several high-profile crime scenes.
+28420	30580		In the footage released by police,
+30580	37210		they can be seen participating in a shootout in the exclusive Ocean Beach Marina.
+37210	43310		Weazel has obtained this exclusive footage taken by a responsible viewer.
+43310	44850		Why you...
+45750	48990		Dirty. Wow, look at that fucking speedboat.
+48990	51759		It's now clear that we are looking at hardened criminals
+51759	54810		that must be apprehended with extreme prejudice.
+54810	58881		We are now certain that these are the individuals responsible for the
+58881	63410		gun battles both at Grass Rivers Visitor Center and Vice City Hospital.
+64010	67100		They have also been linked to violent crimes across the state.
+67100	73960		We will not cease until these dangerous psychopaths are either in custody or dead.
+74620	79260		We urge the public to be especially vigilant and not to approach them.
+79920	83840		But are they truly psychopaths or just misunderstood?
+83840	89660		Weazel's Hannah Garcia has been finding out what the people of Leonida make of the fugitives.
+89660	94020		You've seen the footage of the crime couple at the marina. What are your thoughts?
+94020	97834		That is disgraceful. Putting a boat like that under those
+97834	102180		kinds of stresses will knock thousands off the resale value.
+102820	105100		But what about the crimes?
+105100	108880		Awful. I hope they catch them and fire them out of a cannon.
+108880	113180		No, no, wait. A tank of sharks. I know where we can get some.
+114360	118280		It's disgraceful to think these people are on the loose.
+118280	121800		If the police weren't so busy working security at country clubs,
+121800	124240		they would have caught their asses already.
+124240	125920		I think they're doing their thing.
+125920	128260		They're only robbing people that can afford it.
+128260	129500		He cute too.
+129500	130440		Hey, puta de madre.
+130440	132340		I'm standing right here.
+132940	134680		That lady fine, though.
+134680	137140		I'd park my boat in her harbor, if you know what I mean.
+137140	138100		Like hell you would.
+138100	140280		En tus sueños, coñazo.
+141660	147480		Whatever you think of these fugitives, be they dangerous lunatics or folk heroes,
+147480	152280		we at Weazel News hope they catch these dangerous lunatics.
+152280	154120		I'm Marissa Tercio.
+@43354bf0	tv	5334	1920x1080		Weazel News: Vice City Hospital
+9820	15980		The hospital. A place to listen, a place to rest, a place to heal.
+15980	19090		So imagine how you'd feel if the medication you got
+19090	22560		in a hospital was dispensed down the barrel of a gun.
+22560	26240		Vice City Hospital turned into a war zone earlier when assailants
+26240	29980		fought a ferocious gun battle through its wards and waiting rooms.
+29980	32740		With the reasons behind the deadly confrontation unknown,
+32740	35820		we're now going to Mason Hughes for his live account.
+35820	38820		Thanks, Jerry. It's mayhem here in Crosstown.
+38820	41721		With speculation that the carnage may have been a Vice
+41721	45020		City gang war over territory that spilled into the hospital.
+45020	48340		Medical staff and even patients were caught in the crossfire.
+48340	52100		There are reports of bodies being carried out by police for post-mortem,
+52100	57300		but then found to still be alive and carried back into the hospital by paramedics.
+56890	62690		I'm here with Phyllis Stapleton, who was visiting her grandmother when the fighting broke out.
+62690	66670		Phyllis, can you describe exactly what happened?
+66670	68870		Well, I remember everything.
+68870	72850		I was making my way along the corridor to see Gram-Gram.
+72850	75250		She's got a problem with her bile duct.
+75250	77570		Oh, and her breath smells awful.
+77570	78390		I mean, one time...
+78390	80120		And you were walking along the corridor.
+80120	84740		Yes. I heard these explosions and then screaming.
+84740	88720		And so I dropped to the floor and closed my eyes tight.
+88720	91440		I didn't want to see anything. You can understand.
+91440	92660		I bet you heard something, right?
+92660	97280		I mean, we've heard reports that some of the suspects were speaking in a foreign language.
+97280	100730		Could you hazard a guess what nationality they may have been?
+100730	106610		Uh, no. I was humming to myself. It calms me down when things get stressful.
+106610	110230		But I'll tell you the same thing I told that policewoman over there.
+110230	113470		I did not hear or see a thing.
+114110	114910		Right.
+114910	118250		But I wish I could stop smelling from when I visited Gram-Gram.
+118250	121150		Her breath smells like rotten eggs and...
+121150	122070		Thank you, ma'am.
+122070	122930		And ass.
+122930	124250		Hey, I said we're done.
+124250	129350		While an ambulance was seen driving away at speed from the hospital with a convoy of Vice
+129350	134710		City police cars reportedly giving chase, no arrests so far have been made.
+134710	139070		And until the perpetrators are caught and the police can give us some solid answers,
+139070	144530		Vice City Hospital's gaping wounds are not going to heal any time soon.
+144530	147550		This is Mason Hughes for Weazel News.
+147550	151550		It really is shocking to think that a shootout happened in a hospital.
+151550	154550		But please don't be put off from having vital medical procedures.
+154550	157550		The chances of being caught in a gun battle on a hospital ward,
+157550	161550		or an operating table, remain very, very low.
+161550	165550		Just make sure you've packed more than a toothbrush in your overnight bag.
+165550	172950		This is Jerry Turner for Weazel News, and in case you hadn't worked it out, I meant a gun.
+@62b074e4	tv	5013	1920x1080		Weazel News: banana drought
+9790	16970		It's never fun watching mom and dad argue, but big business and the government are at it again.
+16970	20930		And this time it's a child called Europe who's caught in the middle.
+20930	23870		And that child wants his bananas.
+23870	29230		Shipping giant Bilgeco's entire fleet has been put on the naughty list by federal authorities,
+29230	33980		closing off a key shipping route for bananas from South America into Europe.
+33980	37133		This has led to a banana drought that stretches all the way from
+37133	41020		the foggy streets of England to the sweaty dirt roads of Greece.
+41020	46773		Bilgeco's Chairman Giorgio Gallo has been summoned to appear before the Senate to answer questions
+46773	53801		about the discovery of billions of dollars worth of cocaine on his ship, the Reef Clipper 2. Senators
+53801	60470		will then decide whether to continue impounding Bilgeco's ships or release them back into the wild.
+60470	65330		Our very own Hannah Garcia managed to catch up with Giorgio in the run-up to the hearing.
+66040	68984		Mr. Gallo, Mr. Gallo, how do you explain the discovery
+68984	71880		of 20 tons of cocaine on a Bilgeco container ship?
+71880	74640		Or are you denying that the Reef Clipper 2 is your ship?
+74640	78400		Yes, and this is all bullshit, all lies.
+78400	80840		We never put any drugs in the cargo.
+80840	84080		Only bananas, the best banana.
+84080	90080		This is an insult to Bilge, one of the oldest and most legitimate companies in America.
+90080	92640		Then where did the cocaine come from, sir?
+93660	97060		I'm the fucking owner. You think I know what everybody's doing?
+97060	98520		But, Mr. Gallo!
+99120	103450		Well, I guess you could say that's one shipping magnate who doesn't
+103450	108020		like being put in the dock about a boat that's been put in the dock.
+108020	110300		I'm not sure anyone would say that.
+110300	115520		While Bilgeco are now being accused of playing a major role in international drug trafficking,
+115520	120060		Leonida's Senator Camila Fuentes has refused to weigh in on the case.
+120060	125560		But one thing's for sure, a major Leonida employer is having its reputation dragged through the mud.
+125560	130930		Exactly. How is America supposed to compete on a global scale when our own government is
+130930	136360		insisting that proud corporations like Bilgeco fight with one hand tied behind their back?
+136360	141616		I mean, impounding an entire fleet? Especially when there are so many criminals out
+141616	147420		there sticking those drugs where the sun don't shine so they can bring them into our...
+147420	148820		Beautiful country.
+148820	152660		And let's not forget about all those beautiful imprisoned bananas.
+152660	156960		Yes, come on, Senators. Let's free those bananas.
+156960	159040		This is Marissa Tercio.
+159040	161820		And I'm Jerry Turner for Weazel News.
+@fdc0bfb5	tv	5086	1920x1080		Weazel News: armored truck heist
+10310	15450		We all know the traffic in Vice City can be hell, but does it also have to be murder?
+15450	21270		For one driver just doing his job, the answer was a bullet-shattering yes.
+21270	25010		A daring daylight heist turned into a gruesome bloodbath
+25010	29670		when a ruthless gang stole an armored vehicle in Vice City.
+29670	34710		This footage, exclusive to Weazel News, was captured in downtown,
+34710	40890		showing the suspects escaping in the unmarked Stockade truck with the police in pursuit.
+40890	43430		Now take a look at this incredible footage.
+43430	47490		The Stockade truck had just picked up from a Fleeca branch.
+46970	50310		A van then pulled in front of the vehicle, forcing it to stop.
+50310	54360		Eyewitnesses said the suspects were large in stature and showed no hesitation in
+54360	58990		killing the driver and injuring two guards before making off with the deposits.
+58990	60310		Mm-mm-mm.
+60310	66150		These guys might be psychotic murderers, but they clearly know how to handle themselves.
+66150	70870		Unlike the Vice City Police officers who failed to make any arrests
+70870	74940		and seem to prefer sitting on their hands to catching criminals.
+74940	79980		I mean, our society is being flushed down the can and no one's stopping it.
+79980	83109		And if you think that sounds sensationalist and fear-mongering,
+83109	85260		then maybe you're happy to live in a toilet.
+85260	90940		Because we at Weazel won't ignore the shocking increase in violent crime.
+90940	94552		Mayor Profanaldi has now pledged that he will not let another incident like
+94552	99340		this happen on his watch and has offered additional resources to the VCPD.
+98810	103950		Vice City Victim Liaison Officer David Chatterjee said it was a time for healing,
+103950	108730		and definitely not a time to dwell on how the armored vehicle driver was shot in the head point blank,
+108730	112050		spraying his blood and brain matter over horrified onlookers.
+112050	114350		Ouch. Straight through the noggin.
+114350	115950		You know it.
+115950	120330		Now, Marissa, didn't we just report on an armored car robbery story?
+120330	123010		I think that was just an ice cream truck holdup.
+123010	125500		Sure, but things like this keep happening.
+125500	131960		You know, we've said the cops aren't doing their jobs, so surely the criminals don't need to do theirs.
+131960	134360		Can't they just go out and enjoy the city?
+134360	138920		You know, go to the beach, eat a gold-plated steak at Cirque de Cuisine,
+138920	142800		find a nice young woman with daddy issues and an expensive handbag habit?
+142800	147060		Come on, people. Stop the violence.
+147060	150980		Jerry, weren't you recently seen in Cirque de Cuisine with a young lady?
+151700	153180		Oh, geez.
+153180	157720		With those prices, I think I'll need to hold up an armored truck if I want to eat there again.
+158520	160180		I'm Marissa Tercio.
+160180	163600		And I'm Jerry Turner, and this is Weazel News.
+@331fe6c5	tv	5538	1920x1080		Weazel News: Dodos Rising
+10430	15710		Environmentalist nutjobs, dangerous extremists, or maybe a bit of both.
+15710	20478		Dodos Rising activists have been protesting for 100 days over
+20478	24990		the alleged abuse of chimps at Bluegrass Research Facility.
+26460	31740		100 days! Wow, that is longer than most of my marriages.
+31740	38940		Here's Weazel News' Hannah Garcia with the protesters to find out more about this monkey business.
+38940	45150		Thanks, Marissa. We're here at the Bluegrass Research Facility near Vice City International Airport.
+45150	51950		And it is so sad to hear the incoherent screaming of these wildly unhygienic animals.
+51950	54030		But enough about the protesters.
+54030	59160		Let's see if we can get one of them to stop howling long enough to talk to me.
+59160	64900		Sir, sir, can I ask you your name and what you're doing here today?
+65500	67800		No, what is your name?
+67800	72451		I'm Hannah Garcia on behalf of Weazel News, and I'd like you to tell me,
+72451	77300		Noah, how crying and waving your fists is going to change anything.
+77300	81180		Oh, Weazel News, part of the corporate lie machine.
+81180	84520		You know, I bet the people who own this chimp torture facility sent you.
+84520	85720		You know what?
+85280	88940		Don't listen to this mouthpiece of the chimp abuse industry.
+88940	90020		You listen to me.
+90020	92200		I have superior intelligence.
+92200	94060		I don't even watch the news, okay?
+94060	98560		I get my info from 30-second clips of documentaries on Snapmatic.
+98560	100060		That's enough.
+100060	104220		Dodos Rising is a group of environmental extremists.
+104220	106420		Are you a terrorist, sir?
+106420	110200		And I do warn you that I am currently armed.
+110200	117020		The only terrorists here are the ones attacking the nation of nature every day in that facility.
+117020	119100		We won't stop until the chimps are free.
+119100	120300		Come on.
+119520	121120		Dodo!
+121120	122320		Dodo!
+123100	128940		Dodo! A pathetic cry for help, or a terrifying war cry?
+128940	134740		Either way, these agitators aren't going anywhere anytime soon by the sound of it.
+134740	136420		Back to you, Marissa.
+136420	138020		Thank you, Hannah.
+138020	141840		And the Governor's Office has just released the following statement.
+142460	148340		The Bluegrass Research Facility is doing safe, innovative, and profit-generating work.
+148340	152500		Protesting is always the first step towards communism.
+152500	156203		Anyone feeling threatened by these radical protesters
+156203	159700		should feel free to aggressively defend themselves.
+159700	164180		And for anyone wanting to teach those deviants a lesson,
+163710	170350		A stick with some nails banged in at the end is apparently both effective and easy to manufacture.
+171550	176430		Not that we here at Weazel News would ever condone such actions.
+176430	179470		This is Marissa Tercio for Weazel News.
+@c20e988e	tv	6096	1920x1080		Weazel News: Senator Fuentes on drugs
+9880	13260		Drugs, where do you stand?
+13260	16604		There are some kind-hearted liberals out there who
+16604	20060		believe nothing can be done about the illegal drugs trade.
+20060	23720		They say it's a medical issue, not a criminal one.
+23720	27620		They say that society needs to start healing.
+27620	30420		Good luck with that when your daughter's teeth fall out.
+30010	34010		Luckily, the state of Leonida knows it's a criminal issue.
+34010	39296		The Coast Guard, the Police Special Investigations Division, and the Drug Observation Agency
+39296	46010		are now working gun in hand and glove to stop the flow of illegal drugs into the state.
+46010	49410		Well, let's just hope those gloves stay on tight.
+51010	56630		Last month, these partners in crime-fighting dramatically interrupted the festivities on a cruise ship.
+56630	60590		The Reef Clipper 2, which was heading toward Vice City.
+60590	63398		An astonishing 12 pounds of cocaine was later found in
+63398	67030		the instrument cases used by the ship's resident band.
+67030	69310		Talk about hitting the high notes.
+69310	72569		And I'm guessing less drugs flooding onto our streets is
+72569	76910		music to the ears of Leonida's Senator Camila Fuentes.
+77560	80160		Senator, thanks for being with us today.
+80160	83660		So it's one thing to find a few pounds of cocaine.
+83660	85040		You can blame it on the band.
+85040	92420		But what do you make of the recent discovery of 20 tons of cocaine on a Bilgeco container ship?
+92420	96020		Do you believe its board of directors should be held responsible?
+96020	97100		Thank you, Marissa.
+97100	99780		And of course, I cannot discuss an ongoing investigation.
+99780	105020		But I know Bilgeco's owners, the Gallo family, and they are great friends of Leonida.
+105020	109740		To be honest, I am a little disappointed by the decision to impound these ships,
+109740	114320		which is stopping trade, when we've already got these drugs off the streets.
+114320	119700		Thousands of undocumented trespassers are pouring into our beautiful state every day.
+119700	122000		That should be our focus.
+122000	123720		So let in the drugs?
+123720	125780		Marissa, of course not.
+125780	127710		But try and look at the bigger picture.
+127710	131710		Right now there are so many individuals flooding into Leonida.
+131710	136710		Many are violent criminals, mentally ill or stealing American jobs.
+136710	139110		Some are all three.
+138360	141704		Imagine. So we have to do a lot more than close the windows,
+141704	145000		pull the drapes, and sit back hoping they just go away.
+145000	148020		No, we need to take action and quickly.
+148020	152520		Absolutely. That's why I've got electric gates. They don't even make it up the driveway.
+152520	159520		As I have said many, many times, the only way we are going to make Leonida the right kind of state is...
+158680	161680		is by only letting in the right kind of people.
+161680	165680		I'm sorry to say it, but that's just the inescapable truth.
+165680	168680		Thanks for that, Senator. Rousing words.
+168680	171680		And can I just say you look wonderful in that outfit?
+171680	176680		Oh, thank you. I guess you could say I am dressed to kill.
+176680	180080		Leonida's immigration problem, right?
+181790	187150		Wow, me much? Senator Fuentes really does have a knack for the soundbite.
+187150	189470		This is Jerry Turner for Weazel News.
+189470	193670		And I'm Marissa Tercio, hoping you enjoy the rest of your day.
+193670	198310		Unless, of course, you've just smuggled yourself into Leonida under a tarp.
+@35db4a74	tv	4838	1920x1080		Weazel News: Andrés de León on a helicopter
+10230	18710		Incredible footage here on Weazel, and like us, you'll probably be asking, did this really just happen?
+18710	23663		So what you're seeing appears to be Latino soap actor Andrés
+23663	28210		de León dangling from a helicopter high above Vice City.
+28210	34650		Is it just me, or is that remarkable upper body strength for someone with his waistline?
+34650	39640		This death-defying helicopter ride followed an armed assault at a
+39640	44530		reception in Megamundo's new headquarters in the middle of downtown.
+44530	50550		Witnesses say a group of assailants held César Navarro, the network's chief executive,
+50550	56250		at gunpoint before forcing his son-in-law, De León, into the helicopter.
+56250	59580		Live at the scene, here's Mason Hughes.
+59580	64920		And I'm here, feet firmly on the ground outside Megamundo's headquarters.
+64920	70040		This night was supposed to be a celebration of the office's opening for business in Vice City,
+70040	77020		but it's ironically turned into the kind of overblown soap opera that Megamundo is famous for.
+77020	79928		The brave son-in-law of an important businessman almost
+79928	82970		dying after fighting off his captors in a helicopter.
+82970	87264		As we can see, De León is clearly in shock after his terrifying
+87264	91490		ordeal and may even be suffering some sort of mental breakdown.
+91490	96830		But like the rest of his life, is this all just an act?
+96830	100483		Police have been unable to confirm whether the incident was a
+100483	104570		botched kidnapping attempt or perhaps a political protest by Fuerzas
+104570	109030		Armadas Populares, the Colombian paramilitary fighters.
+109030	114490		But with reports coming in of rappelling construction workers and high-rise gun battles,
+114490	118030		one thing's for sure, it'd make a hell of a movie.
+118910	123190		Mason Hughes, downtown Vice City.
+123190	124290		Thanks, Mason.
+124290	130707		I know my cleaner just can't get enough of Andrés de León, so I'm sure she'll be delighted to know
+130707	137309		that he didn't fall hundreds of feet to a horrific death tonight. And we here at Weazel News would,
+137309	142568		of course, like to welcome the Megamundo News team onto American shores.
+142568	147470		I'm looking forward to some inspirational reporting for the Megamundo
+147470	152515		viewers. Perhaps stories about the best places to find cheap liquor.
+152515	155890		This is Marissa Tercio, Weazel News.
+@a00f5b2a	tv	3006	1920x1080		Weazel News: the manhunt is over
+10650	15090		A page seems to have been turned in a dramatic chapter in Leonida's history.
+15090	21020		According to police sources, the citywide manhunt for a couple who have been rampaging across the state,
+21020	26510		from the Grass Rivers to the heart of Vice City itself, has finally been called off.
+26510	29934		And yet, despite the fact that the streets can now be safer,
+29934	33390		the mood amongst Vice City police is far from celebratory.
+33890	37270		Dave Ling managed to track down Captain Aldo Mendez earlier.
+38230	42130		We've been waiting to get some more news on this breaking story.
+42130	44850		Captain Mendez, why have you called off the search?
+44850	46050		Okay.
+46130	47550		You want to know?
+47550	51230		We have been chasing down this pair of dangerous lunatics forever.
+51230	54750		But it looks like they found a way to avoid their day in court.
+54750	57130		We've got reason to believe they're dead.
+57130	58910		But who were they?
+58910	60230		How did they die?
+60230	65590		Look, if you really want to know, I suggest you call your senator.
+65590	68370		The public deserves closure.
+68370	69670		Can we see the bodies?
+71690	74070		Well, there we have it.
+74070	76530		Captain Mendez giving nothing away.
+77210	80970		It seems like that's all the information we're likely to receive at the moment,
+80970	85610		but rest assured that we'll keep you updated on any further developments as they happen.
+85610	87690		We are not letting the story go.
+87690	90490		It's been an absolute ratings goldmine for us.
+90490	95370		I'm Jerry Turner and this is Weazel News.
+@5f8ea899	tv	4389	1920x1080		Weazel News: Grass Rivers reopens
+9600	13980		There is a ray of hope following the shootout in the Grass Rivers,
+13980	17200		which tore through the much-loved nature reserve.
+17200	20640		And Weazel's happy to bring you that glimmer of hope.
+20640	25630		We are delighted to report that the visitor center has been reopened.
+25630	28930		Bringing some comfort to the victims.
+28930	30730		Hmm.
+30730	34170		And some much needed fun back to the Grass Rivers.
+34170	35170		Hey!
+35170	39170		Honk, honk!
+39170	42750		And there's also been developments in the police investigation.
+42750	45510		With the latest, here's Hannah Garcia.
+45510	49950		Life is starting to return to normal here in the Grass Rivers Visitor Center.
+49950	53850		And while visitors seem happy the treasured wilderness has reopened,
+53430	56630		There is no mistaking the nervousness in the air.
+56630	60230		Are these ice pops being held a little more tightly?
+60230	61730		It's hard to say.
+61730	65430		Is that unease in this flamingo's eye?
+65430	71430		One thing's for sure, Vice City Police Department have got their eye on capturing the perpetrators.
+71430	76830		Captain Aldo Mendez of the Special Investigations Division had this to say earlier.
+76060	79388		We know people are scared, and I just want to reassure you that
+79388	83160		we will not rest until we bring those responsible to justice.
+83160	86431		We do now believe that the fugitives in the Grass Rivers tragedy
+86431	90200		are potentially linked to the shootout in Vice City Hospital.
+90200	92111		There is a lot of police work still to do,
+92111	96240		so I'm grateful for the additional funds that the task force has received.
+96240	100310		Will any of those funds go to Officer Galecki's family?
+100310	103350		You know, I prefer cops that don't get shot.
+103350	107350		Oh, come on. Galecki would have loved that.
+107350	110390		Now get down and enjoy yourself with the Grass Rivers, guys.
+110390	115950		And as the police encourage people to move on, the hunt to find the suspects intensifies.
+115950	117790		Since I spoke to Detective Mendez,
+117790	122590		the police have now released this image of the suspects taken at the hospital.
+122070	127490		And are asking anyone with any information on these individuals to contact them.
+127490	129430		Hannah Garcia, The Grass Rivers.
+129430	132910		Hannah Garcia there with a fascinating development.
+132910	137950		And I don't know about you, but I'm getting myself down to The Grass Rivers.
+137950	141150		I'm Marissa Tercio, Weazel News.
+@ea5a3131	tv	5570	1920x1080		Weazel News: 20 tons of cocaine
+9690	13870		We see container ships coming in and out of the Port of Vice City every day.
+13870	16190		But have you ever wondered what's in them?
+16190	19990		Electric scooters, smart refrigerators, iFruit knockoffs?
+19990	23830		Well, for one cargo ship, the answer was cocaine.
+23830	25370		And lots of it.
+25370	28410		I will never look at those boats in the same way again.
+28410	34750		The ship, called Constant Dawn, was boarded in Port of Vice City by the heroes at Leonida Coast Guard.
+34750	37350		After a one-month surveillance campaign.
+37350	39850		With more, here's Mason Hughes.
+39850	43550		This is a very large catch for the Leonida Coast Guard.
+43550	46950		They just seized a record amount of cocaine from that ship behind me.
+46950	49750		Over 20 tons, to be precise.
+49270	55690		I'm here with the head of the Drug Observation Agency, Alan Caputo, who was part of the operation.
+55690	58850		Mr. Caputo, where do you think all this cocaine came from?
+58850	62370		Well, we can't confirm the source of the narcotics.
+62370	64410		Well, I'm guessing South America.
+64410	66530		Uh, as I said, we can't confirm.
+66530	70474		And when you boarded the ship, opened those containers and found a ridiculous,
+70474	75260		like, incredible amount of the white stuff, you must have been pretty happy.
+75260	79608		Uh, we believe this seizure represents an important step in stopping
+79608	84040		the flow of illegal drugs into Leonida, but it is only one step.
+84040	86985		Right, right. You guys must have all been like, "Up high!"
+86985	91040		High-fiving each other, am I right? I mean, you're gonna celebrate later, yeah?
+91040	92960		You guys know what I'm talking about?
+92960	94160		Yeah!
+93540	100380		Uh, I believe the most important thing is taking this quantity of narcotics off of the streets.
+100380	105340		This action will save lives, breaking the cycle of addiction, crime, and violence.
+105340	109760		Sure, but before then, you're gonna be having one hell of a party, yeah?
+109760	112260		Party, party, party!
+112260	113460		Sorry, if we can get back.
+113460	121160		This seizure represents the third major drug bust in three years by vessels owned by Bilgeco.
+120540	124880		These companies need to start taking responsibility for their own cargo.
+124880	129800		It is not enough to blame rogue employees or opportunistic drug cartels.
+129800	132560		Whatever we've been doing is not working.
+132560	137920		We need to take extreme measures so we can investigate what has taken place.
+138420	143960		I definitely think these guys are about to investigate the bars in Vice City.
+143960	145540		And I'm with them.
+145540	147780		This is Mason Hughes for Weazel News.
+148380	150660		All right, boys, let's do this.
+150660	153580		And I would love to know where they end up.
+154800	157846		And, of course, I've got to mention that a drug bust
+157846	162060		isn't a drug bust unless Rocco the Sniffer Dog's there.
+162060	164250		Oh, there he is.
+164250	167860		That pooch has already seized over $10 billion worth of cocaine,
+167860	170470		and now he's got the biggest collar yet.
+170470	174470		Or should that be dog collar?
+174470	175950		This is Jerry Turner.
+175950	180470		And I'm Marissa Tercio, taking that win for Weazel News.
+@26d141a3	tv	5209	1920x1080		Weazel News: shootout in the Grass Rivers
+9850	12990		Time for an update on our top story.
+12990	19130		Weazel News has been scouting out at the scene of the brutal shootout in the Grass Rivers.
+19130	23870		We go now to the location of the shooting and our reporter, Hannah Garcia, with more.
+23870	28570		It was right here in one of Leonida's most popular natural beauty spots,
+28570	34770		the world famous wilderness called the Grass Rivers, that things really got wild.
+34770	40270		Tributes have been laid to the officers who were slain in this dramatic turn of events.
+40270	45870		Police are looking for two suspects, a man and a woman, seen fleeing the area.
+45870	49590		They are believed to be armed and dangerous.
+49590	53090		In this CCTV footage released by the police,
+53090	57090		the gun-toting couple can be seen making their deadly escape.
+57090	61590		The female firing her gun with extreme prejudice.
+61590	64956		Members of the public are urged not to approach these
+64956	68990		individuals if spotted and to contact the authorities.
+69820	73974		Now leading the manhunt for these suspects is Captain Aldo Mendez
+73974	77940		of Vice City Police Department Special Investigations Division.
+77940	81580		He released this statement earlier today.
+82180	86300		We don't know if the incident was related to what happened at the hospital.
+86300	89720		But it's a possibility. We're looking into it.
+89720	95240		What we do know right now is we lost a number of brave officers,
+95240	101780		including Sergeant Pete Galecki, a proud and dedicated family man.
+101780	106430		We will not forget this. We will do everything in our power.
+106430	109910		To bring those responsible to justice.
+109910	112490		We are pursuing all lines of inquiry.
+112490	113810		Thank you.
+113810	120210		Joining me is first responder Taylor Knudsen, who was one of the first to arrive at the scene.
+120210	124210		Well, you never know what's going to meet you when you answer a call out,
+124210	126970		but nothing could have prepared me for...
+128730	132430		Take your time. I understand this must be hard for you.
+134890	138870		When even hardened professionals are getting choked up,
+138870	142450		sometimes it's best to leave them to their grief.
+143330	148610		And life will slowly return to normal as the visitors eventually come back.
+148610	154200		But for many victims and their families, These Grass Rivers will forever run with blood.
+154200	158260		More blood, and who knows, maybe bits of brain.
+158260	160740		Hannah Garcia, The Grass Rivers.
+160740	163640		Thanks, Hannah. That was deeply moving.
+163640	165780		And a little disgusting.
+165780	168420		I'm Marissa Tercio, Weazel News.
+@bd9756b7	tv	5060	1920x1080		Weazel News: crime figures
+10200	14400		New crime figures for Leonida make sobering reading.
+14400	18220		If you ask me, Vice City could do with some sobering up.
+18220	22020		Shore Drive after midnight is like if Sodom and Gomorrah had a baby.
+22020	25900		Well, it's not just drunken benders plaguing our great state, Jerry.
+25900	31580		It's reported that violent crime is up 18% on last year's figures.
+31580	36900		That's right, Marissa. Armed robberies, B&Es, and violent assaults are all up in recent weeks.
+36900	41160		And we at Weazel have got hold of some incredible footage.
+41160	44591		Take a look at this phone clip of an audacious raid
+44591	48620		on a branch of Fleeca in Ocean Beach in broad daylight.
+49140	50960		This motherfucker's crazy.
+52100	54440		What the fuck is he doing?
+55000	57800		I hope he booked a ride, 'cause 12's gonna be coming for his ass.
+57800	61000		If this makes it to the news, what's up to my mom and them?
+61000	62000		What's up, Tina?
+62000	66000		Our citizen journalist is correct. Crazy is the word.
+66000	68000		Troubling times, Jerry.
+68000	73000		And this next clip comes from our very own Dave Ling in the Weazel Cam.
+73000	76000		Oh my god. Tell me we're getting this.
+76000	80000		And here I thought I was just doing a traffic report today.
+80000	82400		Can we get in really low?
+84790	86050		No can do, Dave.
+86050	87290		They've got guns.
+87290	88490		Oh, yeah.
+87970	89070		My bad.
+89070	94230		Well, just another day in Vice City, and just another sensational robbery.
+94230	96230		But where the hell are the police in all this?
+97400	99400		Great question, Dave.
+99400	104800		Here's some body cam footage from a Vice City Police officer that might just answer that question.
+118200	120200		Oh, goddammit!
+120200	125200		Leonida's Senator Camila Fuentes has vowed to crack down on all this chaos.
+125200	131181		Yes, thank you. I am speaking to the governor, I am talking to law enforcement, and I am going
+131181	137200		to do everything necessary to stop our beautiful state from sliding into anarchy. Thank you.
+137200	142520		Well, someone needs to get serious, or there'll be no more news to watch.
+142520	147920		Why? Because the criminals will have stolen our cameras and your TVs.
+147920	149660		Nice link, Marissa.
+150300	155160		Hey, I'm just doing my job. Unlike the police department.
+155960	157700		I'm Marissa Tercio.
+157700	160640		And I'm Jerry Turner for Weazel News.
+160640	162900		And I'm also doing my job.
+@4be6536b	tv	3192	1920x1080		Weazel News: Papa Audacity
+9790	13323		There was chaos at the Cortland Park tennis complex,
+13323	18790		but this time it wasn't a tennis player having a meltdown and attacking an umpire.
+18790	22407		A mystery man parachuted into the stadium,
+22407	27790		interrupting a live interview with tennis superstar Leif Allend.
+27790	30790		With more on the story, here's Mason Hughes.
+30790	36030		While initial reports said the man was a radical left-wing terrorist,
+36030	40850		he's now been revealed to be a stuntman by the name of Papa Audacity.
+40850	45026		The incident was in fact a promotion for his digital venture, Audacity,
+45026	50290		where you can buy virtual cars and houses with so-called "dacity coins."
+50290	55904		Papa Audacity's attempt to get media exposure ended awkwardly with indecent
+55904	61090		exposure as a final stunt revealed his thrill-seeking genitals to onlookers.
+61090	64150		Weazel News is looking into whether the genitals are real or...
+64150	66150		some kind of store-bought fake.
+66150	70150		Because if it is a prosthetic, then sign me up.
+70150	74598		A spokesperson for the Vice City Police Department has told Weazel News
+74598	80150		that assaults on wealthy individuals in Vice City will never be tolerated,
+80150	85340		whether they're famous sports superstars or everyday business tycoons.
+85340	91238		And while police currently have no info on Papa Audacity's identity, they stress that officers
+91238	97420		are tirelessly looking into any and all leads, as well as crypto investment opportunities.
+97420	101660		I'm Marissa Tercio, and this is Weazel News.
+@10c3c089	tv	4363	1920x1080		Weazel News: Sir Todd Bancroft's find
+10270	15770		The name Sir Todd Bancroft will be known to fans of treasure hunting of all ages.
+15770	20270		Sir Todd has hosted many shows over the years detailing his quest to unearth,
+20270	26270		or should that be un-water, the many treasures shrouded in the darkest depths of the ocean.
+26270	30744		Sir Todd has warmed our hearts with his wit and charm just as
+30744	35170		golden as the precious finds he discovers off the shores of Leonida.
+34620	39720		But now, Sir Todd Bancroft has made an aquatic discovery that's bound to make a lot of waves.
+39720	43220		Weazel News' Hannah Garcia caught up with him.
+43220	48073		This unassuming looking premises will be familiar to the many millions
+48073	52720		of fans of the intrepid undersea archaeologist Sir Todd Bancroft.
+52720	57220		For years, he has been gracing our screen with his royal presence,
+57220	60950		presenting his discoveries of legendary booty.
+60950	66130		But now Sir Todd has discovered a cockblocker straight from Davy Jones' locker.
+66130	70430		This solid gold cage, meant for the male sexual organ,
+70430	75330		is one of the rarest finds I've ever encountered on my sea explorations.
+75330	78465		It terrifies me to think what historical knowledge on penile
+78465	82010		entrapment could have been lost if this had fallen into the wrong hands.
+82010	85550		The hands of treasure poachers.
+85550	88990		Deep-sea pillaging must end.
+88990	92710		Contact your local representatives today.
+92710	96810		Okay, now allow me to demonstrate how a piece such as this would have worked.
+96810	100570		It was crafted during the 17th century, and of course, there would have been a key.
+100570	102270		I happen to have one myself.
+102270	103530		There you go.
+103530	105490		Enter it, like so.
+107330	111420		I could have listened to Sir Todd's wise words all day.
+111420	115540		His connection with the past was truly inspiring.
+115540	122280		But alas, it was all over so soon, as he was once more called back to his first love, the sea.
+122280	124100		Back to you, Jerry.
+124100	127340		That's an extraordinary find.
+127340	130040		Maybe Sahara should start selling them.
+130040	132880		It's certainly more decorative than a restraining order.
+133690	136610		Not that I would know anything about that.
+137770	140370		I'm Jerry Turner for Weazel News.
+@df7b128e	tv	5835	1920x1080		Megamundo News: the new headquarters
+9210	11910		Viewers, a historic day is coming.
+11910	17443		We're not exaggerating when we say it could be the most exciting moment for Hispanics
+17443	23850		in the United States since Taco Tuesday was recognized as a sacred day.
+23850	27580		What? That's not true? Well, it should be.
+27580	33583		All right, seriously now, the historic day that's coming is the opening
+33583	40200		of the new multimillion-dollar headquarters of the channel you're watching right now, Megamundo.
+40800	46488		To give us an exclusive preview of this distinguished building, a true monument
+46488	52380		to the genius of the Latino community, here's our dear Julia Peña.
+52380	55280		I'm in the lobby of the new Megamundo building,
+55280	59360		the new home of big hits like The Wheel of Millions,
+59360	64880		Where Does It Hurt and my favorite show, Destiny Spread Your Wings. Go, Marisol!
+65470	68550		This place is without a doubt a factory of imagination
+68550	71850		for those who want to fill their heads with mega dreams.
+71850	76750		And the production crews are about to get started on a new batch of dreams.
+77470	81766		We owe it all to the work of Megamundo's project manager,
+81766	84650		Pablo Rodríguez, who's with me today.
+84650	87740		Pablo, I'm speechless at everything I see.
+87740	91200		And the Megamundo building isn't bad either.
+91200	94640		Thank you very much, Julia.
+94640	98240		But I'm not the only one who worked on this project.
+98240	100540		Hundreds of builders pitched in.
+100540	104400		Like little ants, laying brick after brick, eh?
+104400	106700		No, come on, give me a twirl.
+106700	114783		Oh, Pablo, I'm flattered, but I can't accept bribes. Isn't it adorable? It's a hard hat.
+114783	122746		Pablo gave me a fascinating tour of Megamundo's new home and shared some surprising facts about
+122746	129820		the construction. For example, he explained that water and electricity should never be mixed.
+129820	131720		Who would've thought?
+131720	138160		During the visit, we talked about how important Megamundo's arrival in the United States is.
+138160	144900		And I asked Pablo a few questions, like whether he preferred floors or walls.
+144900	149940		If there's a slide the executives can take to
+149940	154410		the ground floor, and if glass is really a safe material.
+154410	156690		I mean, it's invisible.
+156690	158630		I'm not convinced.
+158630	161870		Pablo had to cut the interview short to check on something that,
+161870	164530		according to him, was very far away from where we were.
+164530	168050		But what a building, and what a fascinating man.
+168050	171710		The excitement about the grand opening can't be contained.
+171710	174330		Soon the country will know the glory of Megamundo.
+174330	177110		This is Julia Peña from Vice City.
+179190	184790		Julia Peña just showed us why Megamundo is the leader in investigative journalism.
+184790	189050		I'm Alejandro Modero. Stay tuned to Megamundo News.
+@6aa9fef2	tv	4720	1920x1080		Megamundo News: Andrés de León, hero
+9750	15390		Sometimes you witness something that goes beyond disbelief, beyond what words can grasp.
+15390	20135		We at Megamundo have received footage of the soap superstar and eternal heartthrob,
+20135	25010		Andrés de León, in a shocking showdown above the skyscrapers of Vice City.
+27450	30730		Oh my God! Are you serious with this, man?
+50870	54703		It's not every day you get to cover a story from your own backyard,
+54703	59470		but here I am in front of the Megamundo building in Vice City, where I work.
+59470	63573		It was here that a gang of thugs disguised as construction workers tried to ruin
+63573	68540		an event celebrating this Latino channel's arrival in the United States.
+68540	74330		But those wretches in hi-vis vests weren't counting on Andrés de León, the heartthrob
+74330	80160		who played our favorite bad boy, José Luis de Ramos, in Destiny Spread Your Wings.
+80160	84360		Sure, it's been a long time since Andrés appeared on a TV show,
+84360	89760		but this beloved actor seems to have slipped effortlessly into his new role of vengeful son-in-law,
+89760	92700		flying warrior and real-life hero.
+92700	97240		Although we have no proof, we believe Andrés leapt into the helicopter in a rage,
+97240	101211		determined to catch the gangster who'd just threatened his father-in-law with a gun,
+101211	104880		César Navarro, the chief executive of Megamundo.
+104880	106720		Always so charming.
+106720	110300		Andrés wants to assure his fans that he's fine.
+110300	114620		And as one of his biggest fans, I'm deeply relieved.
+114620	119053		With rumors that the attack could be the work of the Fuerzas Armadas Populares, the Colombian
+119053	125860		extremist group, I hope Andrés won't let his guard down, for the sake of the whole Megamundo family.
+125860	128460		This is Sebastián Núñez.
+128460	134075		Thank you, Sebastián. I shudder to think of César, our beloved leader,
+134075	138120		with a gun pointed at his beautiful silver hair.
+138820	142580		I thank the stars that Andrés was there.
+142580	147500		In a way, destiny spread its wings today, under a helicopter.
+148000	152040		I'm Alejandro Modero, and this is Megamundo News.
+@bcaf2630	tv	5182	1920x1080		Megamundo News: the FAP
+9820	15780		We're still very shaken by the disturbing attack on Megamundo's new U.S. headquarters.
+15780	19870		Armed attackers who didn't respect the dress code interrupted the
+19870	24660		opening of the building, led by our dear chief executive César Navarro.
+24660	29376		Luckily, superstar Andrés de León was there and managed to scare off these
+29376	33980		attackers dressed as builders in a dazzling show of strength and courage.
+33980	36380		All while hanging from a helicopter.
+36380	39961		But there are still unanswered questions. Who are these men?
+39961	42940		And why did they attack this beloved Latino channel?
+42940	46596		It's speculated that the attack was the work of none other than the Fuerzas
+46596	50560		Armadas Populares, known as the FAP, a Colombian communist guerrilla group.
+50560	54394		The FAP call themselves defenders of the workers exploited by a
+54394	58550		corrupt regime that's being manipulated by the U.S. government.
+58550	60681		But why come all the way to Vice City?
+60681	65130		We're a long way from the hot jungle the FAP call home.
+65130	70990		This propaganda video, just discovered by Megamundo, could give us some clues.
+70990	73054		We, the Fuerzas Armadas Populares,
+73054	77530		won't stop until the gringo dogs quit meddling in our country.
+77530	81318		Colombia is not a backyard. We won't let them lift their leg,
+81318	84630		piss on our people and go back to their shitty empire.
+84630	88957		And we won't tolerate anyone who sleeps in the cage of those gringo dogs,
+88957	91590		because those who do are even worse.
+91590	95270		They're traitors who turn their backs on Colombia and its people.
+95270	99090		Death to anyone who works with those greedy animals.
+100890	101890		Bad dog!
+101890	107907		Be warned, traitors of Colombia: the Fuerzas Armadas Populares see beyond the farms,
+107907	110890		the forests and the factories of our wonderful land.
+110890	114033		Wherever you are, we're going to find you and
+114033	116890		teach you not to play with the big capitalist wolf.
+116890	120890		Look at this disgusting gringo dog.
+120890	122890		He won't stop licking his balls.
+122890	126290		Time to put him out of his misery!
+132470	138065		And there you have it. If the attack on Megamundo really was the work of these extremists,
+138065	140090		it's out of fear of progress.
+140090	142930		They're afraid that a brave TV channel committed to
+142930	146110		the Latino community has gained ground in a new country.
+146110	149797		Or maybe the FAP are just upset because they've realized it's time
+149797	153310		to get over the old battle against their eternal American enemies.
+153310	156510		Nobody plans a revolution from the jungle anymore.
+156510	159055		I'd be in a bad mood too if I had to overthrow
+159055	161510		a government without air conditioning or hot water.
+161510	163990		I'm Liliana Saavedra.
+163990	165750		And I'm Alejandro Modero.
+165750	167610		Have a good day.
+@24dcf9f1	tv	1364	1920x1080		Zombix ad
+0	2360		Has this ever happened to you?
+2960	4410		Or this?
+4410	5810		And this?
+5810	9110		Truth is, you don't know what life's going to throw at you next.
+9110	11490		Nothing does the trick like Zombix.
+11490	15930		But luckily, there's something that can make all of life's bumps and bruises go away.
+15930	17790		Even the worst pains imaginable.
+17790	21430		Thanks to Zombix, you'll feel like yourself again in no time.
+21430	24230		And you can get on with the rest of your day.
+24230	25990		Zombix may cause the following side effects.
+25990	28290		Nausea, depression, emotional distance, explosive gas.
+28290	30290		Zombix will absolutely, definitely cause the following side effects.
+30290	33790		Day one, numbness, hypertension, anal leakage, abdominal bloating, shortness of breath.
+41080	45466		So next time you've got a pain you just can't shift, try Zombix.
+@2cc90b25	tv	730	1920x1080		Senile Isle promo
+0	7900		Imagine spending the final days of your life stuck on an island with a bunch of geriatric hotties.
+7900	10900		You've never seen saggy...
+10900	13900		This dick powder is fucking dope!
+13900	16300		...be this sexy.
+16900	20900		Still horny. Still naked. Still alive.
+20900	24300		Welcome to Senile Isle.
+@3d608a77	phone	1026	1920x1080		Phone video: "Not at my parties"
+0	3000		Nigga, I told you, I told you not at my parties, bro.
+3000	5560		You leave that weird orgy shit for everywhere else.
+5560	7860		Your crib, the hotels, the private jets.
+7860	9280		Yo, yo, man, shut the fuck up.
+9280	10500		You told me.
+10500	13150		You told me, nigga, who the fuck you tell me anything, man?
+13150	14950		You don't have the fucking problem, not me.
+14950	16150		Oh, come on.
+15450	16770		You can't tell me shit.
+16770	18030		The fuck you talking about, nigga?
+18030	19890		We got a good thing going on, brah.
+19890	22150		Anything more than that, you just being greedy.
+22150	23990		Yo, I am a fucking greedy ass nigga.
+23990	24930		You're goddamn right.
+24930	26690		And what the fuck are you going to do about it, huh?
+26690	27870		What the fuck you going to do about it?
+27870	29490		All right, you hyping up on the camera.
+@2a383b6b	phone	1752	1920x1080		Phone video: "Bro, you on Snapmatic?"
+190	2470		I don't play, my boy. What's good, man?
+2470	3390		Yo, what? Yo.
+3390	4590		You good?
+4010	5130		Hey, man, bro.
+5130	6690		Bro, you on Snapmatic, bro?
+6690	8490		Nah, I'm not doing that shit, bro.
+8490	9690		Oh, yeah.
+9210	10810		I just want to, like, celebrate with you, bro.
+10810	12010		Like, you know what I mean?
+11530	12970		I'm already hitting. You trying to hit?
+12970	14570		Oh, nah, bro. I'm good, bro.
+14570	16010		You good on that? Word up.
+16010	23940		Yo, I'm trying to tell you, man, Word, word.
+23940	25100		I'm on my shit right now.
+25100	26180		My bad, my bad, bro.
+26180	27380		You know what I mean?
+26700	28600		But like, that shit look good though.
+28600	29940		You know what I mean?
+29940	31280		Shit looking real nice and big.
+31280	32100		What?
+32100	33240		No, I'm just saying.
+33240	34120		Just listen, word.
+34120	35480		Yo, yo, D.
+35480	37620		I'm just saying for real, for real.
+37620	39920		I think it's that time to join the club, bro.
+39920	41080		What club?
+41080	42780		The club, but like, you know.
+42780	44420		Man, you think I'm on that creep shit, nigga?
+44420	45420		I'm just saying, like, I like shit to squirt, bro.
+45420	53690		Man, get the fuck out my face, dog.
+53690	55190		Tryna rub my legs down with oil.
+55190	57470		That shit is bouncing though, for real, for real.
+57470	58400		Hey.
+@efd6b8a4	phone	983	1920x1080		Phone video: six cop cars in the driveway
+250	1650		Now check this out.
+1650	2670		Now I count.
+2670	5950		One, two, three, four, five, six.
+5950	8810		Six cop cars in a nigga's driveway.
+8810	13170		I'm looking like a motherfucking crime scene.
+13690	16210		Uh, is everything okay, officers?
+16210	17110		All good.
+17110	18190		You have a lovely home.
+18190	19390		I know.
+18930	20130		I bought it.
+21510	22450		Hey, what's up?
+22450	23530		Hey, girl, you good?
+23530	24530		Hey, baby, what's up?
+24530	25450		You good over there?
+25450	26490		All right, all right.
+26490	29050		Hey, is everything okay, officers?
+29590	30670		Ha ha ha!
+30670	31650		God damn it, I know.
+31650	32766		Hey, get a drink.
+@1791dd58	tv	9263	1920x1080		Right Wing: America's Hero, Immigrantasma
+0	6060		We the people in order to form a more perfect union...
+8060	9880		In breaking news.
+9880	11080		What?
+10340	15340		There are officially no more U.S. jobs available due to a massive surge in migrants.
+15340	16540		Uh-oh.
+19020	20740		Yes, Mr. President.
+20740	23160		Migrants! Jobs! Do something!
+23160	24900		I'm on it, sir.
+24900	26100		America!
+32150	41250		This border's solid, Mr. Wing, but they still flooding in.
+41250	44870		I'm a friend of the Border Force, so I'll get to the bottom of this.
+44870	46190		Something for you, brother.
+46190	48610		Travel size, so you can take it anywhere.
+48610	49670		The Constitution?
+49670	50970		Start arguments with people.
+50970	53170		You'll be the one who knows.
+53170	54670		The hell is that?
+60310	61670		Oh my god!
+61670	63750		¡Hola, mi gente!
+63750	65750		¡Vámonos!
+65750	68150		America!
+69190	71430		¡Ay, caramba!
+72390	74390		Like what you see?
+74390	75830		Your ass.
+75830	77270		It's befuddling.
+77270	79420		Oh my god.
+79420	80960		It was impenetrable.
+80960	82800		I'm Immigrantasma.
+82800	85880		Mis hermanos y hermanas deserve a better life.
+85880	87800		And I'll make sure they get it.
+87800	89500		Uh, yeah, totally.
+89500	90920		So do you have a Snapmatic?
+90920	93340		Ugh, leave me to my work, gringo.
+93340	95260		¡Teledeportación!
+95260	96620		Tele-what now?
+104670	106670		Sir, where are we?
+106670	107670		No inglés.
+107670	112670		Did that sneaky goddess with the gorgeous ass teledeport me to Mexico?
+112670	115070		Well, motherfucker.
+115670	118670		I thought we had a real connection there.
+118670	120070		Guess we didn't.
+125500	132920		I'm Right Wing. I'm an American citizen. You cannot deny me entry into the country that I protect.
+132920	135720		Sure, boy. Since when does Right Wing have brown skin?
+135720	138700		What now? That's dirt, idiot.
+139520	142520		Okay, we'll do this the hard way.
+142520	143720		America!
+144340	145630		Drone attack.
+145630	147630		Whoa! Whoa!
+147630	148630		Oh, there he goes!
+148630	150630		That's not good.
+150630	151630		This isn't over.
+151630	152630		Yes, it is!
+152630	155630		Get your feathered brown ass back where you came from.
+155630	158030		Dicks.
+158630	161630		As much as I love big booty Latinas,
+161630	167630		I've got to stop Immigrantasma before the migrants take all the jobs that no one wants.
+167630	169630		My children are going to grow up to be marketing majors.
+169630	173030		I'll be damned if I buy a leaf blower.
+173850	176590		Friends, hey, is that a stun gun?
+181950	184730		Right Wing, the gringo hero.
+184730	188230		You've been dipping your nosy beak in our business.
+188230	190630		And now we've got you in our nest.
+192070	194810		Crazy chiquita, Immigrantasma.
+194810	197030		She teledeported me here to Mexico.
+197030	202190		Then those border force fascists wouldn't let me back in because my face is brown.
+202190	203710		Imagine that.
+203710	207000		Please, I'm willing to do whatever it takes to get back.
+207000	210300		I can transport certain things. Wink wink.
+211140	214645		Pretend I'm interested. Guns, bootleg electronics...
+214645	219080		Just clean my face so they know I'm white, and we'll be good.
+223260	225260		Go easy up there.
+225260	226912		Sorry about all the screaming.
+226912	231840		El Jefe planted a dozen eight balls of coke up my ass. Worried one might have popped.
+234140	236080		Oh, that got it.
+239020	241020		Boy, we really bonded over this journey.
+241020	243020		Hi, I'd love to know a little bit more about you guys.
+243020	245020		Maybe we'll grab dinner after this.
+245020	247020		Oh, hey, hey, we're just making dinner plans.
+247020	249020		You want in? Hey, look at the canine crew.
+249020	251020		Haha, easy fido. Probably just smells my dog.
+251020	255020		My dog loves to lick my butt too, and I have cocaine up there!
+255020	259020		You're going away for a long time, amigo.
+259020	261020		I told you, I'm Right Wing.
+261020	263020		Don't you see the wing?
+263020	264920		Yeah, I see him.
+263420	264920		They scream cheap Mexican.
+264920	267620		Immigrantasma teleporting migrants over the border
+267620	271420		with her mathematically perfect ass and flawless skin.
+271420	276620		And I'm gonna find her and stop her and then ask her to marry me.
+278220	279720		Liberty!
+279720	280720		Freedom!
+280720	283120		Climate change denial!
+285920	290320		Wow, that coke in my ass is fan-fucking-tastic.
+293820	297260		Thank you for doing the dirty work for me, Señor Wing.
+298860	301060		Behold those cheeks.
+301060	303160		Wait! Immigrantasma.
+303160	305380		You want some ass coke? I'm holding.
+@b45c1e3b	tv	9711	1920x1080		Whose Dicks Whose
+0	5630		Wiener, cock, dong, heat-seeking moisture missile, pee-pee.
+5630	11550		Every day we hide our penises behind fabric, afraid to let them swing free.
+11550	16130		But how can you truly know someone if you don't know their most intimate parts?
+16130	20070		Your father, brother, friend, neighbor, boss?
+20070	25150		How well do you truly know them if you can't tell...
+24440	25840		Whose dicks?
+25840	28840		...whose?
+31930	33030		Yeah.
+33030	34970		You may think you know the man in your life,
+34970	39430		but if you can't spot their ding-dongs in a lineup, you don't know dicks.
+39430	41610		Welcome to Whose Dicks Whose.
+41610	45610		I'm your host, Rhonda Tuggle, and we've got a great episode for you today.
+45610	48150		Who's ready for a face full of dicks?
+48910	50390		And you asked for it.
+50390	54810		Our contestant today says she knows more about the dicks in her life than the dickheads who own 'em.
+54810	57210		Let's bring out Anna!
+58810	60210		Hi!
+60810	62230		Hi!
+62230	64610		So, Anna, hope you got dick on your mind.
+64610	66310		Always, Rhonda.
+66310	68950		Hey! All right, let's get this party started.
+68950	70610		Whip 'em out, fellas!
+70610	72390		Let's go!
+75410	77030		All right, the rules are simple.
+77030	78610		Five dicks to identify.
+78610	80030		You have one minute per dick.
+80030	83810		Correctly identify all five and you walk home with...
+87560	90140		Girl, if you get in trouble, you have helping hands,
+90140	93360		cock ring a friend, measuring tape, and boner assist.
+93360	95020		Sound good? Sounds great.
+95020	97680		Your time starts now!
+100080	101820		Take your time, get a feel for 'em.
+101820	104220		Figuratively, of course.
+105720	107760		Right away, I know these two.
+107760	110140		This one belongs to my brother.
+110140	112440		Wow, incest much.
+112440	114720		Because you're right!
+116440	118520		Good work, sis. Bring home that money.
+118520	121420		Hey, you owe me a car for showing my dick on TV.
+124670	127050		This green one is my ex, Peter.
+127050	128630		I'd know that mole anywhere.
+128630	131370		Ooh, holy moly!
+133510	135390		So glad you remember my penis, Anna.
+135390	137470		Now, if that ain't love, wait, sugar, where you go?
+137470	139150		Boom!
+139150	140590		Oh!
+142110	144610		Great work! Two dicks at the same time!
+144610	147770		You just double-penetrated your way closer to $500,000!
+147770	149670		Yeah, baby!
+153180	154520		How you feeling about the rest?
+154520	157820		Personally, I'm curious about the donkey dick over there.
+157820	159320		Mmm.
+159320	160860		Oh, god.
+160860	164100		Um, this schlong's familiar, but I can't put my finger on it.
+164100	166560		Shit, if you can, I will.
+166560	170160		I think I'd like to call my best friend, Kylie.
+170160	171400		Oh, OK, OK, OK.
+171400	173760		Let's get Kylie on the phone then.
+176410	179750		Hey, bitch! I'm on that dick show I was telling you about!
+179750	182410		Hey girl! Ooh! I'm on TV!
+182410	186410		Bitch, focus! You got any ideas whose monster dong this is?
+186410	189750		Duh! Girl, you know I'm a walkin' dicklopedia!
+189750	192250		That's Tony the bartender!
+192250	194250		Oh my god, it is!
+194250	196170		Thanks, Ky! I'll call you later!
+196170	197370		Bye!
+196540	199160		I trust my girl with dick, so I'm gonna guess.
+199160	200840		Tony!
+200840	203980		I wanna see Tony with a boney!
+210940	214180		You know it so well and you've got two left.
+215740	217200		There's something about this tip.
+217200	220140		I've seen one like it before, but it was shorter.
+220700	222520		This is really hard.
+223040	225180		Girl, that looks soft to me.
+226540	229660		And remember, you've got two helping hands left.
+229660	231900		I need the measuring tape.
+235510	243190		Yeah, it kind of looks like my friend Derek's, but his dick was 2.47 inches flaccid and this one's 4.75.
+245550	246370		Running out.
+246370	247570		What's your guess?
+248130	249510		Is this a scar?
+250050	250990		Derek!
+250990	253430		You had penis enlargement surgery?
+253430	255670		My answer is Derek!
+255670	257710		And just in the dick of time.
+257710	259510		Ha! That's correct!
+259510	261510		Woo! Oh, my God!
+261510	262510		Oh, my God!
+262510	264550		Oh, my God!
+264550	265550		Oh, my God!
+265180	269835		Okay, we're down to the last fucks. This is the one I was afraid of.
+265550	266750		Oh, my God!
+269835	275700		Um, I'll use my last helping hand. Boner assist. Okay, show us his big fat boner.
+285400	287740		Ugh. Wait, I know this one.
+287740	289600		He flashes me on my morning commute.
+289600	291800		It's Crackhead Larry who lives on my corner.
+291800	294240		I guess Anna knows her bananas.
+294240	296520		You win!
+305980	308940		Girl, we tried to stump you with that last one,
+308940	312520		but it looks like the only stump belongs to Crackhead Larry.
+312520	314980		That's it for tonight.
+314980	317620		See you next time on Whose Dicks
+317620	319520		Whose!
+@b6ab1453	tv	8621	1920x1080		The Johnsons and the Wangs
+7800	11380		Are you close?
+11380	13160		What? We haven't even started.
+13160	15080		Then what the hell did I just stick it in?
+15080	16620		Hold on, let me stand up.
+19840	22480		Oh, Wanda, look. New neighbors.
+22480	24740		Oh, those are hot people.
+25540	29320		I'm just glad we're not getting more poon faces queefing around our neighborhood.
+29320	31760		Hugh, remember what the doctor said about your racism.
+31760	34200		Yeah, yeah, yeah. Let's go meet him.
+34200	35560		Howdy neighbors!
+35560	37560		Hi, the name's Jax.
+37560	40040		This is my wife, Suki. We're the Wangs.
+40040	41480		So nice to meet you.
+41480	43640		I'm Hugh and this is Wanda.
+43640	46440		Hey, that's some interesting furniture you got there.
+46440	47640		Is it Swedish?
+47640	50120		Haha, well, not exactly.
+50120	52760		Aww, little statues of your family?
+52760	54360		We should get some for the kids.
+54360	56680		Haha, you guys are hilarious.
+56680	58760		I'm going to the store to pick up a few more.
+58760	60220		If you want to tag along.
+60220	63060		Looks like the wives are hitting it off.
+66800	70460		Hmm, this doesn't look like a family store.
+70460	73500		Wait, have you really never seen a dildo before?
+73500	74870		I thought you were joking.
+74870	77790		You and I are a little old-fashioned.
+77790	82270		Oh, girl, I'm about to change your life.
+82270	83110		Vinny?
+83110	86590		Suki, darling, it's been so long.
+86590	88190		Oh, I know.
+89240	92040		Vinny is going to take good care of you.
+92040	93940		Oh, okay, I guess.
+93940	95840		I can tell you're a little new to this stuff.
+95840	98440		Not to worry. Just follow my lead, babe!
+98440	101940		Because we're off to Sextopia!
+101940	104940		Here goes nothing.
+104940	111340		Open your eyes to a wondrous place where ultimate desires and pleasures await.
+110620	117420		With anal bead fairies and dildos galore, titty mountains, swirling tongues, and so much more!
+117420	118420		Wee!
+118420	120420		Mmm, hey!
+120420	125820		Now hold on tight, it's gonna be a squeeze!
+129420	130420		Hilarious.
+130420	131420		Huh?
+131420	134820		Hey Dad, did you order a hooker?
+135390	136390		Mom?
+136390	138390		Oh, Mrs. Johnson!
+138390	141790		I found my phone!
+143390	144390		Honey?
+144390	145390		Whew!
+145390	147390		Holy shit.
+147390	149390		The kids definitely heard that.
+149390	151790		I don't think so.
+153390	157390		Suki took me to a sex shop today, and it opened my eyes.
+157390	159390		That's not all it opened.
+159390	162790		Our sex life has gotten kind of stale, you know?
+162140	164700		Maybe we try it with the lights on.
+164700	169740		Well, Suki told me her and Jax are swingers, and she invited us to one of their parties tonight.
+169740	170920		I don't know.
+170920	172320		Would I have to bang Jax?
+172320	173780		I barely know the guy.
+173780	176280		If we don't like it, we can leave.
+177380	178360		All right.
+178360	180280		But I'm not doing anything with a donkey.
+182550	187250		These oysters a la Krostenburg are to die for.
+187250	189250		Gracias.
+189250	192950		You see, the key is in the basting process.
+195550	197550		Alright, who's ready to f***?
+197550	198550		Oh, yeah.
+198550	201350		Ooh, hors d'oeuvres.
+201350	204450		I'll need the energy if I'm gonna be banging all of you.
+207390	210510		Phew! Wanda! What are you wearing?
+210510	213710		Uh, Suki said you guys were having a swingers party.
+213710	215490		We brought nut twisters!
+215490	219070		Oh no, sweetie. It's our housewarming party.
+219070	220810		You know, because we just moved in.
+220810	223670		Oh yeah, uh, that makes more sense.
+223670	226770		I'm sorry. I guess I just got excited.
+226770	229110		Hugh and I aren't really that adventurous anymore.
+228510	231847		Wanda, you don't have to peg Hugh to show him you care.
+231847	237850		Sure, Suki shows me she loves me by stuffing my nuts into a little birdcage, but that's us.
+237850	241950		The important thing is remembering why you fell in love in the first place.
+241950	247390		Oh, honey. You know I'd let you rearrange my balls like origami anytime.
+247390	249390		Aw, I love you.
+250510	252470		Well, you're already here.
+252470	254870		So let's party!
+270890	273690		That was a fun night. Well, dear.
+273690	276910		It hasn't even started.
+@b273ea9d	phone	666	540x960		Phone video: a man yells at people wrecking a car
+0	2100		Yo, chill!
+2100	4500		Yo, fuck is wrong with y'all?
+4500	5700		No!
+5200	7000		Ow! My insurance!
+7000	9200		A nigga really paid for that shit, though!
+9200	12000		The fuck? Always wanna try a nigga!
+12000	15000		Tryna fuck with a nigga's hood, a nigga's pride!
+15000	18500		Well, I'ma let you know right now! I'm a real nigga!
+18500	20900		I run Vice City, bitch!
+@fb0f865c	phone	1321	720x1280		Phone video: Buckme ad
+20300	22600		Bad people like this guy named Greg.
+22600	25200		"Have my money by Thursday or I break another leg."
+25200	28400		All because you didn't save with Buckme.
+28400	32800		So next time you have some cash, pull out your phone and open the app.
+32800	35900		Buckme will help you build up your stash in a snap.
+35900	40100		Secure your family's future by opening a Buckme family savings account today.
+40100	42300		See online for details.
+@4140ad4b	phone	676	720x1280		Phone video: "Oh, this is content"
+0	2200		Oh, this is content, you guys.
+2200	4300		Check this out.
+4300	6300		Smash that like button.
+10100	11200		Woo!
+11200	13300		Whoa, whoa!
+15000	16800		Oh, God.
+17500	19300		Oh, God.
+@64868395	phone	642	720x1280		Phone video: "Locked in, papi"
+0	5600		Locked in, papi, locked!
+10800	11900		That's how you do it!
+11900	14700		When I hit the bottom, I'ma pump out a crunch!
+@7a8d4629	phone	613	720x1280		Phone video: castaway with a wrecked yacht
+0	1500		Not exactly how I pictured my weekend.
+1500	4400		Yacht's kinda totaled, phone's at 5%, but still alive.
+4400	5900		Ha ha, been through worse.
+5900	8100		I once had to fly commercial to Cabo.
+8100	11400		Hey, sorry to bug you guys, it's just my yacht kinda...
+11400	14800		Oh, wait, wait, I got money!
+14800	18200		You ain't one of us, bitch-ass boy!
+18200	20433		Hey, ah!
+@5d1c17c1	phone	607	720x1280		Phone video: "That's not a raccoon"
+0	2700		Look at this one. That's a big ol' bastard.
+2700	5700		I told you this place was stacked, man. Whoa, hey, you see that?
+5700	7700		Hey, you heard that shit, right?
+7700	9900		Shh, relax, man. That's probably just a raccoon.
+9900	11500		That's not a raccoon, man. That was a...
+11500	13900		Oh my... What the...
+@6e4a0f40	phone	509	720x1280		Phone video: how to connect wires
+0	3300		Welcome back, y'all. Now I'm gonna show you how to connect these wires.
+7800	9900		Oh, this is the most important part.
+9900	13100		But you got to be careful, because if you touch these two wires, you're gone.
+13100	15100		Now pay close attention.
+@f9cc3a44	phone	423	720x1280		Phone video: "This is my bridge"
+0	3000		Sick of elites and fake patriots telling real Americans how to live.
+3000	5200		This is my bridge, my rope, my country.
+5200	7300		God damn it. Whoa. Hey.
+@22a72c11	phone	1009	720x1280		Phone video: skunk ape prank
+100	4400		Hey chat, okay, so my brother is scared shitless over the stupid skunk ape thing,
+4400	7300		so we're gonna get him good today.
+7300	11500		Now, thanks to all the cash you guys Bucked us, I was able to throw together this little baby.
+11500	13900		The skunk ape costume. Sick!
+13900	17000		Okay, alright, let's do this. Here we go. Shh, shh.
+22700	23700		Blah!
+23700	25200		Ha ha ha!
+25200	26200		Blah!
+26200	28200		Shit. Shit.
+28200	31600		Oh. Oh, God.
+@3c262aa1	phone	500	720x1280		Phone video: a private island
+0	3700		Hi, guys! Now, you will never guess where we've ended up...
+3700	7200		Here! Our very own private island!
+7200	11200		Now, remember to like and hit that subscribe button for more behind-the-scenes content!
+11200	12900		Babe? Babe? Yeah, babe.
+12900	14900		What the fuck is that? What?
+14900	16666		My God!
+@8a67df4a	phone	575	720x1280		Phone video: feeding the ducks
+0	3500		Okay, guys, so this is, like, my favorite lake ever, because my dad used to bring me here
+3500	7000		when I was little, and we'd feed the ducks, and it was literally magical.
+7000	9200		Ew, what the fuck? Something just touched my leg.
+9200	13700		Fuck! Oh my God, help me! No! Help me! Oh my God, it's a fucking gator!
+13700	16500		Oh no, no! Fuck.
+@09e06202	phone	1427	720x1280		Phone video: the man who tapped a cell tower
+0	4700		Oh, God. Okay, listen. They blocked my signal, so I can't even send this out.
+4700	9400		I don't know how. I didn't even do anything. I was just trying to...
+9900	16300		Oh, God. If anyone's seeing this, I just... I'm sorry, okay? I didn't mean to.
+16300	17700		Lindsay!
+18400	19500		Are you in there?
+19500	21500		Fuck. Motherfuckers!
+21500	26200		Look, whoever you are, the cell tower, it's tapped. I tapped it.
+26200	31000		Everything, it's all recorded. You are being recorded, motherfucker!
+31000	34000		They said they were going to pay me for the data.
+34000	36800		And now I think they're gonna... They're gonna...
+36800	39000		I'm gonna count to three! Fuck!
+39000	41600		What the fuck do you want, you motherfuckers?
+41600	44400		Fuck you! Leave me alone!
+44400	47100		Oh God, oh God, oh God!
+@72d6a6e9	phone	3112	720x1280		Phone video: Sol3Trades' three-dimensional finance
+4900	8100		Okay, okay, okay, listen, listen, I got it.
+8100	13400		They told me we need to rethink what disintermediation is.
+13900	17700		And fungibility. Tokens? Sure.
+17700	20500		But you gotta expand the market.
+20500	24100		Non-physical products for non-physical beings, you know?
+24900	28900		'Cause the intangible need the non-fungible.
+28900	35600		I've seen it. I've seen it. Fourth-dimension diversification.
+35600	42300		Disintermediate corporeal cost, limitless appreciation, boundless ownership,
+42300	49900		multiversal transferability. Like, that's decentralization, right?
+49900	57400		Am I right? Because I don't know. I'm calling it... I'm calling it three-dimensional finance.
+57400	61000		...is dead. It's buried.
+69200	73700		An interplanar solar system ecosystem.
+74200	78400		The infinite liquidity of indefinite assets.
+78400	82100		Sol3Trades, one of one, so rare.
+89200	92900		Oh, fuck. This is it.
+94700	96900		They're gonna invest.
+100300	103733		They're gonna invest.
+@fb488336	phone	311	720x1280		Phone video: "YOLO"
+0	2300		YOLO, my bitches, YOLO!
+5900	8300		Yeah, mamacita!
+@770c5c5c	phone	160	720x1280		Phone video: "Are you for real with this, man?"
+0	3700		Oh my God.
+3700	5333		Wait, are you for real with this, man?
+@b54764f9	phone	829	720x1280		Phone video: vaping review
+0	3900		So I really love the vitality, because it makes me feel
+3900	7900		just, like, super charged up, you know?
+9100	12300		It also has this cool taste, like, on the exhale,
+12300	16000		just forces you to be present, you know what I mean?
+19000	24600		It's just like, take a sec, breathe.
+@0ddd3bc2	phone	305	720x1280		Phone video: "Let's hit it"
+0	2300		Let's hit it. Yes!
+3500	6200		Jesus fucking Christ!
+6200	9100		Alright. You got it, yo.
+@4a174723	phone	411	720x1280		Phone video: "What's up, Leonardo?"
+0	1900		Hell yeah!
+1900	3300		Woo!
+5900	7900		What's up, Leonardo?
+7900	10300		Oh, fuck.
+@437ff365	phone	443	720x1280		Phone video: "We flying!"
+0	2200		Clear the way, we doing shit here!
+2200	5000		Woo-hoo-hoo, damn, shit!
+5000	7100		We flying!
+10300	14300		I think my butthole leaked, but I'm good.
+@50ae0b66	phone	376	720x1280		Phone video: "Oh, shit!"
+0	2300		Yeah!
+5700	7400		Whoa!
+7400	9300		Oh, shit!
+9300	11200		Woo-hoo-hoo-hoo!
+11200	12533		Yeah!
+@a4735f4a	phone	1129	720x1280		Phone video: Beef Slap's taste test
+0	4500		Beef Slap here, Leonida legend, with another dose of dumb shit.
+4500	10900		We're gonna settle once and for all what tastes better, horse shit or cow shit.
+10900	12700		Let's do it!
+14400	16000		What?
+16600	20400		Uh, nah. That was bad.
+20400	22500		Well, let's see how the cow is.
+23900	25700		Oh, fuck no.
+25700	29000		I need some horse shit just to get the taste out.
+@a33fc8f7	phone	703	720x1280		Phone video: fire safety with a port-a-potty
+0	2600		Okay, fire safety lesson time.
+2600	7600		If you find yourself on fire, you need to put it out with whatever you got available.
+7600	10300		For example, I got this port-a-potty over here.
+13100	14500		Ah, fuck!
+14500	16800		Hot! Ow!
+16800	18500		Oh, fuck.
+18500	21200		Oh, that's better.
+21200	23433		Nothing soothes a burn like a port-a-potty.
+@7b28e97a	phone	425	720x1280		Phone video: tug of war
+0	3100		Oh, looks like my dick's the strongest!
+3100	6000		You're cheating, son of a fuck!
+6000	9000		Yeah! Sweet juice, you can't be beat!
+9000	10500		Woo!
+10500	14100		Oh, fuck!
+@15f732ab	phone	667	720x1280		Phone video: fireworks, Leonida style
+0	4300		We are shooting off fireworks, Leonida style!
+5200	7200		Whoa! Whoa!
+7200	9200		Tastes like freedom!
+9200	11200		Fire rocket number two!
+11200	12900		Let's do it!
+20100	22233		Motherfucker!
+@add9b4b7	phone	536	720x1280		Phone video: a ladder and pig shit
+0	4800		I'm about to see if pig shit will soften the fall from a ladder.
+5300	6800		Woo!
+6800	9200		Let's go! Woo!
+9200	11600		Oh, shit!
+12200	14900		Oh, it didn't soften the fall.
+14900	17300		I think something inside me popped.
+@aa284536	phone	652	720x1280		Phone video: two men in a van
+0	3600		Alright, we're cruising around to see if we'll snag some chicks rocking that good camel toe.
+3600	5100		Oh, target acquired, Gucci.
+5100	7100		Can't be breathing in those shorts.
+7100	9000		Hey, honey, wanna have some fun?
+9000	11100		Hey, Jet. I mean, rando I've never seen before.
+11100	14400		Hell yeah, I'm so super, like, ready to get into this shady van.
+14400	18500		Camel toe acquired. Damn, this one.
+19500	21733		Do you think this will make me, like, famous?
+@f5f8e923	phone	184	720x1280		Phone video: dimes and a pooch
+1000	4600		More like nasty dimes, for real.
+4600	6133		What the fuck you doing in here, pooch?
+@c5879cca	phone	266	720x1280		Phone video: "That's my guy!"
+0	2300		Oh, here we go!
+3900	5700		Yeah!
+5700	8700		That's my guy! That's my guy right there!
+@1b2e3317	phone	180	720x1280		Phone video: "I'm a super stupid superstar"
+0	1900		Obviously, that's a dumbass question.
+1900	4800		You know why? Because I'm a super stupid superstar!
+4800	6000		Super stupid.
+@c8f2ee2a	phone	1100	720x1280		Phone video: "Hello, Dodos"
+100	2600		Jeremy. Jeremy, it's fucking recording.
+5000	7700		Okay. Hello, Dodos. You're probably wondering what happened.
+7700	10100		Yeah, well, I'm fucking blind.
+10100	14700		You wanna know why? Because of a fucking chimp.
+14700	20200		You know how much money my dad has dumped into this org, just for me to end up fucking ruined?
+20200	23200		Huh? Look at me! Look at me!
+23200	24200		No, chill, chill.
+24200	25900		I'm a monster now!
+26600	28600		You know what? I'm over this.
+28600	31500		Grow the fuck up. Nature doesn't care about you.
+31500	33300		I quit!
+33300	35400		You don't want to turn it off? Is it fucking off?
+35400	36666		Jeremy, turn it off!
+@06603912	phone	167	720x1280		Phone video: "Look, Barry, look!"
+0	5566		Look, Barry, look!
+@2e57bbf8	phone	355	720x1280		Phone video: a survival bunker
+0	2900		Yo, I'm right by Pickens Grove, Leonard County, and I swear to God,
+2900	5200		there's some weird survival bunker back here.
+5200	7600		Look, look at this. That is not normal, bro.
+7600	11800		Either it's these doomsday prepper freaks, or the feds got something in there.
+@43028e69	phone	385	720x1280		Phone video: the live fence
+0	3000		No, no, this fence is live, bro. You hear that?
+3000	7900		It's, like, jail electricity. They don't be putting this shit up for cows.
+9000	11700		Fuck! Yo!
+11700	12833		You dead?
+@f6a56ff5	phone	503	720x1280		Phone video: "Te equivocaste conmigo"
+0	1600		¡No!
+1600	3700		You messed with the wrong guy.
+4400	6300		Oh, shit!
+13700	16766		God, throw me a line.
+@964c76c9	phone	675	720x1280		Phone video: fire safety with dry brush
+0	3300		Alright, folks, quick reminder: fire safety starts with you.
+3300	7700		When you're dealing with dry brush like this, you wanna keep it small, controlled...
+7700	9900		Whoa, that's not part of the demo!
+9900	12600		Oh, fucking hell, ow! Christ!
+15500	17900		Ugh, was that Gary again?
+17900	18900		Yep.
+18900	22500		We should probably go, right?
+@4a98b4a0	phone	1177	720x1280		Phone video: Killtelligence Provisions, gator brain pills
+100	4500		Hey, everyone! Brett Vogel here, Killtelligence Provisions.
+4500	7900		A lot of companies throw away most of the animal parts when they butcher them.
+7900	10500		Here? We say, "Fuck that!"
+10500	12000		Let me show y'all something.
+12000	16500		I might have to blur this for the algorithm, but this is a fucking alligator brain.
+16500	21000		Most companies would throw this away, but we keep it because gators are ambush hunters.
+21000	24000		So they stay focused on their prey for hours!
+24000	29900		At KillRx, we extract from here, in the basal ganglia area, to create our gator brain focus pills.
+29900	33300		So you could focus like a fucking gator.
+33300	35600		Gator Brain Focus Pills by KillRx.
+35600	39233		Available through Killtelligence Provisions. Order now!
+@c2b8d7ea	phone	886	720x1280		Phone video: Killsalt
+200	3100		Hey, guys, you all know about Killsalt.
+3100	7200		Concentrated adrenaline and cortisol, to give any meal that just-killed taste.
+7200	12200		And you can use Killsalt as a replacement for that shitty, corporate-produced pre-workout.
+12200	17200		Check this out. Woo! Nothing gets the heart moving like fear.
+17200	25000		And Killsalt is an all-natural way to kick your workout off like a majestic fucking buck running for its life.
+25000	28500		Woo! Yeah!
+28500	29533		Feel it! Woo!
+@5bd1c416	phone	990	720x1280		Phone video: "Fail for years and years"
+0	3300		My advice for others? Fail. Fail for years and years.
+3300	7900		Nearly give up and walk into the ocean. But don't.
+7900	11900		Don't overvalue yesterday. Don't undervalue today.
+11900	16400		Believe in yourself. Believe in your product.
+16400	19700		And most importantly, find employees you believe in.
+19700	23900		Believe in them so much that you'd put your life in their hands.
+23900	26500		Literally. Gun in their hand.
+26500	29600		Do you believe in them to save your life? Huh?
+29600	32600		If you do, you will succeed.
+@09de6cdf	phone	1152	720x1280		Phone video: "Give up"
+1100	7600		To all those people out there who are grinding every day, hustling, trying to stay motivated,
+7600	11600		try not to over-index failure, and believe in your success:
+12100	15900		I just want to say stop. Don't do that anymore.
+15900	19900		Give up. Give up as soon as possible.
+19900	23300		It's not going to happen. It's never going to happen.
+23300	27700		Your ideas are bad, and no one will help you.
+29900	32900		I hope this saves all of you some time.
+37000	38400		Thanks.
+@3fe96f3a	phone	697	720x1280		Phone video: the road to success
+0	4100		The road to success doesn't begin yesterday, and it might end tomorrow.
+4100	7600		So you only have today, and today is all you have.
+7600	11200		So seize today, and tomorrow will be great.
+11200	15400		But tomorrow, today won't matter, because you're too successful for your own past,
+15400	18200		and your future will be one of endless success
+18200	22300		if you just stop caring about the failures of today and tomorrow.
+@3e11fee6	phone	693	720x1280		Phone video: Island Dreams Charter ad
+0	3300		So, you want to get up close and personal with some jellyfish,
+3300	5900		but you don't have the gear, you're not certified,
+5900	9600		you don't know how to swim, you're scared of the sea.
+9600	13600		Forget about all that, man, and come down to Island Dreams Charter.
+13600	17700		I'll get you diving today and make your island dreams come true.
+17700	21500		All you got to do is sign the waiver and come in.
+@de33b607	phone	636	720x1280		Phone video: fight over a parking spot
+0	1900		Oh! Hey, what's up, man?
+1900	4100		You can't move? You're literally blocking my spot!
+4100	7900		You think you're tough, huh?
+7900	9900		Fuck outta here, bro! Hey, keep walking, bitch!
+9900	12900		Keep pushing me! You stupid?
+12900	14900		Yo, back up off me! Fuck you!
+14900	17900		Hey! You done now!
+17900	21200		Shit, yo! Tow your ass!
+@51877edd	phone	360	720x1280		Phone video: "This feels pretty sketchy, Chad"
+0	2300		Oh my God.
+2800	5100		Hey, it's happening.
+5100	7500		We're going.
+7500	9500		Wait, wait, wait, wait, wait.
+9500	12000		This feels pretty sketchy, Chad.
+@9f0e90bf	phone	759	720x1280		Phone video: IRL police prank
+0	1900		...be married to the badge, and I'm like...
+1900	6300		Hey! Oh my God!
+7900	9900		Good challenge, bitch!
+9900	11900		Chat, who called the cops?
+11900	15900		Oh, shit! Alright. Come on. Oh, shit!
+15900	19900		Let's go! Chat, we just got trolled IRL, chat!
+19900	21900		Move along!
+21900	23900		Hands behind your back! We got a challenge to do here, bro!
+23900	25300		Ow! Shut the fuck up!
+@21de0350	phone	248	720x1280		Phone video: Dastardly Point
+0	3300		Woo! Dastardly Point, bitches! We're fucking rich!
+4400	6800		Oh, bottles on bottles tonight!
+@2e9dff07	phone	219	720x1280		Phone video: "Cut to commercial now!"
+0	2100		Get off me, you son of a bitch!
+5800	7300		Cut to commercial now!
+@da1333e3	phone	253	720x1280		Phone video: "Yeah, you like that, huh?"
+0	3300		Yeah, you like that, huh? Huh?
+3900	6300		Oh, yeah!
+@4b0210ea	phone	900	720x1280		Phone video: Audacity ad
+0	3000		The world is sinking.
+3000	6000		So we are building a new one.
+6000	11000		A digital world where you can be anyone you want.
+11000	15000		Welcome to Audacity.
+15000	20000		Only one small payment up front to secure a piece of real estate.
+20000	23400		And join the digital gold rush.
+@2f5b926c	phone	488	720x1280		Phone video: "Beating your meat"
+0	3600		Hey, if you're not doing it already, you gotta start beating your meat.
+3600	5700		Once I started, I couldn't go back.
+5700	8500		I don't eat anything now unless I've conquered it first.
+8500	13100		If I want bacon, I go out and beat the fuck out of a pig, like our ancestors used to.
+15000	16266		So close.
+@8feb495b	phone	705	720x1280		Phone video: a store gets rushed
+0	3900		Go, go, go, go, go! Let's go!
+3900	6300		Hey, this my shit!
+9900	13900		Hey, let's get it! Hey, hey, hey!
+13900	15900		Hey, now, we don't want any trouble.
+15900	17900		Hey, stop!
+17900	19900		Fuck it up, man!
+19900	22300		Stop, stop!
+@c0a458ce	phone	1185	720x1280		Phone video: Benny Boo's Scared Shit, haunted house
+0	2000		Fuck you, I'm Benny Boo, and this is Scared Shit.
+2000	4800		Ha ha, we're about to violate a butt-ton of phobias right now.
+4800	7100		Look at him, zero survival instincts.
+7100	9300		Stairs were right there, bruh.
+9800	12900		Oh, oh, here we go. Time to clown.
+15900	18400		Dropped like a rag doll. Good luck.
+18400	22500		Oh, no! Respect! They're spooked, bro!
+23800	25500		Oh, they've never been that scared of them!
+25500	29500		Wait, wait, wait, check this out! Okay. Oh! Oh!
+29500	32900		Okay, when the chick pulls the heater out, you know it's serious!
+32900	35400		Premium nightmare fuel! Ha ha!
+35400	37500		And that's another violation of basic human trust.
+37500	39500		Like and subscribe before I get sued.
+@24baa363	phone	740	720x1280		Phone video: Benny Boo's Scared Shit, spicy wings
+0	2100		Fuck you, I'm Benny Boo, and this is Scared Shit.
+2100	4400		A wing so spicy you hallucinate.
+4400	7400		This shit is gonna be extra spicy.
+7400	10400		About to make 'em trip balls.
+10400	13400		Oh, damn, looks like the drugs are hitting.
+13400	17400		You know I got the hard shit. Check this nerd out.
+17400	22400		Oh, he's going out. He's running, he's running.
+22400	24666		Ah, he'll be fine. Oh, never mind.
+@cc9805f1	phone	482	720x1280		Phone video: Benny Boo's Scared Shit, workout motivation
+0	2500		Fuck you, I'm Benny Boo, and this is Scared Shit.
+2500	5700		Need workout motivation? Say less.
+8300	11500		Run! Run! Run!
+13900	16066		You've been Booed!
+@1eb5bbfe	phone	429	720x1280		Phone video: tulips
+0	5900		Planted some tulips the other day, and they just don't want to play ball.
+5900	9700		Even poured a little rum in the soil to wake them up.
+10900	13800		Oh, dear arugula!
+@49184f63	phone	445	720x1280		Phone video: "We make a move"
+3900	5900		Hey, keep that. We make a move.
+5900	8300		Oh, shit.
+9900	11900		Oh, where the fuck is this?
+11900	14833		Stay up, man.
+@60856983	phone	657	720x1280		Phone video: Beef Slap's ball brick smash
+0	3200		It's time for the ball brick smash!
+3200	6000		Now, this rope is tied around my balls.
+6000	10200		Now, Beef Slap, you better hit this thing quick, 'cause it's gonna hurt like a bitch.
+10200	11600		Let's go!
+13400	16000		Hit it! Hit it, hit it!
+18500	20300		Oh, motherfucker!
+20300	21900		Beef Slap, you missed!
+@e0e14205	phone	921	720x1280		Phone video: tug of war, the whole video
+3900	8500		Dick tug of war! Let's do this! Three, two, one!
+20800	22800		I ain't losing!
+22800	26800		Oh, no! Oh, no!
+26800	28800		Damn!
+28800	30700		You cheating son of a bitch!
+@6c7e6dca	phone	719	720x1280		Phone video: "I can't close my eyes!"
+13900	16300		Fuck yes!
+17900	19900		Ew! Ew!
+19900	21900		You can see it! I can't close my eyes!
+21900	23966		Ew!
+@e3f7afab	phone	150	720x1280		Phone video: "Just married!"
+0	2300		Just married! Woo!
+@98e285a8	phone	299	720x1280		Phone video: "I won!"
+0	1800		I won!

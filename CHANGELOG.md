@@ -1,5 +1,10 @@
 # Changelog
 
+## Subtitles Plus v1.2.0
+
+- Subtitles for Snapmatic videos, Weazel News and Megamundo News reports, and more shows and ads: 86 videos, in English, Spanish and Russian.
+- Some phone videos no longer show the subtitles of another video.
+
 ## Subtitles Plus v1.1.0
 
 - Subtitles follow the game's language, or the one chosen in the menu.
