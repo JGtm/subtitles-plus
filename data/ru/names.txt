@@ -9,4 +9,4 @@ Officer	Полицейский
 Woman	Женщина
 Man	Мужчина
 Jason	Джейсон
-Lucia	Люсия
+Lucia	Лусия
