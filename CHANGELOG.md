@@ -3,6 +3,7 @@
 ## Subtitles Plus v1.2.0
 
 - Subtitles for Snapmatic videos, Weazel News and Megamundo News reports, and more shows and ads: 86 videos, in English, Spanish and Russian.
+- Spanish for the short things people in the street say most, about 51,000 lines. Longer ones stay in English for now.
 - Some phone videos no longer show the subtitles of another video.
 
 ## Subtitles Plus v1.1.0

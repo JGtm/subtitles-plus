@@ -44,8 +44,8 @@ WHAT GETS SUBTITLES
     Police radio   Dispatch, helicopters, and officers who call in.
 
 The text is in English, Spanish and Russian, and follows the game's language.
-You can also choose one in the menu. Street talk is only in English so far. Song
-lyrics aren't in it. Most of the street lines were written down by a machine, so
+You can also choose one in the menu. Street talk is partly in Spanish, and not in
+Russian yet. Song lyrics aren't in it. Most of the street lines were written down by a machine, so
 expect a wrong word now and then.
 
 What the game shows itself doesn't come up twice, and the radio and TV step
