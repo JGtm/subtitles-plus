@@ -44,13 +44,12 @@ Song lyrics aren't included. Most of the street lines were transcribed by a mach
 
 ### Future languages
 
-- **Portuguese (Brazil):** a player has offered to translate it.
-- **Street talk in Russian and French:** both are being worked on by the people who made those translations.
-- **Street talk in Spanish:** the rest follows in later versions.
+- **Portuguese (Brazil):**
+- **Italian**
 
 Missing yours? [Help translate it](#help-improve-the-mod).
 
-### Videos without subtitles
+### Videos still without subtitles
 
 Not every video has subtitles yet:
 
