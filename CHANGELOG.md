@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Changes in `SubtitlesPlus.ini` work while the game runs.
+- `SubtitlesPlus.ini` can also lie next to `SubtitlesPlus.asi`, and `NativeSettings-SubtitlesPlus.xml` is a ready-made section for Native Settings, which puts the settings into the game's own menu.
+
 ## Subtitles Plus v1.2.0
 
 ### New

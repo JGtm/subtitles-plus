@@ -2,11 +2,56 @@
 
 use std::ffi::CStr;
 use std::ops::RangeInclusive;
-use std::path::Path;
+use std::path::{Path, PathBuf};
+use std::time::SystemTime;
 use std::{fs, io};
 
 use crate::clips::Kind;
 use crate::language;
+
+/// Where the settings are: in the mod's folder, or next to the .asi if somebody
+/// put the file there. Menus of other mods, like Native Settings, only change
+/// files that lie in the plugins folder itself.
+pub fn place(dir: &Path) -> PathBuf {
+    let outside = dir.with_extension("ini");
+    if outside.is_file() { outside } else { dir.join("SubtitlesPlus.ini") }
+}
+
+/// Notices when the settings file is another one than the mod last read.
+pub struct Watch {
+    file: PathBuf,
+    read: Option<Stamp>,
+    /// What it was when we last looked.
+    seen: Option<Stamp>,
+}
+
+type Stamp = (SystemTime, u64);
+
+fn stamp(file: &Path) -> Option<Stamp> {
+    let about = fs::metadata(file).ok()?;
+    Some((about.modified().ok()?, about.len()))
+}
+
+impl Watch {
+    /// To be made before the file is read, so that no change is missed.
+    pub fn new(file: &Path) -> Self {
+        let now = stamp(file);
+        Self { file: file.to_owned(), read: now, seen: now }
+    }
+
+    /// The new text, once the file has stayed the same since the last look:
+    /// whoever writes it may not be done yet.
+    pub fn look(&mut self) -> Option<String> {
+        let now = stamp(&self.file);
+        let settled = std::mem::replace(&mut self.seen, now) == now;
+        if now.is_none() || !settled || now == self.read {
+            return None;
+        }
+        let text = fs::read_to_string(&self.file).ok()?;
+        self.read = now;
+        Some(text)
+    }
+}
 
 /// How our subtitles look. auto, the first of each, is what the game does.
 const SIZES: Choices = &[("auto", c"Auto"), ("small", c"Small"), ("medium", c"Medium"), ("large", c"Large")];
@@ -299,9 +344,16 @@ impl Settings {
 
     /// Changes these settings in the file.
     pub fn save(self, keys: &[&str], file: &Path) -> io::Result<()> {
-        let old = match fs::read_to_string(file) {
-            Err(e) if e.kind() == io::ErrorKind::NotFound => String::new(),
-            old => old?,
+        // One that is gone comes back whole. With only these in it, the others
+        // would go back to their defaults.
+        let all: Vec<_>;
+        let (old, keys) = match fs::read_to_string(file) {
+            Err(e) if e.kind() == io::ErrorKind::NotFound => {
+                let names = FILE.lines().filter_map(|line| Some(line.split_once('=')?.0.trim()));
+                all = names.filter(|key| Self::default().field(key).is_some()).collect();
+                (FILE.replace('\r', "").replace('\n', "\r\n"), &all[..])
+            }
+            old => (old?, keys),
         };
         // It takes the place of the old one in one go, so that it's always whole.
         let new = file.with_extension("new");
@@ -390,6 +442,34 @@ mod tests {
     }
 
     #[test]
+    fn the_file_next_to_the_mod_goes_first_and_changes_are_noticed() {
+        let plugins = std::env::temp_dir().join(format!("subtitlesplus-place-{}", std::process::id()));
+        let dir = plugins.join("SubtitlesPlus");
+        fs::create_dir_all(&dir).unwrap();
+        let inside = dir.join("SubtitlesPlus.ini");
+        assert_eq!(place(&dir), inside);
+        fs::write(&inside, "news = no\n").unwrap();
+        assert_eq!(place(&dir), inside);
+        let outside = plugins.join("SubtitlesPlus.ini");
+        fs::write(&outside, "ads = no\n").unwrap();
+        assert_eq!(place(&dir), outside);
+
+        let mut watch = Watch::new(&outside);
+        assert_eq!((watch.look(), watch.look()), (None, None));
+        fs::write(&outside, "ads = yes\n").unwrap();
+        // It could still be in the middle of that.
+        assert_eq!(watch.look(), None);
+        assert_eq!(watch.look().as_deref(), Some("ads = yes\n"));
+        assert_eq!(watch.look(), None);
+        // While it's gone nothing changes, and it may come back.
+        fs::remove_file(&outside).unwrap();
+        assert_eq!((watch.look(), watch.look()), (None, None));
+        fs::write(&outside, "ads = no\nnews = no\n").unwrap();
+        assert_eq!((watch.look(), watch.look().is_some()), (None, true));
+        fs::remove_dir_all(&plugins).unwrap();
+    }
+
+    #[test]
     fn mistakes_keep_the_default() {
         let (s, wrong) = Settings::read(
             "\u{feff}news = off\nads=maybe\nshout = yes\nhello\ndelay_ms = -150\ndraw = Window\ntv_distance = 0\nlanguage = RU\nlanguage = xx\n",
@@ -465,9 +545,9 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("subtitlesplus-settings-{}", std::process::id()));
         fs::create_dir(&dir).unwrap();
         let file = dir.join("SubtitlesPlus.ini");
-        let s = Settings { ads: false, ..Settings::default() };
+        let s = Settings { ads: false, news: false, ..Settings::default() };
         s.save(&["ads"], &file).unwrap();
-        assert_eq!(fs::read_to_string(&file).unwrap(), "ads = no\n");
+        assert_eq!(Settings::read(&fs::read_to_string(&file).unwrap()), (s, vec![]));
         fs::write(&file, "ads = yes\nnews = no\n").unwrap();
         s.save(&["ads"], &file).unwrap();
         assert_eq!(fs::read_to_string(&file).unwrap(), "ads = no\nnews = no\n");

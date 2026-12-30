@@ -4,7 +4,7 @@ param([switch]$Uninstall, [string]$Folder)
 $ErrorActionPreference = 'Stop'
 
 $Name = 'Subtitles Plus'
-$Settings = 'SubtitlesPlus\SubtitlesPlus.ini'   # made by the mod itself, in the plugins folder
+$Settings = @('SubtitlesPlus\SubtitlesPlus.ini', 'SubtitlesPlus.ini')   # made by the mod itself, in the plugins folder; some move it there
 $Logs = @('SubtitlesPlus\SubtitlesPlus.log')
 $Clashes = @('Overheard.asi', 'radio-subs.asi')    # mods that do the same job, and older versions
 $Package = Join-Path (Split-Path -Parent $PSScriptRoot) 'plugins'
@@ -86,7 +86,7 @@ try {
     }
 
     if ($Uninstall) {
-        $theirs = @($Settings) + $Logs | Where-Object { Test-Path -LiteralPath (Join-Path $plugins $_) }
+        $theirs = $Settings + $Logs | Where-Object { Test-Path -LiteralPath (Join-Path $plugins $_) }
         $gone = 0
         foreach ($file in $files) {
             $at = Join-Path $plugins $file
