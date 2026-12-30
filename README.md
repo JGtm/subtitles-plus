@@ -6,6 +6,18 @@ Adds the subtitles GTA VI is missing: radio, podcasts, TV, phone videos, police 
 
 **Supported languages:** English, Spanish, Russian, French
 
+## What's new in 1.2
+
+- **French**, by KandoOo777: radio, podcasts, police radio, and most of TV and phone.
+- **90 more videos:** Snapmatic, Weazel News, Megamundo News, shows and ads. That makes 234.
+- **Street talk in Spanish**, a first part: the 51,000 short lines that people say most, and the GPS voice.
+- **Your own look:** size, background, edge and position. On Auto, the subtitles follow the game's settings.
+- **Subtitles go sooner** when you walk or drive away, with a cutoff in meters if you want to set it yourself.
+- **Notes on the screen:** when the mod starts, when a new version is out, and when the game's own subtitles aren't fully on. Each can be switched off.
+- **More native versions**, like Vodka Continued 1.1.4's. Not tested there yet.
+
+The full list is in the [changelog](CHANGELOG.md).
+
 ## Features
 
 - **Radio and podcasts:** all 20 podcast episodes, talk shows, DJs, jingles, news and ads.
@@ -14,7 +26,6 @@ Adds the subtitles GTA VI is missing: radio, podcasts, TV, phone videos, police 
 - **Police radio:** over a million calls from dispatch, helicopters and officers.
 - **[Its own menu](#settings):** switch each kind of subtitle on or off in the game, and set how near people and TVs have to be.
 - **Looks like the game:** same subtitle box, same size, and the speaker's name where it's known. What the game already shows never comes up twice.
-- **Your choice:** every kind of subtitle has its own switch in the in-game menu, and you set how close people and TVs have to be.
 
 ## Supported languages
 
@@ -82,6 +93,8 @@ The mod has its own page in VISE's menu, where you can switch each kind of subti
 
 1. In the game, press F4 or Insert to open VISE's menu.
 2. Go to **Extensions & Custom Menus**, then **Subtitles Plus**.
+
+![The way to the Subtitles Plus page in VISE's menu](images/menu.png)
 
 Under **Look of these subtitles** you can choose the size, background, edge and position. Auto, the default, puts them in the game's own subtitle box, so they have the size and background from the game's settings. With anything else the mod draws its subtitles itself, which needs the game borderless or in a window. The game's own subtitles stay the way they are.
 

@@ -2,17 +2,28 @@
 
 ## Subtitles Plus v1.2.0
 
-- Subtitles for Snapmatic videos, Weazel News and Megamundo News reports, and more shows and ads: 90 videos, in English, Spanish and Russian.
-- Spanish for the short things people in the street say most, about 51,000 lines. Longer ones stay in English for now.
-- Subtitles for the GPS voice in Spanish, and corrected ones in English.
-- French for the radio, podcasts, police radio and most of the TV and phone videos.
+### New
+
+- French for the radio, podcasts, police radio, and most of the TV and phone videos.
+- 90 more videos with subtitles: Snapmatic, Weazel News and Megamundo News reports, shows and ads.
+- Spanish for the short lines that people in the street say most, about 51,000, and for the GPS voice.
 - Options for the size, background, edge and position of the mod's subtitles. Auto, the default, follows the game's settings.
-- Support for more native versions, like Vodka Continued 1.1.4's.
-- A note when the mod starts, and one when a new version is out. The mod asks GitHub once per start, and never downloads anything. Both can be switched off.
-- A note on the screen when the game's own subtitles are off or mission-only, since nothing shows then.
-- Subtitles go away sooner when you walk or drive away. The menu has a cutoff in meters for TVs, people, shouts and the police radio.
+- Cutoff distances in meters for TVs, people, shouts and the police radio.
+- A note when the game's own subtitles are off or mission-only, since nothing shows then.
+- A note when the mod starts, and one when a new version is out. The mod asks GitHub once per start and never downloads anything. Each note can be switched off.
+- Support for more native versions, like Vodka Continued 1.1.4's. Not tested there yet.
+
+### Changed
+
+- Subtitles go away sooner when you walk or drive away.
 - Improved Russian for the police radio and names.
-- Some phone videos no longer show the subtitles of another video.
+- Corrected English subtitles for the GPS voice.
+
+### Fixed
+
+- Some phone videos showed the subtitles of another video.
+
+Thanks to KandoOo777 for the French translation and ideas, matveef2016-hash for the Russian corrections, icheered and Kronik19 for ideas, and primefields for pointing out the GPS voice.
 
 ## Subtitles Plus v1.1.0
 
